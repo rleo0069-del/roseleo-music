@@ -2039,14 +2039,16 @@
     "title": "Pitch, Yaw & Roll",
     "slug": "pitch-yaw-roll",
     "artist": "Rose Marie Leo",
-    "tags": [],
+    "tags": [
+      "youtube"
+    ],
     "genre": "Space theme",
     "rank": "",
     "date": "2026-11-28",
     "duration": "4:36",
     "cover": "assets/covers/pitch-yaw-roll.jpg",
     "audio": "assets/audio/pitch-yaw-roll.mp3",
-    "youtube": "",
-    "source": ""
+    "youtube": "tN0QLLt69t4",
+    "source": "https://www.youtube.com/watch?v=tN0QLLt69t4"
   }
 ]
