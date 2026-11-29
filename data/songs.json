@@ -2050,5 +2050,20 @@
     "audio": "assets/audio/pitch-yaw-roll.mp3",
     "youtube": "tN0QLLt69t4",
     "source": "https://www.youtube.com/watch?v=tN0QLLt69t4"
+  },
+  {
+    "id": "penchants",
+    "title": "Penchants",
+    "slug": "penchants",
+    "artist": "Rose Marie Leo",
+    "tags": [],
+    "genre": "More",
+    "rank": "",
+    "date": "2026-11-28",
+    "duration": "4:16",
+    "cover": "assets/covers/penchants.jpg",
+    "audio": "assets/audio/penchants.mp3",
+    "youtube": "",
+    "source": ""
   }
 ]
