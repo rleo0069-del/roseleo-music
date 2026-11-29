@@ -58,6 +58,7 @@ def yt_id(u):
     return u if re.fullmatch(r'[\w-]{11}', str(u)) else ''
 
 def mode(s):
+    if s.get('video'): return 'video'
     return 'audio' if s.get('audio') else ('youtube' if yt_id(s.get('youtube')) else 'link')
 
 def is_ad(s): return s.get('section') == 'ads' or s.get('genre') == 'Free ads'
@@ -101,7 +102,7 @@ def label(s):
 def description(s):
     bits = [s.get('artist') or 'Rose Marie Leo', label(s)]
     if s.get('duration'): bits.append(s['duration'])
-    tail = 'Read on Odyssey of Music' if mode(s) == 'link' else 'Listen on Odyssey of Music'
+    tail = 'Read on Odyssey of Music' if mode(s) == 'link' else ('Watch on Odyssey of Music' if mode(s) == 'video' else 'Listen on Odyssey of Music')
     standard = ' · '.join(bits) + ' · ' + tail
     # When a long title was shortened, the subtitle holds the rest / original name
     # and is used as the share-card description.
@@ -300,6 +301,14 @@ footer{color:#888;font-size:.78rem;padding:0 0 26px;text-align:center}
 @media (max-width:720px){.card{grid-template-columns:1fr;padding:16px}.top img{height:48px}}
 """
 
+
+CSS_VIDEO = """
+.card.vert{align-items:start}
+.art.vert{aspect-ratio:9/16;max-height:min(78vh,720px);width:100%}
+.art video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.caption{color:var(--mu);margin:10px 0 0;font-size:.88rem}
+"""
+
 PAGE_JS_AUDIO = """
 (function(){var a=document.getElementById('au'),b=document.getElementById('pp'),sk=document.getElementById('sk'),c=document.getElementById('tc'),d=document.getElementById('td');
 function f(t){return isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00'}
@@ -332,7 +341,7 @@ def meta_block(s, share_img, img_v):
     img = f'{SITE}/{share_img}?v={img_v}'
     alt = f'{title} by {artist}: cover art with a play button, Odyssey of Music'
     n = secs(s.get('duration'))
-    og_type = 'music.song' if m == 'audio' else ('video.other' if m == 'youtube' else 'website')
+    og_type = 'music.song' if m == 'audio' else ('video.other' if m in ('youtube', 'video') else 'website')
     t = [
         f'<title>{E(title)} · {E(artist)} · {SITE_NAME}</title>',
         f'<meta name="description" content="{E(desc)}">',
@@ -359,6 +368,11 @@ def meta_block(s, share_img, img_v):
         t += [f'<meta property="og:video" content="{v}">', f'<meta property="og:video:secure_url" content="{v}">',
               '<meta property="og:video:type" content="text/html">',
               '<meta property="og:video:width" content="1280">', '<meta property="og:video:height" content="720">']
+    if m == 'video':
+        v = absu(s['video'])
+        t += [f'<meta property="og:video" content="{E(v)}">', f'<meta property="og:video:secure_url" content="{E(v)}">',
+              '<meta property="og:video:type" content="video/mp4">',
+              '<meta property="og:video:width" content="720">', '<meta property="og:video:height" content="1280">']
     if USE_X_PLAYER_CARD and m != 'link':
         w, h = (EMBED_AUDIO_W, EMBED_AUDIO_H) if m == 'audio' else (EMBED_VIDEO_W, EMBED_VIDEO_H)
         t += ['<meta name="twitter:card" content="player">', f'<meta name="twitter:player" content="{SITE}/embed/{slug}/">',
@@ -379,6 +393,14 @@ def meta_block(s, share_img, img_v):
     if m == 'audio': ld['audio'] = {'@type': 'AudioObject', 'contentUrl': absu(s['audio']), 'encodingFormat': 'audio/mpeg'}
     if m == 'youtube': ld['video'] = {'@type': 'VideoObject', 'name': title, 'embedUrl': f'https://www.youtube.com/embed/{y}',
                                       'thumbnailUrl': f'https://i.ytimg.com/vi/{y}/hqdefault.jpg', 'description': desc}
+    if m == 'video':
+        ld['@type'] = 'VideoObject'
+        ld.pop('byArtist', None)
+        ld['author'] = {'@type': 'Person', 'name': artist}
+        ld['contentUrl'] = absu(s['video'])
+        ld['encodingFormat'] = 'video/mp4'
+        ld['thumbnailUrl'] = cover_url(s)
+        ld['description'] = desc
     t.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>')
     return '\n'.join(t)
 
@@ -397,6 +419,11 @@ def song_page(s, share_img, img_v, v):
         src = f'https://www.youtube-nocookie.com/embed/{y}?autoplay=1&rel=0&playsinline=1'
         art = (f'<div class="art"><img src="{E(cover)}" alt="Cover art for {E(title)}" width="1200" height="1200">'
                f'<button class="ytgo" id="ytgo" type="button" data-src="{src}" data-title="{E(title)}" aria-label="Play {E(title)}"><span>&#9654;</span></button></div>')
+    elif m == 'video':
+        cap = f'<p class="caption">{E(s["blurb"])}</p>' if s.get('blurb') else ''
+        art = (f'<div><div class="art vert"><video id="vid" controls playsinline preload="metadata" '
+               f'poster="{E(cover)}" src="{E(absu(s["video"]))}" width="720" height="1280">'
+               f'Sorry, your browser can&#8217;t play this video.</video></div>{cap}</div>')
     else:
         art = f'<div class="art"><img src="{E(cover)}" alt="Cover art for {E(title)}" width="1200" height="1200"></div>'
     if m == 'audio':
@@ -430,9 +457,9 @@ def song_page(s, share_img, img_v, v):
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/assets/oom-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>{CSS_PAGE}</style></head><body>
+<style>{CSS_PAGE}{CSS_VIDEO if m == 'video' else ''}</style></head><body>
 <header class="top"><a href="{SITE}/" aria-label="Odyssey of Music home"><img src="/assets/oom-logo.jpg?v=20261122b" width="736" height="400" alt="Odyssey of Music"></a><a class="site" href="{E(full)}">Full site &#8599;</a></header>
-<main class="card{' wide' if wide else ''}">
+<main class="card{' wide' if wide else ''}{' vert' if m == 'video' else ''}">
 {art}
 <section>
 <p class="kicker">Odyssey of Music &middot; {E(SECTION_LABEL[section(s)])}</p>
@@ -462,6 +489,12 @@ CSS_EMBED = """
 .o{display:inline-block;margin-top:6px;font:.7rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#d4af37;text-decoration:none}
 .yt{position:fixed;inset:0;width:100%;height:100%;border:0}
 """
+
+CSS_EMBED_VIDEO = """
+.ev{height:100%;background:#000}
+.ev video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+"""
+
 EMBED_JS = """
 (function(){var a=document.getElementById('au'),b=document.getElementById('pp'),sk=document.getElementById('sk'),tm=document.getElementById('tm');
 function f(t){return isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00'}
@@ -477,10 +510,14 @@ def embed_page(s):
     url = f'{SITE}/song/{slug}/'
     head = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)} · {SITE_NAME} player</title><meta name="robots" content="noindex"><link rel="canonical" href="{url}">'
-            f'<style>{CSS_EMBED}</style></head><body>')
+            f'<style>{CSS_EMBED}{CSS_EMBED_VIDEO if m == "video" else ""}</style></head><body>')
     if m == 'youtube':
         return head + (f'<iframe class="yt" src="https://www.youtube-nocookie.com/embed/{y}?rel=0&playsinline=1" title="{E(title)}" '
                        'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></body></html>\n')
+    if m == 'video':
+        return head + (f'<div class="ev"><video controls playsinline preload="metadata" poster="{E(cover_url(s))}" '
+                       f'src="{E(absu(s["video"]))}" width="720" height="1280">Sorry, your browser can&#8217;t play this video.</video></div>'
+                       f'</body></html>\n')
     body = (f'<div class="e"><img src="{E(cover_url(s))}" alt=""><div class="m"><div class="t" title="{E(title)}">{E(title)}</div>'
             f'<div class="a">{E(artist)} · {E(label(s))}</div>')
     if m == 'audio':
@@ -491,9 +528,14 @@ def embed_page(s):
 
 def oembed(s, share_img, img_v):
     m = mode(s); slug = s['slug']
-    w, h = (EMBED_VIDEO_W, EMBED_VIDEO_H) if m == 'youtube' else (EMBED_AUDIO_W, EMBED_AUDIO_H)
+    if m == 'video':
+        w, h = 360, 640
+    elif m == 'youtube':
+        w, h = EMBED_VIDEO_W, EMBED_VIDEO_H
+    else:
+        w, h = EMBED_AUDIO_W, EMBED_AUDIO_H
     t = plain_title(s)
-    return {'version': '1.0', 'type': 'video' if m == 'youtube' else 'rich', 'title': t,
+    return {'version': '1.0', 'type': 'video' if m in ('youtube', 'video') else 'rich', 'title': t,
             'author_name': s.get('artist') or 'Rose Marie Leo', 'author_url': SITE + '/',
             'provider_name': SITE_NAME, 'provider_url': SITE + '/',
             'thumbnail_url': f'{SITE}/{share_img}?v={img_v}', 'thumbnail_width': 1200, 'thumbnail_height': 630,
