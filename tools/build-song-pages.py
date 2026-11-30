@@ -302,6 +302,11 @@ footer{color:#888;font-size:.78rem;padding:0 0 26px;text-align:center}
 """
 
 
+CSS_ABOUT = """
+.about{color:#ddd;margin:10px 0 0;font-size:.95rem;line-height:1.55;font-style:normal}
+.about + .about{margin-top:12px}
+"""
+
 CSS_VIDEO = """
 .card.vert{align-items:start}
 .art.vert{aspect-ratio:9/16;max-height:min(78vh,720px);width:100%}
@@ -451,19 +456,21 @@ def song_page(s, share_img, img_v, v):
         lyr = f'<details><summary>Lyrics</summary><pre>{E(s["lyrics"].strip())}</pre></details>'
     sub = f'<p class="sub">{E(s["subtitle"])}</p>' if s.get('subtitle') else ''
     blurb = f'<p class="sub">{E(s["blurb"])}</p>' if s.get('blurb') else ''
+    about_parts = [p.strip() for p in (s.get('about') or '').strip().split('\n\n') if p.strip()]
+    about = ''.join(f'<p class="about">{E(p)}</p>' for p in about_parts)
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {meta_block(s, share_img, img_v)}
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/assets/oom-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>{CSS_PAGE}{CSS_VIDEO if m == 'video' else ''}</style></head><body>
+<style>{CSS_PAGE}{CSS_ABOUT if about else ''}{CSS_VIDEO if m == 'video' else ''}</style></head><body>
 <header class="top"><a href="{SITE}/" aria-label="Odyssey of Music home"><img src="/assets/oom-logo.jpg?v=20261122b" width="736" height="400" alt="Odyssey of Music"></a><a class="site" href="{E(full)}">Full site &#8599;</a></header>
 <main class="card{' wide' if wide else ''}{' vert' if m == 'video' else ''}">
 {art}
 <section>
 <p class="kicker">Odyssey of Music &middot; {E(SECTION_LABEL[section(s)])}</p>
-<h1>{title_html(s)}</h1>{sub}{blurb}
+<h1>{title_html(s)}</h1>{sub}{blurb}{about}
 <p class="artist">{E(artist)}</p>
 <div class="chips">{''.join(f'<span class="chip">{E(c)}</span>' for c in chips)}</div>
 {player}
