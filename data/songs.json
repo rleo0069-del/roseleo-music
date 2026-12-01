@@ -1457,8 +1457,8 @@
   },
   {
     "id": "3Hws8LTDbAM",
-    "title": "HOW TO WIN",
-    "subtitle": "HOW TO WIN MODELING CONTRACTS",
+    "title": "How to Win Modeling Contracts",
+    "subtitle": "Revised Edition",
     "slug": "how-to-win-modeling-contracts",
     "artist": "Rose Marie Leo",
     "tags": [
@@ -1468,10 +1468,30 @@
     "duration": "",
     "cover": "assets/covers/how-to-win-modeling-contracts.jpg",
     "audio": "",
-    "source": "https://www.barnesandnoble.com/w/how-to-win-modeling-contracts-rose-marie-leo/1139705314?ean=2940162169390",
+    "source": "https://www.barnesandnoble.com/w/books/1152158626?ean=2940184765693",
     "lyrics": "",
     "section": "books",
-    "article": "grokapedia/how-to-win-modeling-contracts.html"
+    "article": "grokapedia/how-to-win-modeling-contracts.html",
+    "blurb": "eBook at Barnes & Noble"
+  },
+  {
+    "id": "grace-manners-and-belonging",
+    "title": "Grace, Manners & Belonging",
+    "subtitle": "A Life Guide for Adopted and Foster Youth",
+    "slug": "grace-manners-and-belonging",
+    "artist": "Rose Marie Leo",
+    "tags": [
+      "book"
+    ],
+    "date": "2026-12-01",
+    "duration": "",
+    "cover": "assets/covers/grace-manners-and-belonging.jpg",
+    "audio": "",
+    "source": "https://www.barnesandnoble.com/w/books/1152159284?ean=2940184765815",
+    "lyrics": "",
+    "section": "books",
+    "blurb": "Revised Edition eBook at Barnes & Noble",
+    "article": "grokapedia/how-to-win-modeling-contracts.html#grace-manners-and-belonging"
   },
   {
     "id": "elementary-manners",
