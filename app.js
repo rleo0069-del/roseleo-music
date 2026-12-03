@@ -157,7 +157,7 @@ const SITES=[
  {title:'Bored.com',url:'https://www.bored.com/',blurb:'A collection of fun and interesting websites to explore.'},
  {title:'x.com',url:'https://www.x.com/',blurb:'A Global Town Square & Ultimate Chat Room. The Everything APP.'},
  {title:'The Boring Company',url:'https://www.boringcompany.com/',blurb:''},
- {title:'Starlink',url:'https://www.starlink.com/',blurb:''},
+ {title:'Starlink',url:'https://starlink.com/?referral=RC-DF-17814596-82115-4',blurb:''},
  {title:'Neuralink',url:'https://www.neuralink.com/',blurb:''},
  {title:'Tesla',url:'https://www.tesla.com/',blurb:''},
  {title:'SpaceX',url:'https://www.spacex.com/',blurb:''}
