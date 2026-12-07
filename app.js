@@ -154,6 +154,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&playing&&
 vraf=requestAnimationFrame(viz);
 
 const SITES=[
+ {title:'Rose Leo Art',url:'https://rose-leo.pixels.com/',blurb:'Original prints and wall art by Rose Marie Leo on Fine Art America.'},
  {title:'Bored.com',url:'https://www.bored.com/',blurb:'A collection of fun and interesting websites to explore.'},
  {title:'x.com',url:'https://www.x.com/',blurb:'A Global Town Square & Ultimate Chat Room. The Everything APP.'},
  {title:'The Boring Company',url:'https://www.boringcompany.com/',blurb:''},
@@ -167,7 +168,7 @@ function sitesInit(){
   const draw=arr=>{if(!Array.isArray(arr)||!arr.length)return;
     list.innerHTML=arr.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.blurb?`<span>${esc(s.blurb)}</span>`:''}</li>`).join('')};
   draw(SITES);
-  fetch('data/sites.json?v=20261128a').then(r=>r.ok?r.json():null).then(d=>{if(d)draw(d)}).catch(()=>{})}
+  fetch('data/sites.json?v=20261206a').then(r=>r.ok?r.json():null).then(d=>{if(d)draw(d)}).catch(()=>{})}
 
 const FAV_KEY='rl_favs',FAV_MAX=5;let favs=[];
 const coverOf=s=>{const y=ytId(s.youtube);return asset(s.cover)||(y?`https://i.ytimg.com/vi/${y}/default.jpg`:'')};
