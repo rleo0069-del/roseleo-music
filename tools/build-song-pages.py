@@ -448,6 +448,9 @@ def song_page(s, share_img, img_v, v):
     if m == 'link':
         tgt = absu(s.get('article') or s.get('source') or '')
         if tgt: btns.append(f'<a class="btn gold" href="{E(tgt)}" target="_blank" rel="noopener">Read it &#8599;</a>')
+    if s.get('link'):
+        lab = s.get('linkLabel') or 'Open'
+        btns.append(f'<a class="btn gold" href="{E(absu(s["link"]))}" target="_blank" rel="noopener">{E(lab)} &#8599;</a>')
     btns.append(f'<a class="btn main" href="{E(full)}">Visit the full site &#8599;</a>')
     btns.append(f'<a class="btn" href="{SITE}/">More songs</a>')
     btns.append(f'<button class="btn" id="cp" type="button" data-url="{url}">Copy link</button>')
