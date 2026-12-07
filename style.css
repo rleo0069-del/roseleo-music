@@ -462,3 +462,16 @@ body.adlb-open{overflow:hidden}
 .ad-artgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--ad-frame-gap);margin:0 0 var(--ad-frame-gap)}
 .ad-artgrid .ad-frame{aspect-ratio:1/1;margin:0}
 .ad-artgrid .ad-frame img{object-fit:cover}
+
+/* Odyssey of Music merchandise banner, above SECTIONS · CATALOG and SCOUT */
+.merch-banner{position:relative;display:block;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--ln);background:#000;text-decoration:none;color:var(--tx);box-shadow:0 0 18px rgba(212,175,55,.12);transition:border-color .2s,box-shadow .2s}
+.merch-banner img{display:block;width:100%;height:auto}
+.merch-banner:hover,.merch-banner:focus-visible{border-color:var(--gold);box-shadow:0 0 24px rgba(212,175,55,.28)}
+.merch-banner-copy{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:800px){
+  .merch-banner img{height:168px;object-fit:cover;object-position:left center}
+  .merch-banner-copy{position:static;width:auto;height:auto;margin:0;padding:12px 14px 14px;clip:auto;overflow:visible;white-space:normal;display:block;text-align:center;background:#000}
+  .merch-banner-title{display:block;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(1.2rem,5.6vw,1.65rem);letter-spacing:.04em;background:linear-gradient(90deg,#e8c547,#d4af37,#c9a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .merch-banner-title em{font-style:normal;font-weight:700}
+  .merch-banner-sub{display:block;margin-top:4px;font-size:.88rem;letter-spacing:.05em;color:#d4c4a0}
+}
