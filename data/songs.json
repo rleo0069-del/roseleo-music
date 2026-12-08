@@ -2177,6 +2177,7 @@
   {
     "id": "coda",
     "title": "CODA",
+    "subtitle": "AN OLD-FASHIONED BAROQUE CHRISTMAS",
     "slug": "coda",
     "artist": "Rose Marie Leo",
     "tags": [],
@@ -2184,7 +2185,7 @@
     "rank": "",
     "date": "2026-12-08",
     "duration": "9:39",
-    "cover": "",
+    "cover": "assets/covers/coda.jpg",
     "audio": "assets/audio/coda.mp3",
     "youtube": "",
     "source": "",

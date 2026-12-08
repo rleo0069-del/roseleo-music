@@ -528,8 +528,10 @@ def embed_page(s):
         return head + (f'<div class="ev"><video controls playsinline preload="metadata" poster="{E(cover_url(s))}" '
                        f'src="{E(absu(s["video"]))}" width="720" height="1280">Sorry, your browser can&#8217;t play this video.</video></div>'
                        f'</body></html>\n')
+    esub = (f'<div style="color:#d4af37;font-size:.66rem;letter-spacing:.08em;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{E(s["subtitle"].strip())}</div>'
+            if s.get('slug') == 'coda' and (s.get('subtitle') or '').strip() else '')
     body = (f'<div class="e"><img src="{E(cover_url(s))}" alt=""><div class="m"><div class="t" title="{E(title)}">{E(title)}</div>'
-            f'<div class="a">{E(artist)} · {E(label(s))}</div>')
+            f'{esub}<div class="a">{E(artist)} · {E(label(s))}</div>')
     if m == 'audio':
         body += (f'<audio id="au" preload="none" src="{E(absu(s["audio"]))}"></audio><div class="r"><button class="pp" id="pp" type="button" aria-label="Play">&#9654;</button>'
                  f'<input id="sk" type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="tm" id="tm">0:00 / {E(s.get("duration") or "0:00")}</span></div>')
