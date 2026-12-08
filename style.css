@@ -479,3 +479,7 @@ body.adlb-open{overflow:hidden}
 /* CODA only: show the whole portrait cover (fit, not crop) on the dark background */
 #song-coda .cover{background:#000}
 #song-coda .cover img{object-fit:contain}
+
+/* Songs with both an MP3 and a YouTube video: gold "Watch on YouTube" button on the catalog card */
+.card .row a.btn.ytwatch{background:var(--gold);border-color:var(--gold);color:#000;font-weight:600}
+.card .row a.btn.ytwatch:hover{filter:brightness(1.08)}
