@@ -2180,15 +2180,17 @@
     "subtitle": "AN OLD-FASHIONED BAROQUE CHRISTMAS",
     "slug": "coda",
     "artist": "Rose Marie Leo",
-    "tags": [],
+    "tags": [
+      "youtube"
+    ],
     "genre": "",
     "rank": "",
     "date": "2026-12-08",
     "duration": "9:39",
     "cover": "assets/covers/coda.jpg",
     "audio": "assets/audio/coda.mp3",
-    "youtube": "",
-    "source": "",
+    "youtube": "oe9wtoBAcIQ",
+    "source": "https://www.youtube.com/watch?v=oe9wtoBAcIQ",
     "about": "A Henry Purcell style instrumental winter piece. A four-part suite: Coda Winter, CODA LONG, Coda Continued, CODA."
   }
 ]
