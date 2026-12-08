@@ -259,6 +259,10 @@ def make_share_image(s, out):
     bg.save(out, 'JPEG', quality=82, optimize=True, progressive=True)
 
 # ---------- HTML ----------
+# CODA only: show the whole portrait cover (fit, not crop) on the site's dark background.
+CSS_CODA_FIT = "\n.art{background:#000}.art img{object-fit:contain}"
+CSS_CODA_EMBED_FIT = ".e img{object-fit:contain;background:#000}"
+
 CSS_PAGE = """
 :root{--gold:#d4af37;--blue:#3b82f6;--tx:#fff;--mu:#bdbdbd;--ln:rgba(255,255,255,.22)}
 *{box-sizing:border-box}html{background:#000}
@@ -467,7 +471,7 @@ def song_page(s, share_img, img_v, v):
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/assets/oom-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>{CSS_PAGE}{CSS_ABOUT if about else ''}{CSS_VIDEO if m == 'video' else ''}</style></head><body>
+<style>{CSS_PAGE}{CSS_ABOUT if about else ''}{CSS_VIDEO if m == 'video' else ''}{CSS_CODA_FIT if slug == 'coda' else ''}</style></head><body>
 <header class="top"><a href="{SITE}/" aria-label="Odyssey of Music home"><img src="/assets/oom-logo.jpg?v=20261122b" width="736" height="400" alt="Odyssey of Music"></a><a class="site" href="{E(full)}">Full site &#8599;</a></header>
 <main class="card{' wide' if wide else ''}{' vert' if m == 'video' else ''}">
 {art}
@@ -520,7 +524,7 @@ def embed_page(s):
     url = f'{SITE}/song/{slug}/'
     head = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)} · {SITE_NAME} player</title><meta name="robots" content="noindex"><link rel="canonical" href="{url}">'
-            f'<style>{CSS_EMBED}{CSS_EMBED_VIDEO if m == "video" else ""}</style></head><body>')
+            f'<style>{CSS_EMBED}{CSS_EMBED_VIDEO if m == "video" else ""}{CSS_CODA_EMBED_FIT if slug == "coda" else ""}</style></head><body>')
     if m == 'youtube':
         return head + (f'<iframe class="yt" src="https://www.youtube-nocookie.com/embed/{y}?rel=0&playsinline=1" title="{E(title)}" '
                        'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></body></html>\n')

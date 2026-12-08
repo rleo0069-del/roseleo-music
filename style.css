@@ -475,3 +475,7 @@ body.adlb-open{overflow:hidden}
   .merch-banner-title em{font-style:normal;font-weight:700}
   .merch-banner-sub{display:block;margin-top:4px;font-size:.88rem;letter-spacing:.05em;color:#d4c4a0}
 }
+
+/* CODA only: show the whole portrait cover (fit, not crop) on the dark background */
+#song-coda .cover{background:#000}
+#song-coda .cover img{object-fit:contain}
