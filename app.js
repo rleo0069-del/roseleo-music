@@ -67,11 +67,11 @@ function render(){const q=$('#search').value.trim().toLowerCase();
  ${s.lyrics?`<button data-ly="${i}" aria-expanded="false">Lyrics</button>`:''}<button type="button" class="copylink" data-copy="${i}" aria-label="Copy link to ${esc(plainTitle(s))}">Copy link</button></div>
  ${s.lyrics?`<div class="lyrics" id="ly${i}" hidden>${esc(s.lyrics)}</div>`:''}</div></article>`});
  // Paired entries: video version with its audio version side by side in one shared cell, placed at the video song spot.
- const PAIRS=[[48,3],[4,40]];
+ const PAIRS=[[48,3],[4,40],[12,58],[34,73]];
  const pairOf=new Map(),pairedAway=new Set();
  PAIRS.forEach(([vr,ar])=>{const vi=view.findIndex(x=>+x.rank===vr&&secOf(x)==='music'),ai=view.findIndex(x=>+x.rank===ar&&secOf(x)==='music');if(vi>=0&&ai>=0&&vi!==ai){pairOf.set(vi,ai);pairedAway.add(ai)}});
  SECS.forEach(([k,g])=>{
-  if(k==='music'){$(g).innerHTML=view.map((s,i)=>secOf(s)!=='music'||pairedAway.has(i)?'':pairOf.has(i)?`<div class="paircell"><div class="pairmain">${html[i]}</div><div class="pairside"><span class="pairlbl">Audio version</span>${html[pairOf.get(i)]}</div></div>`:html[i]).join('');$(g).parentElement.hidden=false;return}
+  if(k==='music'){$(g).innerHTML=view.map((s,i)=>secOf(s)!=='music'||pairedAway.has(i)?'':pairOf.has(i)?`<div class="paircell"><div class="pairmain">${html[i]}</div><div class="pairside">${html[pairOf.get(i)].replace('<div class="body">','<div class="body"><span class="pairlbl">&#9834; Audio</span>')}</div></div>`:html[i]).join('');$(g).parentElement.hidden=false;return}
   const h=view.map((s,i)=>secOf(s)===k?html[i]:'').join('');$(g).innerHTML=h;$(g).parentElement.hidden=!h});drawFavs&&drawFavs()}
 SECS.forEach(([,g])=>$(g).addEventListener('click',e=>{const p=e.target.closest('[data-play]'),l=e.target.closest('[data-ly]'),c=e.target.closest('[data-copy]');
  if(c){const s=view[+c.dataset.copy];if(!s)return;e.preventDefault();e.stopPropagation();const url=songUrl(s);const done=()=>{c.textContent='Copied';c.classList.add('copied');setTimeout(()=>{c.textContent='Copy link';c.classList.remove('copied')},1400)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(()=>{prompt('Copy this link',url)});else prompt('Copy this link',url);return}
