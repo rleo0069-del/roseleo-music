@@ -484,38 +484,37 @@ body.adlb-open{overflow:hidden}
 .card .row a.btn.ytwatch{background:var(--gold);border-color:var(--gold);color:#000;font-weight:600}
 .card .row a.btn.ytwatch:hover{filter:brightness(1.08)}
 
-/* Paired song entries: diagonal square tile. Video = top-right triangle, audio = bottom-left triangle, thick gold slash top-left to bottom-right. */
-.paircell{grid-column:span 2;grid-row:span 2;position:relative;aspect-ratio:1/1;align-self:start;overflow:hidden;border:3px solid var(--gold,#d4af37);border-radius:12px;background:#0b1026;box-shadow:0 0 14px rgba(212,175,55,.25)}
+/* Paired song entries: diagonal tile the same size as one standard song tile. Video = top-right triangle, audio = bottom-left triangle, thick gold slash top-left to bottom-right. */
+.paircell{grid-column:span 1;grid-row:span 1;align-self:stretch;position:relative;overflow:hidden;border:2px solid var(--gold,#d4af37);border-radius:12px;background:#0b1026;box-shadow:0 0 10px rgba(212,175,55,.22)}
 .paircell>.pairmain,.paircell>.pairside{position:absolute;inset:0;min-width:0}
 .paircell>.pairmain{clip-path:polygon(0 0,100% 0,100% 100%);z-index:1}
 .paircell>.pairside{clip-path:polygon(0 0,0 100%,100% 100%);z-index:2}
-.paircell::after{content:"";position:absolute;left:50%;top:50%;width:150%;height:9px;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(90deg,#f3d77a,#d4af37 50%,#f3d77a);box-shadow:0 0 6px rgba(0,0,0,.6);z-index:3;pointer-events:none}
+.paircell::after{content:"";position:absolute;left:-25%;top:-25%;width:150%;height:150%;z-index:3;pointer-events:none;background:linear-gradient(to bottom left,transparent calc(50% - 3px),#f3d77a calc(50% - 3px),#d4af37 50%,#f3d77a calc(50% + 3px),transparent calc(50% + 3px))}
 .paircell .card{position:absolute;inset:0;border:0!important;border-radius:0;background:transparent;overflow:hidden;display:block}
 .paircell .card:hover{transform:none}
 .paircell .cover{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 .paircell .cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
-.pairmain .cover::after{background:linear-gradient(225deg,rgba(6,8,24,.82) 0%,rgba(6,8,24,.45) 45%,rgba(6,8,24,.1) 75%)}
-.pairside .cover::after{background:linear-gradient(45deg,rgba(6,8,24,.86) 0%,rgba(6,8,24,.5) 45%,rgba(6,8,24,.1) 75%)}
+.pairmain .cover::after{background:linear-gradient(225deg,rgba(6,8,24,.85) 0%,rgba(6,8,24,.5) 45%,rgba(6,8,24,.1) 75%)}
+.pairside .cover::after{background:linear-gradient(45deg,rgba(6,8,24,.88) 0%,rgba(6,8,24,.55) 45%,rgba(6,8,24,.1) 75%)}
 .paircell .cover img{object-fit:cover}
-.paircell .body{position:absolute;z-index:2;max-width:62%;display:flex;flex-direction:column;gap:3px;padding:0}
-.pairmain .body{top:7%;right:5%;align-items:flex-end;text-align:right}
-.pairside .body{bottom:6%;left:5%;align-items:flex-start;text-align:left}
-.paircell .body h3{font-size:clamp(.78rem,1.25vw,.98rem)!important;line-height:1.15;margin:0;color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8)}
+.paircell .body{position:absolute;z-index:2;max-width:58%;display:flex;flex-direction:column;gap:1px;padding:0}
+.pairmain .body{top:26px;right:4%;align-items:flex-end;text-align:right;max-width:62%}
+.pairside .body{bottom:26px;left:4%;align-items:flex-start;text-align:left;max-width:62%}
+#grid .paircell .body h3,.paircell .body h3{font-size:.68rem!important;line-height:1.12;margin:0;color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .paircell .subtitle{display:none}
-.paircell .meta{font-size:clamp(.6rem,.9vw,.72rem);line-height:1.2;margin:0;color:#e6e1f5;text-shadow:0 1px 3px #000}
-.paircell .row{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
-.pairmain .row{justify-content:flex-end}
+.paircell .meta{font-size:.6rem;line-height:1.15;margin:0;color:#e6e1f5;text-shadow:0 1px 3px #000}
+.paircell .row{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
+.pairmain .row{justify-content:flex-end;order:4}
 .paircell .row .copylink{display:none}
-.paircell .row .btn,.paircell .row button{font-size:clamp(.6rem,.85vw,.74rem);padding:3px 8px}
-.paircell .cover .rn{z-index:3}
-.pairmain .cover .rn{left:auto;right:6px;top:6px}
-.pairside .cover .rn{left:auto;right:30%;top:auto;bottom:5%}
-.paircell .cover .pbtn{z-index:3;width:34px;height:34px}
-.pairmain .cover .pbtn{right:6%;bottom:auto;top:44%}
-.pairside .cover .pbtn{left:44%;right:auto;bottom:6%}
-.pairmain .body::before{content:"VIDEO \25B6";order:3;font:700 clamp(.6rem,.9vw,.74rem) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--gold,#d4af37);text-shadow:0 1px 3px #000;pointer-events:none}
-.pairmain .row{order:4}
-.pairunused{display:none;font:700 clamp(.6rem,.9vw,.74rem) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--gold,#d4af37);text-shadow:0 1px 3px #000;pointer-events:none}
-.pairside .body .pairlbl{order:-1;font:700 clamp(.6rem,.9vw,.74rem) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#d4af37);text-shadow:0 1px 3px #000;pointer-events:none}
+.paircell .row a.btn.yticon{font-size:.58rem;font-weight:700;padding:1px 5px;line-height:1.4}
+.paircell .cover .rn{z-index:4;top:4px;min-width:18px;height:18px;font-size:.62rem;padding:0 4px}
+.pairmain .cover .rn{left:auto;right:4px}
+.pairside .cover .rn{left:4px;right:auto;top:auto;bottom:4px}
+#grid .paircell .cover .pbtn,.paircell .cover .pbtn{z-index:4;width:26px;height:26px;font-size:.8rem}
+.pairmain .cover .pbtn{right:4px;bottom:auto;top:50%;transform:translateY(-50%)}
+.pairside .cover .pbtn{left:4px;right:auto;bottom:auto;top:50%;transform:translateY(-50%)}
+.pairmain .body::before{content:"VIDEO B6";order:3;font:700 .55rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--gold,#d4af37);text-shadow:0 1px 3px #000;pointer-events:none}
+.pairside .body .pairlbl{order:-1;font:700 .55rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gold,#d4af37);text-shadow:0 1px 3px #000;pointer-events:none}
+/* keep each half's text inside its own triangle: video text hugs the top/right edges, audio text hugs the bottom/left edges */
+.pairmain .body h3,.pairside .body h3{-webkit-line-clamp:3}
 .paircell .card.playing{outline:2px solid var(--gold,#d4af37);outline-offset:-2px}
-@media(max-width:520px){.paircell{grid-row:span 1}.paircell .body{max-width:66%}.paircell .body h3{font-size:.8rem!important}.paircell .cover .pbtn{width:32px;height:32px}.paircell::after{height:8px}}
