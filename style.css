@@ -483,3 +483,10 @@ body.adlb-open{overflow:hidden}
 /* Songs with both an MP3 and a YouTube video: gold "Watch on YouTube" button on the catalog card */
 .card .row a.btn.ytwatch{background:var(--gold);border-color:var(--gold);color:#000;font-weight:600}
 .card .row a.btn.ytwatch:hover{filter:brightness(1.08)}
+
+/* Paired song entry: video version + small audio-version card side by side */
+.paircell{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:8px;align-items:start;padding:6px;border:1px solid rgba(212,175,55,.45);border-radius:14px;background:rgba(212,175,55,.05)}
+.paircell>.pairmain,.paircell>.pairside{min-width:0}
+.pairside{display:flex;flex-direction:column;gap:4px}
+.pairlbl{font:600 .62rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gold,#d4af37);text-align:center}
+@media(max-width:520px){.paircell{gap:6px;padding:4px}}
