@@ -165,7 +165,7 @@
   },
   {
     "id": "i-dig-you-prufrock",
-    "title": "I dig you",
+    "title": "Boring",
     "subtitle": "I dig you Prufrock · Prufrock My SAND WORM",
     "slug": "i-dig-you-prufrock",
     "artist": "Rose Marie Leo",
@@ -547,7 +547,7 @@
   },
   {
     "id": "osq7elSmEZ0",
-    "title": "GROK CAN DO",
+    "title": "GROK CAN",
     "subtitle": "GROK CAN DO IT!",
     "slug": "grok-can-do-it",
     "artist": "Rose Marie Leo",
@@ -1099,7 +1099,7 @@
   },
   {
     "id": "qtIE0bmyyKk",
-    "title": "Higher Frequency-Focused empathy",
+    "title": "Higher Frequency",
     "artist": "Rose Marie Leo",
     "tags": [
       "youtube"
@@ -1113,7 +1113,9 @@
     "audio": "assets/audio/higher-frequency-focused-empathy.mp3",
     "youtube": "qtIE0bmyyKk",
     "source": "https://www.youtube.com/watch?v=qtIE0bmyyKk",
-    "lyrics": ""
+    "lyrics": "",
+    "subtitle": "Focused Empathy",
+    "slug": "higher-frequency-focused-empathy"
   },
   {
     "id": "8UYz6gYLCsM",
