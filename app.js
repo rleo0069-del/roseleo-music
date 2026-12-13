@@ -66,8 +66,8 @@ function render(){const q=$('#search').value.trim().toLowerCase();
  <div class="row">${s.audio&&ytId(s.youtube)?`<a class="btn ytwatch" href="https://youtu.be/${esc(ytId(s.youtube))}" target="_blank" rel="noopener">&#9654; Watch on YouTube</a>`:''}${s.video?`<a class="btn" href="${songUrl(s)}">Watch</a>`:''}${m==='link'&&s.source?`<a class="btn" href="${esc(s.source)}"${/\.pdf(\?|#|$)/i.test(s.source)?' download':` target="_blank" rel="noopener"`}>${/\.pdf(\?|#|$)/i.test(s.source)?'Free download':(secOf(s)==='books'?'View':'Open')+' ↗'}</a>`:''}${s.article?`<a class="btn" href="${esc(s.article)}">Read the Grokapedia entry</a>`:''}${s.link?`<a class="btn" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.linkLabel||'Open')} ↗</a>`:''}
  ${s.lyrics?`<button data-ly="${i}" aria-expanded="false">Lyrics</button>`:''}<button type="button" class="copylink" data-copy="${i}" aria-label="Copy link to ${esc(plainTitle(s))}">Copy link</button></div>
  ${s.lyrics?`<div class="lyrics" id="ly${i}" hidden>${esc(s.lyrics)}</div>`:''}</div></article>`});
- // Paired entry: #48 "GROK CAN DO" (video) with #3 "Grok BOT" (audio) side by side in one shared cell.
- const PAIRS=[[48,3]];
+ // Paired entries: video version with its audio version side by side in one shared cell, placed at the video song spot.
+ const PAIRS=[[48,3],[4,40]];
  const pairOf=new Map(),pairedAway=new Set();
  PAIRS.forEach(([vr,ar])=>{const vi=view.findIndex(x=>+x.rank===vr&&secOf(x)==='music'),ai=view.findIndex(x=>+x.rank===ar&&secOf(x)==='music');if(vi>=0&&ai>=0&&vi!==ai){pairOf.set(vi,ai);pairedAway.add(ai)}});
  SECS.forEach(([k,g])=>{
