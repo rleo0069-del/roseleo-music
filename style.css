@@ -545,3 +545,22 @@ body.adlb-open{overflow:hidden}
 main>.music+.music{margin-top:28px}
 @media(max-width:640px){.msec{margin-top:20px}.dgrid{gap:10px}.lcol{gap:10px}.sec{font-size:2rem}}
 
+
+/* 2026-12-14e: even panel rows, full-width Games / Extras panel, readable hero at mid widths, tighter spacing */
+@media(min-width:641px) and (max-width:1000px){
+ .lcol .panel.gauge{align-self:stretch}
+ .lcol>.panel.extras-col{grid-column:1/-1}
+ .lcol #extras .xgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+ .lcol #extras .agames{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+}
+@media(min-width:641px) and (max-width:1100px){
+ .dhead{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo right" "title title";align-items:center}
+ .dhead .logowrap{grid-area:logo}
+ .dhead .dtitle{grid-area:title}
+ .dhead .dright{grid-area:right}
+ .dhead .oom-logo,.dhead .oom-logo-poster{max-width:420px}
+}
+.dgrid{gap:10px;margin-top:10px}.lcol,.ccol{gap:10px}
+.dash{margin-top:10px}
+.msec{margin-top:20px}
+main>.music+.music{margin-top:20px}
