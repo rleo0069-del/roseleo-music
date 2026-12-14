@@ -626,3 +626,14 @@ main>.music+.music{margin-top:20px}
 /* 2026-12-14h: hero top links row (YouTube · About Producer · Music · Books and things · Listen Live) in yellow */
 .dhead .links a,.dhead .links a:visited{color:#FFD400}
 .dhead .links a:hover,.dhead .links a:focus-visible{color:#FFE566;text-decoration:underline}
+
+/* 2026-12-14i preview: FREE ADS compact again at every width (undo the old >=1500px single-column sidebar rule),
+   cards ~300-360px wide so several fit per row; ad images capped at 220px tall, shown whole (contain) */
+.ads-col .adgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr))}
+@media(min-width:1500px){.ads-col .adgrid{grid-template-columns:repeat(auto-fill,minmax(262px,1fr))}}
+.ads-col .adgrid>.adcard{width:100%;max-width:350px;justify-self:center}
+.ads-col .adcard button.ad-frame{max-height:220px}
+.ads-col .adcard .ad-artgrid .ad-frame{max-height:150px}
+.ads-col .ad-frame img,.ads-col .ad-frame video{object-fit:contain}
+/* Trump Accounts card: show the full description (other cards keep the 3-line clamp) */
+#trump-accounts-ad .meta{display:block;-webkit-line-clamp:unset;overflow:visible}
