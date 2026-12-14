@@ -601,3 +601,24 @@ main>.music+.music{margin-top:20px}
 @media(max-width:900px){#gridBooks{--bc:4}}
 @media(max-width:640px){#gridBooks{--bc:3}}
 @media(max-width:520px){#gridBooks{--bc:2;--bg:10px}}
+
+/* 2026-12-14g: SECTIONS · CATALOG and SCOUT as one combined card, half and half */
+.ccol>.row2.combo{display:grid;order:3;flex:1 1 640px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch;
+ background:var(--card);border:1px solid var(--ln);border-radius:14px;box-shadow:var(--glow);backdrop-filter:blur(6px);min-width:0}
+.row2.combo>.panel{background:none;border:0;box-shadow:none;backdrop-filter:none;border-radius:0;min-width:0}
+.row2.combo>.panel.scout{border-left:1px solid var(--ln)}
+@media(max-width:600px){
+ .ccol>.row2.combo{grid-template-columns:minmax(0,1fr);flex-basis:100%}
+ .row2.combo>.panel.scout{border-left:0;border-top:1px solid var(--ln)}
+}
+
+/* 2026-12-14g: hero header centered as one stack: wordmark on top, then status, description, links, date/medallion */
+.dhead{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.dhead .logowrap{width:min(420px,100%);margin:0 auto}
+.dhead .dtitle{width:100%;max-width:760px;text-align:center}
+.dhead .status{justify-content:center}
+.dhead .bio{margin-left:auto;margin-right:auto;text-align:center}
+.dhead .links{text-align:center}
+.dhead .dright{flex-direction:row;align-items:center;justify-content:center;gap:18px;width:auto}
+.dhead .dright .bignum{align-items:center;text-align:center}
+@media(max-width:640px){.dhead .dright{width:auto;justify-content:center}.dhead .dright .bignum{align-items:center;text-align:center}}
