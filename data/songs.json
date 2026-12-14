@@ -989,40 +989,6 @@
     ]
   },
   {
-    "id": "HHb58XJywtE",
-    "title": "BIG HAPPY ADVENTURE",
-    "subtitle": "BIG HAPPY ADVENTURE SONG",
-    "slug": "big-happy-adventure-song",
-    "artist": "Rose Marie Leo",
-    "tags": [
-      "youtube"
-    ],
-    "date": "",
-    "duration": "2:16",
-    "cover": "",
-    "audio": "assets/audio/big-happy-adventure-song.mp3",
-    "youtube": "HHb58XJywtE",
-    "source": "https://www.youtube.com/watch?v=HHb58XJywtE",
-    "lyrics": "",
-    "section": "children"
-  },
-  {
-    "id": "ZzXwiiOIR-s",
-    "title": "Cloud Imagination Song",
-    "artist": "Rose Marie Leo",
-    "tags": [
-      "youtube"
-    ],
-    "date": "",
-    "duration": "1:11",
-    "cover": "",
-    "audio": "assets/audio/cloud-imagination-song.mp3",
-    "youtube": "ZzXwiiOIR-s",
-    "source": "https://www.youtube.com/watch?v=ZzXwiiOIR-s",
-    "lyrics": "",
-    "section": "children"
-  },
-  {
     "id": "Uo9qsGAm0MQ",
     "title": "THREADS OF FOREVER",
     "artist": "Rose Marie Leo",
@@ -1121,24 +1087,6 @@
     "source": "https://www.youtube.com/watch?v=uZO6WZPjpG8",
     "lyrics": "",
     "section": "games"
-  },
-  {
-    "id": "zsiqiXUd4C0",
-    "title": "Teach Children",
-    "subtitle": "Teach children about music",
-    "slug": "teach-children-about-music",
-    "artist": "Rose Marie Leo",
-    "tags": [
-      "youtube"
-    ],
-    "date": "",
-    "duration": "0:11",
-    "cover": "",
-    "audio": "",
-    "youtube": "zsiqiXUd4C0",
-    "source": "https://www.youtube.com/watch?v=zsiqiXUd4C0",
-    "lyrics": "",
-    "section": "children"
   },
   {
     "id": "X7BgJhxcClA",
@@ -1576,24 +1524,6 @@
     "categories": [
       "romantic"
     ]
-  },
-  {
-    "id": "jA1YbtD-gkg",
-    "title": "Mr Crabs",
-    "subtitle": "Mr Crabs bucket game for all ages",
-    "slug": "mr-crabs-bucket-game-for-all-ages",
-    "artist": "Rose Marie Leo",
-    "tags": [
-      "youtube"
-    ],
-    "date": "",
-    "duration": "2:11",
-    "cover": "",
-    "audio": "",
-    "youtube": "jA1YbtD-gkg",
-    "source": "https://www.youtube.com/watch?v=jA1YbtD-gkg",
-    "lyrics": "",
-    "section": "children"
   },
   {
     "id": "wsONoFuK70A",
