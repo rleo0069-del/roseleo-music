@@ -40,7 +40,7 @@ const songHash=s=>'#song-'+(s.slug||s.id);
 const SHARE_BASE='https://odysseyofmusic.com/song/';
 function songUrl(s){return SHARE_BASE+encodeURIComponent(s.slug||s.id)+'/'}
 function findSongRef(ref){if(!ref)return-1;let r=ref;try{r=decodeURIComponent(ref)}catch(e){}return songs.findIndex(s=>s.slug===r||String(s.id)===r)}
-fetch('data/songs.json?v=20261213d').then(r=>r.json()).then(d=>{songs=d.map(s=>({...s,tags:s.tags||(s.mood?[].concat(s.mood):[])}));addSlugs(songs);window.songs=songs;tagsUI();render();sideUI();chartBind();goHash();dashInit();favInit();sitesInit()}).catch(e=>{$('#grid').textContent='Could not load songs.';console.error(e)});
+fetch('data/songs.json?v=20261213e').then(r=>r.json()).then(d=>{songs=d.map(s=>({...s,tags:s.tags||(s.mood?[].concat(s.mood):[])}));addSlugs(songs);window.songs=songs;readCatFromUrl();tagsUI();render();sideUI();chartBind();goHash();dashInit();favInit();sitesInit()}).catch(e=>{$('#grid').textContent='Could not load songs.';console.error(e)});
 const GENRES=['Romantic','Space theme','Techno','Slop core','Tech anthems','Free ads','More'];
 const GCOL={Romantic:'#f472b6','Space theme':'#7dd3fc',Techno:'#a78bfa','Slop core':'#fb923c','Tech anthems':'#34d399','Free ads':'#fbbf24',More:'#94a3b8','Holiday Music':'#e11d48'};
 function tagsUI(){const w=$('#tags');if(w){w.innerHTML='';w.hidden=true}}
@@ -52,25 +52,38 @@ const secOf=s=>isAd(s)?'ads':(SECS.some(x=>x[0]===s.section)?s.section:'music'),
 // A paired tile has no in-flow content, so a grid row made only of paired tiles (e.g. two pairs side by side on phones) would collapse; give such tiles the height of the nearest standard tile.
 function fitPairs(g){const ps=[...g.querySelectorAll(':scope > .paircell')];ps.forEach(p=>p.style.height='');const std=[...g.querySelectorAll(':scope > .card')].filter(c=>c.getBoundingClientRect().height>40);ps.forEach(p=>{const r=p.getBoundingClientRect();if(r.height>40||!std.length)return;let best=null,bd=Infinity;std.forEach(c=>{const q=c.getBoundingClientRect();const d=Math.abs(q.top-r.top)*4+Math.abs(q.left-r.left);if(d<bd){bd=d;best=q.height}});if(best)p.style.height=Math.round(best)+'px'})}
 let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(()=>{const g=$('#grid');if(g)fitPairs(g)},150)});
-function render(){const q=$('#search').value.trim().toLowerCase();
+const PAIRS=[[48,3],[4,40],[12,58],[34,73],[41,'super-model-runway-ghosts'],[33,71],[55,72]];
+const pairKey=(x,k)=>typeof k==='string'?x.slug===k:(!!x.rank&&+x.rank===k);
+// Song categories (data/songs.json "categories"). A pair tile shows whenever either half is in the category.
+const CATS=[['dance-edm-techno','Dance / EDM / Techno','assets/catcovers/dance-edm-techno.jpg'],['romantic','Romantic','assets/catcovers/romantic.jpg'],['space','Space','assets/catcovers/space.jpg'],['ai-si','AI / SI','assets/catcovers/ai-si.jpg'],['holiday-music','Holiday Music','assets/catcovers/holiday-music.jpg'],['slop-hack','Slop / Hack','assets/catcovers/slop-hack.jpg'],['period-romance','Period Romance','assets/catcovers/period-romance.jpg']];
+let cat=null;const catName=id=>(CATS.find(c=>c[0]===id)||[])[1]||'';
+function readCatFromUrl(){const m=location.hash.match(/^#category-([\w-]+)$/),q=new URLSearchParams(location.search).get('category'),id=m?m[1]:q;cat=id&&CATS.some(c=>c[0]===id)?id:null}
+function catSet(id){const out=new Set(songs.filter(s=>secOf(s)==='music'&&(s.categories||[]).includes(id)));PAIRS.forEach(([vr,ar])=>{const v=songs.find(x=>pairKey(x,vr)&&secOf(x)==='music'),a=songs.find(x=>pairKey(x,ar)&&secOf(x)==='music');if(v&&a&&(out.has(v)||out.has(a))){out.add(v);out.add(a)}});return out}
+function drawCatBar(){const bar=$('#catbar');if(!bar||!songs.length)return;
+ if(!bar.dataset.built){bar.dataset.built='1';const tot=songs.filter(s=>secOf(s)==='music').length;
+  bar.innerHTML='<button type="button" class="cattile catall" data-cat="" aria-pressed="false"><span class="catname">All songs</span><span class="catn">'+tot+'</span></button>'+CATS.map(c=>'<button type="button" class="cattile" data-cat="'+c[0]+'" aria-pressed="false"><img src="'+c[2]+'" alt="" loading="lazy" width="160" height="160"><span class="catname">'+esc(c[1])+'</span><span class="catn">'+catSet(c[0]).size+'</span></button>').join('');
+  bar.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat||null;try{history.replaceState(null,'',cat?location.pathname+location.search+'#category-'+cat:location.pathname+location.search)}catch(_){}render()})}
+ bar.querySelectorAll('[data-cat]').forEach(b=>{const on=(b.dataset.cat||null)===cat;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
+addEventListener('hashchange',()=>{if(/^#category-/.test(location.hash)){readCatFromUrl();if(songs.length)render()}});
+function render(){const q=$('#search').value.trim().toLowerCase();const cs=cat?catSet(cat):null;
  view=songs.map((s,i)=>[s,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[0].title.localeCompare(b[0].title,undefined,{sensitivity:'base'})||a[1]-b[1]).map(x=>x[0]).filter(s=>{
-  return !isAd(s)&&(!q||[s.title,s.titlePlain,s.titleStrike,s.subtitle,s.artist,s.lyrics,s.blurb,s.about,s.genre,s.genre2,...s.tags].join(' ').toLowerCase().includes(q))});
+  return !isAd(s)&&(!cs||cs.has(s))&&(!q||[s.title,s.titlePlain,s.titleStrike,s.subtitle,s.artist,s.lyrics,s.blurb,s.about,s.genre,s.genre2,...s.tags,...(s.labels||[]),...(s.categories||[]).map(catName)].join(' ').toLowerCase().includes(q))});
  const musicView=view.filter(s=>secOf(s)==='music'),musicTot=songs.filter(s=>secOf(s)==='music').length;
- $('#count').textContent=q?musicView.length+' of '+musicTot+' songs, A–Z':musicTot+' songs, A–Z';
+ $('#count').textContent=(q||cat)?musicView.length+' of '+musicTot+' songs'+(cat?' in '+catName(cat):'')+', A–Z':musicTot+' songs, A–Z';drawCatBar();
  const html=view.map((s,i)=>{const m=mode(s),y=ytId(s.youtube);const img=asset(s.cover)||(y?`https://i.ytimg.com/vi/${y}/hqdefault.jpg`:'');
  const badge=secOf(s)==='music'&&s.genre?`<span class="gbadge" style="background:${GCOL[s.genre]||'#94a3b8'}">${esc(s.genre)}</span>`:'';
  const badge2=s.genre2?`<span class="gbadge secbadge">also ${esc(s.genre2)}</span>`:'';
+ const lab=(s.labels||[]).map(l=>'<span class="gbadge langbadge">'+esc(l)+'</span>').join('');
  const rn=s.rank?`<span class="rn" data-rank="${+s.rank}">${+s.rank}</span>`:'';
  const views=s.views!=null?' · '+Number(s.views).toLocaleString()+' views':'';
  return `<article class="card${songs.indexOf(s)===cur?' playing':''}" draggable="true" data-i="${i}" data-sid="${esc(s.id)}" data-slug="${esc(s.slug||s.id)}" id="song-${esc(s.slug||s.id)}"><div class="cover">${esc(plainTitle(s)).slice(0,2)}${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}${rn}
  
  ${m==='link'?'':`<button class="pbtn" data-play="${i}" aria-label="Play ${esc(plainTitle(s))}">▶</button>`}</div>
- <div class="body"><h3>${titleHTML(s)}</h3>${s.subtitle?`<p class="subtitle">${esc(s.subtitle)}</p>`:''}<div class="meta">${esc(s.artist||'')}${s.duration?' · '+esc(s.duration):''}${s.date?' · '+esc(s.date):''}${views}${s.blurb?' · '+esc(s.blurb):''}</div>
+ <div class="body"><h3>${titleHTML(s)}</h3>${s.subtitle?`<p class="subtitle">${esc(s.subtitle)}</p>`:''}${lab?`<div class="labels">${lab}</div>`:''}<div class="meta">${esc(s.artist||'')}${s.duration?' · '+esc(s.duration):''}${s.date?' · '+esc(s.date):''}${views}${s.blurb?' · '+esc(s.blurb):''}</div>
  <div class="row">${s.audio&&ytId(s.youtube)?`<a class="btn ytwatch" href="https://youtu.be/${esc(ytId(s.youtube))}" target="_blank" rel="noopener">&#9654; Watch on YouTube</a>`:''}${s.video?`<a class="btn" href="${songUrl(s)}">Watch</a>`:''}${m==='link'&&s.source?`<a class="btn" href="${esc(s.source)}"${/\.pdf(\?|#|$)/i.test(s.source)?' download':` target="_blank" rel="noopener"`}>${/\.pdf(\?|#|$)/i.test(s.source)?'Free download':(secOf(s)==='books'?'View':'Open')+' ↗'}</a>`:''}${s.article?`<a class="btn" href="${esc(s.article)}">Read the Grokapedia entry</a>`:''}${s.link?`<a class="btn" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.linkLabel||'Open')} ↗</a>`:''}
  ${s.lyrics?`<button data-ly="${i}" aria-expanded="false">Lyrics</button>`:''}<button type="button" class="copylink" data-copy="${i}" aria-label="Copy link to ${esc(plainTitle(s))}">Copy link</button></div>
  ${s.lyrics?`<div class="lyrics" id="ly${i}" hidden>${esc(s.lyrics)}</div>`:''}</div></article>`});
  // Paired entries: video version with its audio version side by side in one shared cell, placed at the video song spot.
- const PAIRS=[[48,3],[4,40],[12,58],[34,73],[41,'super-model-runway-ghosts'],[33,71],[55,72]];
  const pairOf=new Map(),pairedAway=new Set();
  PAIRS.forEach(([vr,ar])=>{const pm=(x,k)=>typeof k==='string'?x.slug===k:(!!x.rank&&+x.rank===k);const vi=view.findIndex(x=>pm(x,vr)&&secOf(x)==='music'),ai=view.findIndex(x=>pm(x,ar)&&secOf(x)==='music');if(vi>=0&&ai>=0&&vi!==ai){pairOf.set(vi,ai);pairedAway.add(ai)}});
  SECS.forEach(([k,g])=>{
@@ -121,7 +134,7 @@ function chartActive(){document.querySelectorAll('#musicChart .rk.on').forEach(e
 function sideUI(){const cat=catalogSongs();$('#sCount').textContent='('+cat.length+')';$('#sList').innerHTML=songs.map((s,i)=>[s,i]).filter(([s])=>!isAd(s)).sort((a,b)=>a[0].title.localeCompare(b[0].title,undefined,{sensitivity:'base'})||a[1]-b[1]).map(([s,i])=>`<li draggable="true" data-sid="${esc(s.id)}"><a href="${songHash(s)}" data-si="${i}">${titleHTML(s)}</a></li>`).join('')}
 function extUrl(s){const y=ytId(s.youtube);return s.source||(y?'https://www.youtube.com/watch?v='+y:'')}
 function focusSong(i,go){const s=songs[i];if(!s)return;
- if(!view.includes(s)){$('#search').value='';render()}
+ if(!view.includes(s)){$('#search').value='';cat=null;render()}
  if(mode(s)!=='link')load(i,go);const el=document.getElementById('song-'+(s.slug||s.id));if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}
 function goHash(){if(!songs.length)return;const m=location.hash.match(/^#song-(.+)$/);const q=new URLSearchParams(location.search).get('song');const ref=m?m[1]:q;const i=findSongRef(ref);if(i>=0)focusSong(i,false)}
 addEventListener('hashchange',goHash);

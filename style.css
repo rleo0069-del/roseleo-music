@@ -518,3 +518,19 @@ body.adlb-open{overflow:hidden}
 /* keep each half's text inside its own triangle: video text hugs the top/right edges, audio text hugs the bottom/left edges */
 .pairmain .body h3,.pairside .body h3{-webkit-line-clamp:3}
 .paircell .card.playing{outline:2px solid var(--gold,#d4af37);outline-offset:-2px}
+
+/* song categories bar */
+.catbar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:16px 0 4px}
+.cattile{position:relative;display:block;aspect-ratio:1/1;padding:0;border:2px solid #2a2450;border-radius:12px;overflow:hidden;background:#0b1026;color:#fff;cursor:pointer;font:inherit}
+.cattile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s,transform .3s}
+.cattile:hover img{opacity:1;transform:scale(1.04)}
+.cattile .catname{position:absolute;left:0;right:0;bottom:0;padding:22px 7px 7px;background:linear-gradient(transparent,rgba(5,4,20,.95));font:700 .78rem/1.15 ui-monospace,Menlo,Consolas,monospace;text-align:left}
+.cattile .catn{position:absolute;top:6px;right:6px;min-width:22px;padding:1px 7px;border-radius:999px;background:rgba(10,8,28,.82);border:1px solid rgba(212,175,55,.6);color:#f3d77a;font:700 .7rem/1.5 ui-monospace,Menlo,monospace;text-align:center}
+.cattile.catall{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1d1840,#0b1026)}
+.cattile.catall .catname{position:static;background:none;padding:0;text-align:center;font-size:.9rem;color:#f0dc9a}
+.cattile.on{border-color:#d4af37;box-shadow:0 0 12px rgba(212,175,55,.55)}
+.cattile:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+.card .labels{margin:2px 0 0}
+.card .langbadge{background:linear-gradient(90deg,#3b6fe0,#f8fafc 50%,#e0454a);color:#0b1220;border:1px solid #d4af37;font-weight:700}
+@media(max-width:900px){.catbar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.catbar{gap:6px}.cattile{border-radius:9px}.cattile .catname{font-size:.62rem;padding:16px 4px 4px}.cattile .catn{top:3px;right:3px;min-width:0;padding:0 5px;font-size:.6rem}.cattile.catall .catname{font-size:.72rem}}
