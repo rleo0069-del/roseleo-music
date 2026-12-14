@@ -622,3 +622,7 @@ main>.music+.music{margin-top:20px}
 .dhead .dright{flex-direction:row;align-items:center;justify-content:center;gap:18px;width:auto}
 .dhead .dright .bignum{align-items:center;text-align:center}
 @media(max-width:640px){.dhead .dright{width:auto;justify-content:center}.dhead .dright .bignum{align-items:center;text-align:center}}
+
+/* 2026-12-14h: hero top links row (YouTube · About Producer · Music · Books and things · Listen Live) in yellow */
+.dhead .links a,.dhead .links a:visited{color:#FFD400}
+.dhead .links a:hover,.dhead .links a:focus-visible{color:#FFE566;text-decoration:underline}
