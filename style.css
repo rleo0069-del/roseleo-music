@@ -564,3 +564,40 @@ main>.music+.music{margin-top:28px}
 .dash{margin-top:10px}
 .msec{margin-top:20px}
 main>.music+.music{margin-top:20px}
+
+/* 2026-12-14f: Games / Extras panel moved to a full-width row at the bottom of the page */
+.dgrid{grid-template-areas:"lcol ccol" "lcol ads" "extras extras"}
+.dgrid>.extras-col{grid-area:extras;min-width:0}
+.dgrid>.extras-col .xgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dgrid>.extras-col .agames{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dgrid>.extras-col .sub{text-align:left;margin:0 0 10px;color:var(--mu);font-size:.78rem}
+@media(min-width:1500px){.dgrid{grid-template-areas:"lcol ccol ads" "extras extras extras"}}
+@media(max-width:1000px){.dgrid{grid-template-areas:"lcol" "ccol" "ads" "extras"}.dgrid>.extras-col .xgrid,.dgrid>.extras-col .agames{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.dgrid>.extras-col .xgrid,.dgrid>.extras-col .agames{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.dgrid>.extras-col .xgrid,.dgrid>.extras-col .agames{grid-template-columns:1fr}}
+
+/* 2026-12-14f redesign: music first under the hero; info panels, visualizer, ads and Games / Extras gathered at the bottom */
+.dgrid{display:flex!important;flex-flow:row wrap;align-items:stretch;gap:10px}
+.dgrid>.lcol,.dgrid>.ccol,.ccol>.row2{display:contents}
+.dgrid>*{min-width:0}
+.dgrid main{order:1;flex:1 1 100%}
+.dgrid .filter{order:2;flex:1 1 100%}
+.dgrid .gauge,.dgrid .analyst,.dgrid .executor,.dgrid .risk,.dgrid .sites,.dgrid .secs,.dgrid .scout{order:3;flex:1 1 250px}
+.dgrid .chart,.dgrid .flow{order:4;flex:1 1 420px}
+.dgrid .merch-banner{order:5;flex:1 1 100%}
+.dgrid .ads-col{order:6;flex:1 1 100%}
+.dgrid>.extras-col{order:7;flex:1 1 100%}
+.dgrid .gauge{align-self:stretch}
+.dgrid .filter .sideB{max-height:none}
+.dgrid .filter .slist{max-height:260px}
+.dgrid .sites .sitelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+
+/* filter list spread across the full-width panel; centered orphan row in Books */
+.dgrid .filter .slist{columns:4 220px;column-gap:24px}
+.dgrid .filter .slist li{break-inside:avoid}
+#gridBooks{display:flex;flex-wrap:wrap;justify-content:center;--bc:7;--bg:12px;gap:var(--bg)}
+#gridBooks>*{flex:0 0 calc((100% - (var(--bc) - 1) * var(--bg)) / var(--bc));min-width:0;box-sizing:border-box}
+@media(max-width:1100px){#gridBooks{--bc:6}}
+@media(max-width:900px){#gridBooks{--bc:4}}
+@media(max-width:640px){#gridBooks{--bc:3}}
+@media(max-width:520px){#gridBooks{--bc:2;--bg:10px}}
