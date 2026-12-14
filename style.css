@@ -534,3 +534,14 @@ body.adlb-open{overflow:hidden}
 .card .langbadge{background:linear-gradient(90deg,#3b6fe0,#f8fafc 50%,#e0454a);color:#0b1220;border:1px solid #d4af37;font-weight:700}
 @media(max-width:900px){.catbar{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:520px){.catbar{gap:6px}.cattile{border-radius:9px}.cattile .catname{font-size:.62rem;padding:16px 4px 4px}.cattile .catn{top:3px;right:3px;min-width:0;padding:0 5px;font-size:.6rem}.cattile.catall .catname{font-size:.72rem}}
+
+/* 2026-12-14 layout tighten: centered last row in the song grid, tighter section spacing (CSS only) */
+#grid{display:flex!important;flex-wrap:wrap;justify-content:center;align-content:flex-start;--cols:5;--g:10px;gap:var(--g)}
+#grid>*{flex:0 0 calc((100% - (var(--cols) - 1) * var(--g)) / var(--cols));min-width:0;box-sizing:border-box}
+@media(max-width:1100px){#grid{--cols:4}}
+@media(max-width:800px){#grid{--cols:3}}
+@media(max-width:520px){#grid{--cols:2;--g:8px}}
+.msec{margin-top:28px}.msec .sec{margin-bottom:10px}
+main>.music+.music{margin-top:28px}
+@media(max-width:640px){.msec{margin-top:20px}.dgrid{gap:10px}.lcol{gap:10px}.sec{font-size:2rem}}
+

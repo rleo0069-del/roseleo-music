@@ -40,12 +40,12 @@ const songHash=s=>'#song-'+(s.slug||s.id);
 const SHARE_BASE='https://odysseyofmusic.com/song/';
 function songUrl(s){return SHARE_BASE+encodeURIComponent(s.slug||s.id)+'/'}
 function findSongRef(ref){if(!ref)return-1;let r=ref;try{r=decodeURIComponent(ref)}catch(e){}return songs.findIndex(s=>s.slug===r||String(s.id)===r)}
-fetch('data/songs.json?v=20261214b').then(r=>r.json()).then(d=>{songs=d.map(s=>({...s,tags:s.tags||(s.mood?[].concat(s.mood):[])}));addSlugs(songs);window.songs=songs;readCatFromUrl();tagsUI();render();sideUI();chartBind();goHash();dashInit();favInit();sitesInit()}).catch(e=>{$('#grid').textContent='Could not load songs.';console.error(e)});
+fetch('data/songs.json?v=20261214c').then(r=>r.json()).then(d=>{songs=d.map(s=>({...s,tags:s.tags||(s.mood?[].concat(s.mood):[])}));addSlugs(songs);window.songs=songs;readCatFromUrl();tagsUI();render();sideUI();chartBind();goHash();dashInit();favInit();sitesInit()}).catch(e=>{$('#grid').textContent='Could not load songs.';console.error(e)});
 const GENRES=['Romantic','Space theme','Techno','Slop core','Tech anthems','Free ads','More'];
 const GCOL={Romantic:'#f472b6','Space theme':'#7dd3fc',Techno:'#a78bfa','Slop core':'#fb923c','Tech anthems':'#34d399','Free ads':'#fbbf24',More:'#94a3b8','Holiday Music':'#e11d48'};
 function tagsUI(){const w=$('#tags');if(w){w.innerHTML='';w.hidden=true}}
 $('#search').addEventListener('input',render);
-const SECS=[['music','#grid'],['books','#gridBooks'],['games','#gridGames']];
+const SECS=[['music','#grid'],['books','#gridBooks']];
 const isAd=s=>s.section==='ads'||s.genre==='Free ads';
 const catalogSongs=()=>songs.filter(s=>!isAd(s));
 const secOf=s=>isAd(s)?'ads':(SECS.some(x=>x[0]===s.section)?s.section:'music'),rank=s=>SECS.findIndex(x=>x[0]===secOf(s));
@@ -145,9 +145,9 @@ $('#sideT').onclick=()=>{const o=$('#sideB').classList.toggle('open');$('#sideT'
 // dashboard
 const LS='rl_plays';let plays=0,playing=false,energy=0;try{plays=+localStorage.getItem(LS)||0}catch(e){}
 function dashInit(){const cat=catalogSongs();$('#songN').textContent=cat.length;$('#secTot').textContent=cat.length;
- const n={music:0,books:0,games:0};cat.forEach(s=>n[secOf(s)]++);
+ const n={music:0,books:0};cat.forEach(s=>n[secOf(s)]++);
  document.querySelectorAll('[data-sc]').forEach(b=>b.textContent=n[b.dataset.sc]);
- const nm={music:'Music',books:'Books and things',games:'Games / Extras songs'};
+ const nm={music:'Music',books:'Books and things'};
  $('#secList').innerHTML=Object.keys(n).map(k=>`<li><a href="#${k}"><i></i>${nm[k]}</a><span class="bar"><span style="width:${Math.round(n[k]/cat.length*100)}%"></span></span><b>${n[k]}</b></li>`).join('');
  $('#latest').innerHTML=cat.slice(0,5).map(s=>`<li><a href="${songHash(s)}">${titleHTML(s)}</a>${s.date?` <small>${esc(s.date)}</small>`:''}</li>`).join('');
  showStats()}
