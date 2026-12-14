@@ -52,7 +52,7 @@ const secOf=s=>isAd(s)?'ads':(SECS.some(x=>x[0]===s.section)?s.section:'music'),
 // A paired tile has no in-flow content, so a grid row made only of paired tiles (e.g. two pairs side by side on phones) would collapse; give such tiles the height of the nearest standard tile.
 function fitPairs(g){const ps=[...g.querySelectorAll(':scope > .paircell')];ps.forEach(p=>p.style.height='');const std=[...g.querySelectorAll(':scope > .card')].filter(c=>c.getBoundingClientRect().height>40);ps.forEach(p=>{const r=p.getBoundingClientRect();if(r.height>40||!std.length)return;let best=null,bd=Infinity;std.forEach(c=>{const q=c.getBoundingClientRect();const d=Math.abs(q.top-r.top)*4+Math.abs(q.left-r.left);if(d<bd){bd=d;best=q.height}});if(best)p.style.height=Math.round(best)+'px'})}
 let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(()=>{const g=$('#grid');if(g)fitPairs(g)},150)});
-const PAIRS=[[48,3],[4,40],[12,58],[34,73],[41,'super-model-runway-ghosts'],[33,71],[55,72]];
+const PAIRS=[[48,3],[4,40],[12,58],[34,73],[41,'super-model-runway-ghosts'],[33,71],[55,72],[11,31]];
 const pairKey=(x,k)=>typeof k==='string'?x.slug===k:(!!x.rank&&+x.rank===k);
 // Song categories (data/songs.json "categories"). A pair tile shows whenever either half is in the category.
 const CATS=[['dance-edm-techno','Dance / EDM / Techno','assets/catcovers/dance-edm-techno.jpg'],['romantic','Romantic','assets/catcovers/romantic.jpg'],['space','Space','assets/catcovers/space.jpg'],['ai-si','AI / SI','assets/catcovers/ai-si.jpg'],['holiday-music','Holiday Music','assets/catcovers/holiday-music.jpg'],['slop-hack','Slop / Hack','assets/catcovers/slop-hack.jpg'],['period-romance','Period Romance','assets/catcovers/period-romance.jpg']];
