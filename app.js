@@ -70,7 +70,7 @@ function render(){const q=$('#search').value.trim().toLowerCase();
  ${s.lyrics?`<button data-ly="${i}" aria-expanded="false">Lyrics</button>`:''}<button type="button" class="copylink" data-copy="${i}" aria-label="Copy link to ${esc(plainTitle(s))}">Copy link</button></div>
  ${s.lyrics?`<div class="lyrics" id="ly${i}" hidden>${esc(s.lyrics)}</div>`:''}</div></article>`});
  // Paired entries: video version with its audio version side by side in one shared cell, placed at the video song spot.
- const PAIRS=[[48,3],[4,40],[12,58],[34,73],[41,'super-model-runway-ghosts']];
+ const PAIRS=[[48,3],[4,40],[12,58],[34,73],[41,'super-model-runway-ghosts'],[33,71],[55,72]];
  const pairOf=new Map(),pairedAway=new Set();
  PAIRS.forEach(([vr,ar])=>{const pm=(x,k)=>typeof k==='string'?x.slug===k:(!!x.rank&&+x.rank===k);const vi=view.findIndex(x=>pm(x,vr)&&secOf(x)==='music'),ai=view.findIndex(x=>pm(x,ar)&&secOf(x)==='music');if(vi>=0&&ai>=0&&vi!==ai){pairOf.set(vi,ai);pairedAway.add(ai)}});
  SECS.forEach(([k,g])=>{
