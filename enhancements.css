@@ -16,3 +16,13 @@
 .interview-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .interview-cap{text-align:center;color:var(--mu);margin:10px 0 0;font-size:.92rem}
 .interview-cap a{color:var(--acc);white-space:nowrap}
+
+/* "Find Odyssey of Music on" platforms box */
+.platforms{max-width:560px;margin:0 auto 14px;padding:12px 16px 14px}
+.platforms .pf-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 22px;margin-top:8px}
+.platforms .pf-group h4{margin:4px 0 4px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#FFD400;font-family:ui-monospace,Menlo,Consolas,monospace}
+.platforms .pf-group ul{list-style:none;margin:0;padding:0;font-size:.85rem;line-height:1.4}
+.platforms .pf-group li{padding:3px 0;border-bottom:1px solid rgba(148,163,184,.15)}
+.platforms .pf-group li:last-child{border-bottom:0}
+.platforms .pf-group a{color:var(--tx);text-decoration:none}
+.platforms .pf-group a:hover{color:var(--acc);text-decoration:underline}
