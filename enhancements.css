@@ -6,3 +6,13 @@
 .playlists button { background: #0b1834; border: 1px solid var(--ln); border-radius: 999px; padding: 4px 10px; color: var(--tx); cursor: pointer; }
 .playlists button:hover { border-color: var(--acc); background: rgba(56,189,248,.15); }
 .playlists button[aria-pressed=true] { border-color: var(--acc); background: rgba(56,189,248,.15); }
+
+/* Interview video (YouTube) under the hero */
+.interview{max-width:960px;margin:14px auto;padding:14px 16px 12px}
+.interview .interview-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.25rem,3vw,1.8rem);text-align:center;margin:8px 0 12px;line-height:1.2}
+.interview .interview-title a{color:#FFD400;text-decoration:none}
+.interview .interview-title a:hover{text-decoration:underline}
+.interview-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid #3a3366;background:#000}
+.interview-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.interview-cap{text-align:center;color:var(--mu);margin:10px 0 0;font-size:.92rem}
+.interview-cap a{color:var(--acc);white-space:nowrap}
