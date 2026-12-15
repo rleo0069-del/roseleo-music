@@ -612,6 +612,13 @@ def main():
     urls = [f'  <url><loc>{SITE}/</loc></url>'] + [
         f'  <url><loc>{SITE}/song/{s["slug"]}/</loc>' + (f'<lastmod>{s["date"]}</lastmod>' if re.fullmatch(r'\d{4}-\d{2}-\d{2}', s.get('date') or '') else '') + '</url>'
         for s in sorted(live, key=lambda s: plain_title(s).lower())]
+    # landing pages under /listen/ (built by tools/build-listen-pages.py)
+    ld = os.path.join(ROOT, 'listen')
+    if os.path.isdir(ld):
+        for dp, dn, fn in sorted(os.walk(ld)):
+            if 'index.html' in fn:
+                rel = os.path.relpath(dp, ROOT).replace(os.sep, '/')
+                urls.append(f'  <url><loc>{SITE}/{rel}/</loc></url>')
     write_if_changed('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n', changed, check)
     write_if_changed('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n', changed, check)
     if not check:
