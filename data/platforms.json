@@ -157,10 +157,10 @@
     {
       "name": "myTuner",
       "category": "Radio",
-      "url": "",
-      "status": "pending",
+      "url": "https://mytuner-radio.com/radio/odysseyofmusiccom-radio-524900/",
+      "status": "live",
       "date_verified": "2026-12-15",
-      "note": "Pending review; search shows only unrelated Odyssey stations"
+      "note": "Listing confirmed by myTuner email Dec 15 and page title \"OdysseyofMusic.com Radio | Listen Online - myTuner Radio\""
     },
     {
       "name": "Radioguide.fm",
