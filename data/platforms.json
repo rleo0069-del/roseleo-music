@@ -85,10 +85,10 @@
     {
       "name": "Apple Podcasts",
       "category": "Podcast",
-      "url": "",
-      "status": "pending",
+      "url": "https://podcasts.apple.com/us/podcast/odyssey-of-music/id6847484434",
+      "status": "live",
       "date_verified": "2026-12-15",
-      "note": "Submitted; iTunes Search API finds no Odyssey of Music show yet"
+      "note": "Verified via iTunes lookup API (artist Rose Marie Leo, feed Spreaker 7702988) and page title"
     },
     {
       "name": "Goodpods",
