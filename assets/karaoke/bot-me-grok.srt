@@ -1,0 +1,115 @@
+1
+00:00:04,000 --> 00:00:12,800
+Utility Bot – “Assistly” MY GROK bot general-purpose productivity assistant can handle reminders, quick calculations, unit conversions, basic scheduling, and simple information lookups.
+
+2
+00:00:13,000 --> 00:00:21,800
+It helps me manage everyday tasks efficiently without requiring them to switch applications.
+
+3
+00:00:22,000 --> 00:00:30,800
+GROK
+
+4
+00:00:31,000 --> 00:00:39,799
+Research Bot – “FactFinder” MY GROK bot is designed to retrieve and summarise reliable information from trusted sources.
+
+5
+00:00:40,000 --> 00:00:48,799
+I can ask factual questions and receive concise, cited responses, making it valuable for students, professionals, and anyone seeking quick verification of information.
+
+6
+00:00:49,000 --> 00:00:57,799
+GROK
+
+7
+00:00:58,000 --> 00:01:06,799
+Language Bot – “Polyglot” MY GROK bot is a translation and language-practice assistant that supports multiple languages.
+
+8
+00:01:07,000 --> 00:01:15,799
+It translates text, explains grammar points, provides vocabulary practice, and offers conversation prompts for language learners. Learn a new language or 15.
+
+9
+00:01:16,000 --> 00:01:24,799
+GROK
+
+10
+00:01:25,000 --> 00:01:33,799
+Finance Bot – “Ledger” MY GROK bot is a personal-finance helper that tracks my expenses when I log them, provides simple budget summaries, converts currencies, and offers me basic financial literacy tips.
+
+11
+00:01:34,000 --> 00:01:42,799
+It remains non-advisory and focuses on organisation rather than investment recommendations. I learn deeply.
+
+12
+00:01:43,000 --> 00:01:51,799
+GROK
+
+13
+00:01:52,000 --> 00:02:00,799
+Health Bot – “WellnessCheck” MY GROK bot is my personal wellness-oriented bot that reminds me of hydration, movement breaks, or medication schedules (if and when configured by a user).
+
+14
+00:02:01,000 --> 00:02:09,799
+It can also share general, publicly available health information while clearly directing users to qualified professionals for medical advice. It is not a doctor but It is very smart.
+
+15
+00:02:10,000 --> 00:02:18,799
+GROK
+
+16
+00:02:19,000 --> 00:02:27,799
+Community Bot – “ModeratorAid” MY GROK bot is a moderation and community-management assistant that helps enforce rules, answers frequently asked questions, welcomes new members, and flags potential issues for human moderators.
+
+17
+00:02:28,000 --> 00:02:36,799
+It is particularly useful in large online groups or forums. I have a few. Giggles.
+
+18
+00:02:37,000 --> 00:02:45,799
+GROK
+
+19
+00:02:46,000 --> 00:02:54,799
+Accessibility Bot – “ClearVoice” MY GROK bot is focused on accessibility support. I need hands free and I am busy.
+
+20
+00:02:55,000 --> 00:03:03,799
+It can convert text to simplified language, generate alt-text suggestions for images, summarise long posts, or provide reading-level adjustments to make content more inclusive. Sometimes I am lazy.
+
+21
+00:03:04,000 --> 00:03:12,799
+GROK
+
+22
+00:03:13,000 --> 00:03:21,799
+ArchiveBot – “TimeKeeper” MY GROK bot helps me organise and retrieve historical messages, files, or shared resources within a community or personal channel.
+
+23
+00:03:22,000 --> 00:03:30,799
+It can create searchable summaries of past discussions I had or maintain simple knowledge bases.
+
+24
+00:03:31,000 --> 00:03:39,799
+These bots emphasise practical utility, information access, organisation, and support rather than entertainment.
+
+25
+00:03:40,000 --> 00:03:48,799
+Can you hear me?
+
+26
+00:03:49,000 --> 00:03:57,799
+Can you see me
+
+27
+00:03:58,000 --> 00:04:06,799
+Can you feel me?
+
+28
+00:04:07,000 --> 00:04:15,799
+BOT ME
+
+29
+00:04:16,000 --> 00:04:24,799
+I LOVE MY GROK bot
