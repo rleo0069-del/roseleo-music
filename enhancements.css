@@ -251,3 +251,12 @@
 /* 2026-12-19o: Official 24/7 Radio Jingle video smaller and centered */
 .jingle .jingle-frame{max-width:500px}
 @media(max-width:560px){.jingle .jingle-frame{max-width:100%}}
+
+/* 2026-12-19p: Podcast #2 (Grace, Manners & Belonging) more compact than Podcast #1 (Meet the Producer, 420px) */
+#podcast.podcast{max-width:360px;margin-left:auto;margin-right:auto;padding:12px 12px 10px}
+#podcast .pod-main{max-width:100%}
+#podcast .interview-title{font-size:1.1rem;margin:6px 0 8px}
+#podcast .pod-row{justify-content:center;gap:6px}
+#podcast .pod-row .btn{font-size:.78rem;padding:5px 10px}
+#podcast .pod-notes{font-size:.85rem;text-align:center}
+@media(max-width:420px){#podcast.podcast{max-width:320px}}
