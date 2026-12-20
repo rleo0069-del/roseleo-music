@@ -247,3 +247,7 @@
   .dhead .oom-logo,.dhead .oom-logo-poster{max-width:104px}
   .dhead .listen-live-btn .ll-main{font-size:1.45rem}
 }
+
+/* 2026-12-19o: Official 24/7 Radio Jingle video smaller and centered */
+.jingle .jingle-frame{max-width:500px}
+@media(max-width:560px){.jingle .jingle-frame{max-width:100%}}
