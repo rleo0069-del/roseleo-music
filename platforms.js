@@ -2,7 +2,7 @@
 (function(){
   var box=document.getElementById('platformsList'); if(!box) return;
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-  fetch('data/platforms.json?v=20261219b').then(function(r){return r.ok?r.json():null}).then(function(d){
+  fetch('data/platforms.json?v=20261219c').then(function(r){return r.ok?r.json():null}).then(function(d){
     if(!d||!Array.isArray(d.platforms)) return;
     var live=d.platforms.filter(function(p){return p.status==='live'&&p.url});
     var cats=[]; live.forEach(function(p){var c=p.category||'Other'; if(cats.indexOf(c)<0) cats.push(c)});
