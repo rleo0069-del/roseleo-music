@@ -3,19 +3,90 @@
   "updated": "2026-12-19",
   "platforms": [
     {
-      "name": "Spreaker",
+      "name": "Amazon Music / Audible",
       "category": "Podcast",
-      "url": "https://www.spreaker.com/podcast/odyssey-of-music--7702988",
+      "url": "https://music.amazon.com/podcasts/b8be7409-2873-486f-b43a-27b0826a2c28",
+      "status": "live",
+      "date_verified": "2026-12-19",
+      "note": "Verified: page resolves to the Odyssey of Music podcast on Amazon Music"
+    },
+    {
+      "name": "Apple Podcasts",
+      "category": "Podcast",
+      "url": "https://podcasts.apple.com/us/podcast/odyssey-of-music/id6847484434",
+      "status": "live",
+      "date_verified": "2026-12-15",
+      "note": "Verified via iTunes lookup API (artist Rose Marie Leo, feed Spreaker 7702988) and page title"
+    },
+    {
+      "name": "Deezer",
+      "category": "Podcast",
+      "url": "https://www.deezer.com/show/1003884692",
+      "status": "live",
+      "date_verified": "2026-12-19",
+      "note": "Verified via Deezer API (show 'Odyssey of Music', available) and page title"
+    },
+    {
+      "name": "Goodpods",
+      "category": "Podcast",
+      "url": "",
+      "status": "pending",
+      "date_verified": "2026-12-15",
+      "note": "Pending, show not added yet; site behind Cloudflare check"
+    },
+    {
+      "name": "iHeartRadio",
+      "category": "Podcast",
+      "url": "https://iheart.com/podcast/352262413",
+      "status": "live",
+      "date_verified": "2026-12-19",
+      "note": "Verified page title \"Odyssey of Music Podcast - Listen Free | iHeart\""
+    },
+    {
+      "name": "Listen Notes",
+      "category": "Podcast",
+      "url": "",
+      "status": "unverified",
+      "date_verified": "2026-12-15",
+      "note": "Search requires login; no listing URL found"
+    },
+    {
+      "name": "Live Online Radio",
+      "category": "Radio",
+      "url": "https://liveonlineradio.net/odysseyofmusic-com-radio",
       "status": "live",
       "date_verified": "2026-12-15"
     },
     {
-      "name": "Spotify",
-      "category": "Podcast",
-      "url": "https://open.spotify.com/show/5md5Aa9BH9yxAGzP9MgUIH",
+      "name": "myRadioTuner",
+      "category": "Radio",
+      "url": "",
+      "status": "unverified",
+      "date_verified": "2026-12-15",
+      "note": "Reported listed earlier; guessed station URLs return 404 and site search could not be queried"
+    },
+    {
+      "name": "myTuner",
+      "category": "Radio",
+      "url": "https://mytuner-radio.com/radio/odysseyofmusiccom-radio-524900/",
       "status": "live",
       "date_verified": "2026-12-15",
-      "note": "Verified via Spotify oEmbed (show embed titled 'Why Odyssey of Music? An Interview with Rose Marie Leo')"
+      "note": "Listing confirmed by myTuner email Dec 15 and page title \"OdysseyofMusic.com Radio | Listen Online - myTuner Radio\""
+    },
+    {
+      "name": "Online Radio Box",
+      "category": "Radio",
+      "url": "https://onlineradiobox.com/us/odysseyofmusic/",
+      "status": "live",
+      "date_verified": "2026-12-15"
+    },
+    {
+      "name": "Player FM",
+      "category": "Podcast",
+      "url": "",
+      "status": "unverified",
+      "date_verified": "2026-12-15",
+      "note": "Site returns Cloudflare challenge (403); no listing URL found"
     },
     {
       "name": "Podcast Addict",
@@ -25,6 +96,14 @@
       "date_verified": "2026-12-15"
     },
     {
+      "name": "Podcast Index",
+      "category": "Podcast",
+      "url": "",
+      "status": "unverified",
+      "date_verified": "2026-12-15",
+      "note": "Site returns Cloudflare challenge (403); no listing URL found"
+    },
+    {
       "name": "Podchaser",
       "category": "Podcast",
       "url": "https://www.podchaser.com/podcasts/odyssey-of-music-6710352",
@@ -32,12 +111,12 @@
       "date_verified": "2026-12-15"
     },
     {
-      "name": "YouTube",
+      "name": "Podverse",
       "category": "Podcast",
-      "url": "https://www.youtube.com/@OdysseyOfMusicHQ",
-      "status": "live",
+      "url": "",
+      "status": "unverified",
       "date_verified": "2026-12-15",
-      "note": "Rose M Leo channel"
+      "note": "Podverse API search for 'odyssey of music' did not return the show"
     },
     {
       "name": "Radio Browser",
@@ -48,18 +127,12 @@
       "note": "Station 'OdysseyofMusic.com Radio', verified via Radio Browser API and rendered page"
     },
     {
-      "name": "Streema",
+      "name": "Radio Garden",
       "category": "Radio",
-      "url": "https://streema.com/radios/Odyssey_of_Music_Radio",
-      "status": "live",
-      "date_verified": "2026-12-15"
-    },
-    {
-      "name": "Live Online Radio",
-      "category": "Radio",
-      "url": "https://liveonlineradio.net/odysseyofmusic-com-radio",
-      "status": "live",
-      "date_verified": "2026-12-15"
+      "url": "",
+      "status": "unverified",
+      "date_verified": "2026-12-15",
+      "note": "Reported listed earlier, but Radio Garden search finds no OdysseyofMusic station"
     },
     {
       "name": "radio.net",
@@ -69,9 +142,25 @@
       "date_verified": "2026-12-15"
     },
     {
-      "name": "Online Radio Box",
+      "name": "Radioguide.fm",
       "category": "Radio",
-      "url": "https://onlineradiobox.com/us/odysseyofmusic/",
+      "url": "",
+      "status": "pending",
+      "date_verified": "2026-12-15",
+      "note": "Pending review; site returned HTTP 429"
+    },
+    {
+      "name": "Spotify",
+      "category": "Podcast",
+      "url": "https://open.spotify.com/show/5md5Aa9BH9yxAGzP9MgUIH",
+      "status": "live",
+      "date_verified": "2026-12-15",
+      "note": "Verified via Spotify oEmbed (show embed titled 'Why Odyssey of Music? An Interview with Rose Marie Leo')"
+    },
+    {
+      "name": "Spreaker",
+      "category": "Podcast",
+      "url": "https://www.spreaker.com/podcast/odyssey-of-music--7702988",
       "status": "live",
       "date_verified": "2026-12-15"
     },
@@ -83,76 +172,11 @@
       "date_verified": "2026-12-15"
     },
     {
-      "name": "Apple Podcasts",
-      "category": "Podcast",
-      "url": "https://podcasts.apple.com/us/podcast/odyssey-of-music/id6847484434",
+      "name": "Streema",
+      "category": "Radio",
+      "url": "https://streema.com/radios/Odyssey_of_Music_Radio",
       "status": "live",
-      "date_verified": "2026-12-15",
-      "note": "Verified via iTunes lookup API (artist Rose Marie Leo, feed Spreaker 7702988) and page title"
-    },
-    {
-      "name": "iHeartRadio",
-      "category": "Podcast",
-      "url": "https://iheart.com/podcast/352262413",
-      "status": "live",
-      "date_verified": "2026-12-19",
-      "note": "Verified page title \"Odyssey of Music Podcast - Listen Free | iHeart\""
-    },
-    {
-      "name": "Deezer",
-      "category": "Podcast",
-      "url": "https://www.deezer.com/show/1003884692",
-      "status": "live",
-      "date_verified": "2026-12-19",
-      "note": "Verified via Deezer API (show 'Odyssey of Music', available) and page title"
-    },
-    {
-      "name": "Amazon Music / Audible",
-      "category": "Podcast",
-      "url": "https://music.amazon.com/podcasts/b8be7409-2873-486f-b43a-27b0826a2c28",
-      "status": "live",
-      "date_verified": "2026-12-19",
-      "note": "Verified: page resolves to the Odyssey of Music podcast on Amazon Music"
-    },
-    {
-      "name": "Goodpods",
-      "category": "Podcast",
-      "url": "",
-      "status": "pending",
-      "date_verified": "2026-12-15",
-      "note": "Pending, show not added yet; site behind Cloudflare check"
-    },
-    {
-      "name": "Player FM",
-      "category": "Podcast",
-      "url": "",
-      "status": "unverified",
-      "date_verified": "2026-12-15",
-      "note": "Site returns Cloudflare challenge (403); no listing URL found"
-    },
-    {
-      "name": "Listen Notes",
-      "category": "Podcast",
-      "url": "",
-      "status": "unverified",
-      "date_verified": "2026-12-15",
-      "note": "Search requires login; no listing URL found"
-    },
-    {
-      "name": "Podverse",
-      "category": "Podcast",
-      "url": "",
-      "status": "unverified",
-      "date_verified": "2026-12-15",
-      "note": "Podverse API search for 'odyssey of music' did not return the show"
-    },
-    {
-      "name": "Podcast Index",
-      "category": "Podcast",
-      "url": "",
-      "status": "unverified",
-      "date_verified": "2026-12-15",
-      "note": "Site returns Cloudflare challenge (403); no listing URL found"
+      "date_verified": "2026-12-15"
     },
     {
       "name": "TuneIn",
@@ -163,22 +187,6 @@
       "note": "Verified: TuneIn page 'Odyssey of Music' loads (HTTP 200)"
     },
     {
-      "name": "Radio Garden",
-      "category": "Radio",
-      "url": "",
-      "status": "unverified",
-      "date_verified": "2026-12-15",
-      "note": "Reported listed earlier, but Radio Garden search finds no OdysseyofMusic station"
-    },
-    {
-      "name": "myRadioTuner",
-      "category": "Radio",
-      "url": "",
-      "status": "unverified",
-      "date_verified": "2026-12-15",
-      "note": "Reported listed earlier; guessed station URLs return 404 and site search could not be queried"
-    },
-    {
       "name": "TuneYou",
       "category": "Radio",
       "url": "https://tuneyou.com/radio/us/odysseyofmusiccom-radio",
@@ -187,20 +195,12 @@
       "note": "Verified: station page 'OdysseyofMusic.com Radio' loads"
     },
     {
-      "name": "myTuner",
-      "category": "Radio",
-      "url": "https://mytuner-radio.com/radio/odysseyofmusiccom-radio-524900/",
+      "name": "YouTube",
+      "category": "Podcast",
+      "url": "https://www.youtube.com/@OdysseyOfMusicHQ",
       "status": "live",
       "date_verified": "2026-12-15",
-      "note": "Listing confirmed by myTuner email Dec 15 and page title \"OdysseyofMusic.com Radio | Listen Online - myTuner Radio\""
-    },
-    {
-      "name": "Radioguide.fm",
-      "category": "Radio",
-      "url": "",
-      "status": "pending",
-      "date_verified": "2026-12-15",
-      "note": "Pending review; site returned HTTP 429"
+      "note": "Rose M Leo channel"
     }
   ]
 }
