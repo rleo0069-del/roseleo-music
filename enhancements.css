@@ -45,3 +45,130 @@
 .podcast .pod-notes li{margin:3px 0}
 .podcast .pod-notes a{color:var(--acc)}
 @media(max-width:700px){.podcast .pod-grid{grid-template-columns:1fr}.podcast .pod-cover{max-width:220px;margin:0 auto}}
+
+
+/* ===== 2026-12-19d: big hero buttons, red Listen Live, compact right-side date, platform buttons ===== */
+/* Hero nav row: large bold buttons instead of tiny inline text links */
+.dhead .hero-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin:14px 0 0;padding:0}
+.dhead .hero-btns .hero-btn,.dhead .hero-btns .hero-btn:visited{
+  display:inline-flex;align-items:center;justify-content:center;min-height:52px;min-width:128px;padding:12px 22px;
+  font:700 1.15rem/1.1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#FFD400;text-decoration:none;
+  background:linear-gradient(180deg,#16224a,#0b1430);border:2px solid #FFD400;border-radius:14px;
+  box-shadow:0 4px 14px rgba(0,0,0,.45);transition:transform .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease}
+.dhead .hero-btns .hero-btn:hover,.dhead .hero-btns .hero-btn:focus-visible{
+  color:#0b1020;background:#FFD400;text-decoration:none;transform:translateY(-2px);box-shadow:0 6px 18px rgba(255,212,0,.35)}
+.dhead .hero-btns .hero-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* Listen Live: separate, big, bold RED call-to-action under the nav buttons */
+.listen-live-wrap{margin:16px 0 4px;text-align:center}
+.dhead .listen-live-btn,.dhead .listen-live-btn:visited{
+  position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-width:min(420px,100%);min-height:84px;padding:14px 48px;border-radius:18px;
+  color:#fff;text-decoration:none;background:linear-gradient(180deg,#ff2a2a,#c40000);
+  border:3px solid #fff;box-shadow:0 0 0 4px rgba(255,40,40,.35),0 8px 28px rgba(255,0,0,.45);
+  transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.dhead .listen-live-btn .ll-main{font:800 2.1rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-shadow:0 2px 4px rgba(0,0,0,.45)}
+.dhead .listen-live-btn .ll-sub{font:700 .95rem/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;opacity:.95}
+.dhead .listen-live-btn .ll-dot{position:absolute;left:22px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fff;animation:llPulse 1.6s ease-out infinite}
+@keyframes llPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.dhead .listen-live-btn:hover,.dhead .listen-live-btn:focus-visible{color:#fff;text-decoration:none;filter:brightness(1.12);transform:translateY(-2px) scale(1.02);box-shadow:0 0 0 5px rgba(255,80,80,.5),0 10px 32px rgba(255,0,0,.6)}
+.dhead .listen-live-btn:focus-visible{outline:3px solid #FFD400;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){.dhead .listen-live-btn .ll-dot{animation:none}}
+
+/* Date display: much smaller, tucked on the right-hand side of the header */
+.dhead{position:relative}
+.dhead .dright{position:absolute;top:14px;right:16px;flex-direction:column;align-items:center;gap:4px;width:auto;padding:8px 10px;border:1px solid rgba(255,212,0,.35);border-radius:12px;background:rgba(8,10,28,.72)}
+.dhead .djwrap,.dhead .portrait.dj{width:44px;height:44px}
+.dhead .dright .bignum{align-items:center;text-align:center;gap:1px}
+.dhead .bignum b{font-size:1rem;text-shadow:none}
+.dhead .bignum .lbl{font-size:.55rem}
+
+/* "Find Odyssey of Music on": large buttons instead of small text links */
+.platforms{max-width:1040px;padding:16px 18px 20px}
+.platforms .pf-list{grid-template-columns:1fr;gap:14px;margin-top:12px}
+.platforms .pf-group h4{font-size:.95rem;margin:4px 0 10px;text-align:center}
+.platforms .pf-group ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.platforms .pf-group li,.platforms .pf-group li:last-child{padding:0;border-bottom:0}
+.platforms .pf-group a.pf-btn,.platforms .pf-group a.pf-btn:visited{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:12px 18px;
+  font:700 1.1rem/1.15 Inter,system-ui,sans-serif;color:#fff;text-decoration:none;
+  background:linear-gradient(180deg,#16224a,#0b1430);border:2px solid #FFD400;border-radius:14px;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);transition:transform .15s ease,background .15s ease,color .15s ease}
+.platforms .pf-group a.pf-btn .pf-go{color:#FFD400;font-size:1.2rem}
+.platforms .pf-group a.pf-btn:hover,.platforms .pf-group a.pf-btn:focus-visible{color:#0b1020;background:#FFD400;text-decoration:none;transform:translateY(-2px)}
+.platforms .pf-group a.pf-btn:hover .pf-go,.platforms .pf-group a.pf-btn:focus-visible .pf-go{color:#0b1020}
+.platforms .pf-group a.pf-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.platforms .pf-group a.pf-btn.pf-radio{border-color:#ff3b3b;background:linear-gradient(180deg,#3a0d12,#1a0608)}
+.platforms .pf-group a.pf-btn.pf-radio .pf-go{color:#ff6b6b}
+.platforms .pf-group a.pf-btn.pf-radio:hover,.platforms .pf-group a.pf-btn.pf-radio:focus-visible{color:#fff;background:#d40000}
+.platforms .pf-group a.pf-btn.pf-radio:hover .pf-go,.platforms .pf-group a.pf-btn.pf-radio:focus-visible .pf-go{color:#fff}
+.platforms .pf-group.pf-radio h4{color:#ff5a5a}
+
+@media(max-width:900px){
+  /* tablet/mobile: compact date badge sits right-aligned at the top of the header, above the logo */
+  .dhead .dright{position:static;order:-1;align-self:flex-end;flex-direction:row;gap:8px;padding:6px 8px}
+  .dhead .djwrap,.dhead .portrait.dj{width:36px;height:36px}
+  .dhead .dright .bignum{align-items:flex-start;text-align:left}
+}
+@media(max-width:640px){
+  .dhead .hero-btns{gap:8px}
+  .dhead .hero-btns .hero-btn,.dhead .hero-btns .hero-btn:visited{flex:1 1 calc(50% - 8px);min-width:0;min-height:52px;padding:12px 10px;font-size:1.05rem}
+  .listen-live-wrap{margin:14px 0 2px}
+  .dhead .listen-live-btn,.dhead .listen-live-btn:visited{width:100%;min-width:0;min-height:80px;padding:14px 18px 14px 40px}
+  .dhead .listen-live-btn .ll-main{font-size:1.8rem}
+  .dhead .listen-live-btn .ll-dot{left:16px}
+  .platforms .pf-group ul{grid-template-columns:1fr}
+}
+
+/* 2026-12-19d: let the hero button row fit on one line on desktop */
+@media(min-width:901px){.dhead .dtitle{max-width:1100px}.dhead .hero-btns{flex-wrap:nowrap}}
+
+/* ===== 2026-12-19e: buttons moved out of the header into a left panel beside a compact "Meet the Producer" video on the right ===== */
+.intro-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:14px;align-items:stretch;margin:14px 0 0}
+.intro-split>.panel{margin:0;max-width:none}
+.hero-links-panel{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px 20px 22px}
+.hero-links-panel .hlp-title{margin:0 0 8px;text-align:center;font:600 .85rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#FFD400}
+.hero-links-panel .hero-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0}
+.hero-links-panel .hero-btns .hero-btn,.hero-links-panel .hero-btns .hero-btn:visited{
+  display:flex;align-items:center;justify-content:center;min-height:64px;padding:14px 16px;
+  font:700 1.3rem/1.1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#FFD400;text-decoration:none;text-align:center;
+  background:linear-gradient(180deg,#16224a,#0b1430);border:2px solid #FFD400;border-radius:14px;
+  box-shadow:0 4px 14px rgba(0,0,0,.45);transition:transform .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease}
+.hero-links-panel .hero-btns .hero-btn:last-child{grid-column:1/-1}
+.hero-links-panel .hero-btns .hero-btn:hover,.hero-links-panel .hero-btns .hero-btn:focus-visible{color:#0b1020;background:#FFD400;text-decoration:none;transform:translateY(-2px);box-shadow:0 6px 18px rgba(255,212,0,.35)}
+.hero-links-panel .hero-btns .hero-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero-links-panel .listen-live-wrap{margin:16px 0 0}
+.hero-links-panel .listen-live-btn,.hero-links-panel .listen-live-btn:visited{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;
+  min-height:104px;padding:16px 48px;border-radius:18px;color:#fff;text-decoration:none;
+  background:linear-gradient(180deg,#ff2a2a,#c40000);border:3px solid #fff;
+  box-shadow:0 0 0 4px rgba(255,40,40,.35),0 8px 28px rgba(255,0,0,.45);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.hero-links-panel .listen-live-btn .ll-main{font:800 2.4rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-shadow:0 2px 4px rgba(0,0,0,.45)}
+.hero-links-panel .listen-live-btn .ll-sub{font:700 1rem/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.hero-links-panel .listen-live-btn .ll-dot{position:absolute;left:24px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#fff;animation:llPulse 1.6s ease-out infinite}
+.hero-links-panel .listen-live-btn:hover,.hero-links-panel .listen-live-btn:focus-visible{color:#fff;text-decoration:none;filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 0 0 5px rgba(255,80,80,.5),0 10px 32px rgba(255,0,0,.6)}
+.hero-links-panel .listen-live-btn:focus-visible{outline:3px solid #FFD400;outline-offset:5px}
+.intro-split .interview{display:flex;flex-direction:column;justify-content:center;padding:14px 16px 12px}
+.intro-split .interview .interview-title{font-size:clamp(1.15rem,2vw,1.5rem)}
+@media(max-width:900px){
+  .intro-split{grid-template-columns:1fr;gap:12px}
+  .hero-links-panel .listen-live-btn .ll-main{font-size:2rem}
+}
+@media(max-width:640px){
+  .hero-links-panel{padding:14px 12px 16px}
+  .hero-links-panel .hero-btns{gap:8px}
+  .hero-links-panel .hero-btns .hero-btn,.hero-links-panel .hero-btns .hero-btn:visited{min-height:54px;padding:12px 8px;font-size:1.08rem}
+  .hero-links-panel .listen-live-btn,.hero-links-panel .listen-live-btn:visited{min-height:86px;padding:14px 18px 14px 40px}
+  .hero-links-panel .listen-live-btn .ll-dot{left:16px}
+}
+
+/* ===== 2026-12-19f: "Meet the Producer" video compact, like a YouTube thumbnail card (~340px) on the right ===== */
+@media(min-width:901px){
+  .intro-split{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+  .intro-split .interview{width:340px;justify-self:end;padding:12px 12px 10px}
+  .intro-split .interview .interview-title{font-size:1.15rem;margin:6px 0 8px}
+  .intro-split .interview .interview-cap{font-size:.82rem}
+}
+@media(max-width:900px){
+  .intro-split .interview{width:100%;max-width:360px;justify-self:center}
+}
