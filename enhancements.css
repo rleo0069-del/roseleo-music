@@ -197,3 +197,53 @@
 .creator-note a{color:#FFD400;font-weight:600;text-decoration:none;white-space:nowrap}
 .creator-note a:hover{text-decoration:underline}
 .dhead .hero-btns .hero-btn-creator,.dhead .hero-btns .hero-btn-creator:visited{color:#1a0f2e;background:linear-gradient(135deg,#FFE066,#FFD400 50%,#d4af37);border-color:#fff1a8;font-weight:700;box-shadow:0 0 14px rgba(255,212,0,.45)}
+
+/* 2026-12-19m: compact top bar (small logo next to Listen Live), nav links in the header, Music section first */
+.dhead{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo live right" "title title title" "navlabel navlabel navlabel" "nav nav nav";align-items:center;gap:8px 18px;padding:10px 16px;text-align:center}
+.dhead .logowrap{grid-area:logo;width:170px;margin:0;justify-self:start}
+.dhead .oom-logo,.dhead .oom-logo-poster{max-width:170px;border-radius:8px}
+.dhead .logo-mute{right:5px;bottom:5px;width:22px;height:22px;font-size:11px}
+.dhead .listen-live-wrap{grid-area:live;margin:0;justify-self:center;width:100%;max-width:560px}
+.dhead .listen-live-btn,.dhead .listen-live-btn:visited{display:flex;width:100%;min-width:0;min-height:72px;padding:10px 44px;border-radius:16px}
+.dhead .listen-live-btn .ll-main{font-size:clamp(1.5rem,3vw,2.1rem)}
+.dhead .dright{grid-area:right;position:static;justify-self:end;align-self:center;order:0}
+.dhead .dtitle{grid-area:title;width:100%;max-width:900px;margin:0 auto}
+.dhead .dtitle .status{justify-content:center;margin:0}
+.dhead .bio{margin:2px auto 0;font-size:.78rem;line-height:1.4}
+.dhead .hlp-title{grid-area:navlabel;margin:2px 0 0;text-align:center;font:600 .78rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#FFD400}
+.dhead .hero-btns{grid-area:nav;margin:0;gap:8px 10px}
+.dhead .hero-btns .hero-btn,.dhead .hero-btns .hero-btn:visited{min-height:40px;min-width:110px;padding:8px 18px;font-size:1rem;border-radius:12px}
+.music-top{display:block;min-width:0;margin:12px 0 0}
+.music-top>#music{margin-top:0}
+.intro-split{grid-template-columns:minmax(0,1fr);justify-items:center;margin-top:18px}
+.intro-split .interview{width:100%;max-width:420px}
+@media(min-width:901px){
+  .intro-split .interview{width:100%;max-width:420px}
+}
+@media(max-width:900px){
+  .dhead{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo right" "live live" "title title" "navlabel navlabel" "nav nav";gap:8px 12px;padding:10px 12px}
+  .dhead .logowrap{width:140px}
+  .dhead .oom-logo,.dhead .oom-logo-poster{max-width:140px}
+  .dhead .dright{align-self:center;flex-direction:row;gap:8px}
+}
+@media(max-width:520px){
+  .dhead .logowrap{width:118px}
+  .dhead .oom-logo,.dhead .oom-logo-poster{max-width:118px}
+  .dhead .listen-live-btn,.dhead .listen-live-btn:visited{min-height:64px;padding:10px 18px 10px 38px}
+  .dhead .hero-btns .hero-btn,.dhead .hero-btns .hero-btn:visited{flex:1 1 calc(50% - 8px);min-width:0;min-height:42px;padding:9px 8px;font-size:.98rem}
+}
+
+/* 2026-12-19n: remove duplicate book cover beside the podcast video; center podcast media; center Meet the Producer */
+.podcast .pod-grid{grid-template-columns:minmax(0,1fr)}
+.podcast .pod-main{max-width:760px;margin:0 auto;width:100%}
+.intro-split .interview{justify-self:center}
+@media(max-width:900px){
+  .dhead{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo live live" "logo right right" "title title title" "navlabel navlabel navlabel" "nav nav nav"}
+  .dhead .dright{justify-self:center}
+}
+@media(max-width:520px){
+  .dhead{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo live" "right right" "title title" "navlabel navlabel" "nav nav"}
+  .dhead .logowrap{width:104px}
+  .dhead .oom-logo,.dhead .oom-logo-poster{max-width:104px}
+  .dhead .listen-live-btn .ll-main{font-size:1.45rem}
+}
