@@ -1,0 +1,18 @@
+{
+  "intro": "Sing along with Odyssey of Music! Press play to hear the instrumental track, and download the matching lyrics file (.srt) to follow the words in time.",
+  "tracks": [
+    {
+      "id": "cyberpsychosis",
+      "title": "Cyberpsychosis",
+      "instrumental": "assets/karaoke/Cyberpsychosis (Instrumental).mp3",
+      "srt": "assets/karaoke/cyberpsychosis.srt"
+    },
+    {
+      "id": "galactic-compute",
+      "title": "Galactic Compute",
+      "subtitle": "Galactic Compute to Kardashev Type II",
+      "instrumental": "assets/karaoke/Galactic Compute to Kardashev Type II (Instrumental).mp3",
+      "srt": "assets/karaoke/galactic-compute.srt"
+    }
+  ]
+}

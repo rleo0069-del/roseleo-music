@@ -3,6 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261214l">
 <link rel="stylesheet" href="enhancements.css?v=20261214l">
+<link rel="stylesheet" href="karaoke.css?v=20261219k">
 </head><body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="dash" id="top">
@@ -38,7 +39,7 @@
 <section class="panel gauge"><div class="ph"><h2>TRACK PROGRESS</h2><span class="tag" id="gState">IDLE</span></div><div class="gwrap"><svg viewBox="0 0 120 120" class="gsv" aria-hidden="true"><circle cx="60" cy="60" r="50" class="gbg"/><circle cx="60" cy="60" r="50" class="gfg" id="gArc"/></svg><b id="gPct">0%</b></div></section>
 <section class="panel filter"><div class="ph"><span class="ic">▽</span><h2>FILTER</h2><span class="tag">LATEST</span></div>
 <p class="desc">Last songs uploaded <small>(top of the catalog, in channel order)</small></p><ol id="latest" class="latest"></ol>
-<button id="sideT" class="sideT" aria-expanded="false" aria-controls="sideB">☰ All songs</button><div id="sideB" class="sideB"><nav class="snav"><a href="#top">↑ Top</a><a href="#music">Music</a><a href="#books">Books and things</a></nav><h3>All songs <span id="sCount"></span></h3><input id="sFilter" type="search" placeholder="Filter list…" aria-label="Filter song list"><ol id="sList" class="slist"></ol></div></section>
+<button id="sideT" class="sideT" aria-expanded="false" aria-controls="sideB">☰ All songs</button><div id="sideB" class="sideB"><nav class="snav"><a href="#top">↑ Top</a><a href="#music">Music</a><a href="#books">Books and things</a><a href="#karaoke">Karaoke</a></nav><h3>All songs <span id="sCount"></span></h3><input id="sFilter" type="search" placeholder="Filter list…" aria-label="Filter song list"><ol id="sList" class="slist"></ol></div></section>
 <section class="panel analyst"><div class="ph"><span class="ic">😍</span><h2>EAR GASIMS</h2><span class="tag">LIVE</span></div>
 <p class="kpi"><span id="hits" class="hits" title="Global visits, all visitors">✦ <b id="hitn">–</b> visits</span></p>
 <dl class="stats"><dt>Your plays (this browser)</dt><dd id="plays">0</dd><dt>Last song played</dt><dd id="lastPlayed">—</dd></dl></section>
@@ -63,7 +64,7 @@
 <div class="ccol">
 <section class="panel chart"><div class="ph"><h2>WAVEFORM · VISUALIZER</h2><span class="tag">SIMULATED</span></div><div class="cwrap"><canvas id="viz" aria-hidden="true"></canvas><div class="readout"><span class="lbl">energy</span><b id="eNum">0%</b><span class="lbl" id="vTitle">—</span></div></div></section>
 <section class="panel flow"><div class="ph"><h2>LIVE FLOW · NOW PLAYING</h2><span class="tag" id="flowTime">0:00</span></div>
-<nav class="tabs"><a href="#music">Music <b data-sc="music">0</b></a><a href="#books">Books and things <b data-sc="books">0</b></a></nav>
+<nav class="tabs"><a href="#music">Music <b data-sc="music">0</b></a><a href="#books">Books and things <b data-sc="books">0</b></a><a class="karaoke-tab" href="#karaoke">Karaoke <b data-kc>0</b></a></nav>
 <div class="nodes"><button class="node" id="fPrev" aria-label="Previous"><span class="ring"><img class="ncov" alt=""><i>⏮</i></span><small>prev</small></button>
 <button class="node big" id="fPlay" aria-label="Play"><span class="ring"><img class="ncov" alt=""><i id="fPlayI">▶</i></span><small>play / pause</small></button>
 <button class="node" id="fNext" aria-label="Next"><span class="ring"><img class="ncov" alt=""><i>⏭</i></span><small>next</small></button></div>
@@ -80,6 +81,7 @@
 <div id="tags" class="tags" hidden role="group" aria-label="Filter by genre" data-genres="20261115a"></div></div>
 <p id="count" class="count" aria-live="polite"></p><p class="ranknote">Numbers are YouTube view ranks as of Nov 2026.</p><div id="grid"></div></section>
 <section id="books" class="music msec"><h2 class="sec">Books and things</h2><section id="gridBooks" class="grid"></section></section>
+<section id="karaoke" class="music msec" aria-labelledby="karaokeTitle"><h2 class="sec" id="karaokeTitle">Karaoke</h2><p class="karaoke-intro" id="karaokeIntro">Sing along with Odyssey of Music! Press play to hear the instrumental track, and download the matching lyrics file (.srt) to follow the words in time.</p><div id="karaokeList" class="kgrid" aria-live="polite"></div></section>
 </main></div>
 <aside class="ads-col" id="gamesSongs">
 <section class="panel ads" aria-label="Free ads">
@@ -290,4 +292,4 @@
 <div class="adlb-stage" id="adLbStage"></div>
 </div>
 <script src="app.js?v=20261214l"></script>
-<script src="enhancements.js?v=20261129a"></script><script src="platforms.js?v=20261219a"></script><script src="counter.js"></script></body></html>
+<script src="enhancements.js?v=20261129a"></script><script src="platforms.js?v=20261219a"></script><script src="counter.js"></script><script src="karaoke.js?v=20261219k"></script></body></html>
