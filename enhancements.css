@@ -181,3 +181,19 @@
 .jingle-sub a{color:#FFD400;font-weight:600;text-decoration:none;white-space:nowrap}
 .jingle-sub a:hover{text-decoration:underline}
 .jingle .jingle-frame{max-width:720px;margin:0 auto;border:1px solid var(--gold,#d4af37);border-radius:14px;box-shadow:0 0 18px rgba(212,175,55,.22)}
+
+
+/* 2026-12-19h: AI Creator Spotlight — Creator Form */
+.creator{scroll-margin-top:120px;border:1px solid var(--gold,#d4af37);box-shadow:0 0 22px rgba(212,175,55,.25),0 0 40px rgba(124,58,237,.18);background:linear-gradient(160deg,rgba(46,22,92,.85),rgba(14,10,40,.92))}
+.creator .interview-title{color:#FFD400}
+.creator .creator-tag{color:#1a1030;background:linear-gradient(135deg,#FFD400,#d4af37);border-color:#FFD400;font-weight:700}
+.creator-copy{text-align:center;max-width:760px;margin:0 auto 14px;line-height:1.55;font-size:1.02rem}
+.creator-copy strong{color:#FFD400}
+.creator-btn-wrap{text-align:center;margin:6px 0 12px}
+.creator-btn,.creator-btn:visited{display:inline-block;padding:14px 38px;border-radius:999px;font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:800;letter-spacing:.04em;text-decoration:none;color:#1a0f2e;background:linear-gradient(135deg,#FFE066,#FFD400 45%,#d4af37);border:2px solid #fff1a8;box-shadow:0 0 18px rgba(255,212,0,.55),0 0 34px rgba(168,85,247,.35);transition:transform .15s ease,box-shadow .15s ease}
+.creator-btn:hover,.creator-btn:focus-visible{transform:translateY(-2px) scale(1.03);box-shadow:0 0 26px rgba(255,212,0,.8),0 0 46px rgba(168,85,247,.5)}
+.creator-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.creator-note{text-align:center;margin:0;color:var(--tx);font-size:.98rem}
+.creator-note a{color:#FFD400;font-weight:600;text-decoration:none;white-space:nowrap}
+.creator-note a:hover{text-decoration:underline}
+.dhead .hero-btns .hero-btn-creator,.dhead .hero-btns .hero-btn-creator:visited{color:#1a0f2e;background:linear-gradient(135deg,#FFE066,#FFD400 50%,#d4af37);border-color:#fff1a8;font-weight:700;box-shadow:0 0 14px rgba(255,212,0,.45)}
