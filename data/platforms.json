@@ -29,8 +29,8 @@
     {
       "name": "Goodpods",
       "category": "Podcast",
-      "url": "",
-      "status": "pending",
+      "url": "https://goodpods.com/podcasts/odyssey-of-music-777462",
+      "status": "live",
       "date_verified": "2026-12-15",
       "note": "Pending, show not added yet; site behind Cloudflare check"
     },
@@ -83,8 +83,8 @@
     {
       "name": "Player FM",
       "category": "Podcast",
-      "url": "",
-      "status": "unverified",
+      "url": "https://player.fm/series/odyssey-of-music",
+      "status": "live",
       "date_verified": "2026-12-15",
       "note": "Site returns Cloudflare challenge (403); no listing URL found"
     },
