@@ -26,3 +26,22 @@
 .platforms .pf-group li:last-child{border-bottom:0}
 .platforms .pf-group a{color:var(--tx);text-decoration:none}
 .platforms .pf-group a:hover{color:var(--acc);text-decoration:underline}
+
+/* Odyssey of Music Podcast episode (Grace, Manners & Belonging) */
+.podcast{scroll-margin-top:120px}
+.podcast .pod-grid{display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:18px;align-items:start}
+.podcast .pod-cover img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(212,175,55,.55);box-shadow:0 0 18px rgba(212,175,55,.18)}
+.podcast .pod-video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.podcast .pod-audio{margin-top:12px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:#0b1834}
+.podcast .pod-lbl{display:block;font:600 .72rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFD400;margin-bottom:6px}
+.podcast audio{display:block;width:100%}
+.podcast .pod-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.podcast .pod-row .btn{background:#0b1834;color:var(--tx);border:1px solid #3a3366;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.85rem;text-decoration:none}
+.podcast .pod-row .btn:hover{border-color:var(--acc)}
+.podcast .pod-notes{margin-top:14px;padding-top:10px;border-top:1px solid rgba(148,163,184,.18);color:var(--tx);font-size:.92rem;line-height:1.5}
+.podcast .pod-notes h4{margin:0 0 6px;font:600 .74rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFD400}
+.podcast .pod-notes p{margin:0 0 8px}
+.podcast .pod-notes ul{margin:6px 0 0;padding-left:18px}
+.podcast .pod-notes li{margin:3px 0}
+.podcast .pod-notes a{color:var(--acc)}
+@media(max-width:700px){.podcast .pod-grid{grid-template-columns:1fr}.podcast .pod-cover{max-width:220px;margin:0 auto}}
