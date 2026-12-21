@@ -20,7 +20,7 @@
     "blurb": ""
   },
   {
-    "title": "Starlink",
+    "title": "Starlink (Referral Link)",
     "url": "https://starlink.com/?referral=RC-DF-17814596-82115-4",
     "blurb": ""
   },
@@ -37,6 +37,11 @@
   {
     "title": "SpaceX",
     "url": "https://www.spacex.com/",
+    "blurb": ""
+  },
+  {
+    "title": "Grok Bot at SpaceXAI (Referral Link)",
+    "url": "https://grok.com/refer/bot?code=4THKGG6QY7ER",
     "blurb": ""
   }
 ]

@@ -178,17 +178,18 @@ const SITES=[
  {title:'Bored.com',url:'https://www.bored.com/',blurb:'A collection of fun and interesting websites to explore.'},
  {title:'x.com',url:'https://www.x.com/',blurb:'A Global Town Square & Ultimate Chat Room. The Everything APP.'},
  {title:'The Boring Company',url:'https://www.boringcompany.com/',blurb:''},
- {title:'Starlink',url:'https://starlink.com/?referral=RC-DF-17814596-82115-4',blurb:''},
+ {title:'Starlink (Referral Link)',url:'https://starlink.com/?referral=RC-DF-17814596-82115-4',blurb:''},
  {title:'Neuralink',url:'https://www.neuralink.com/',blurb:''},
  {title:'Tesla',url:'https://www.tesla.com/',blurb:''},
- {title:'SpaceX',url:'https://www.spacex.com/',blurb:''}
+ {title:'SpaceX',url:'https://www.spacex.com/',blurb:''},
+ {title:'Grok Bot at SpaceXAI (Referral Link)',url:'https://grok.com/refer/bot?code=4THKGG6QY7ER',blurb:''}
 ];
 function sitesInit(){
   const list=$('#siteList');if(!list)return;
   const draw=arr=>{if(!Array.isArray(arr)||!arr.length)return;
     list.innerHTML=arr.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.blurb?`<span>${esc(s.blurb)}</span>`:''}</li>`).join('')};
   draw(SITES);
-  fetch('data/sites.json?v=20261206a').then(r=>r.ok?r.json():null).then(d=>{if(d)draw(d)}).catch(()=>{})}
+  fetch('data/sites.json?v=20261220b').then(r=>r.ok?r.json():null).then(d=>{if(d)draw(d)}).catch(()=>{})}
 
 const FAV_KEY='rl_favs',FAV_MAX=5;let favs=[];
 const coverOf=s=>{const y=ytId(s.youtube);return asset(s.cover)||(y?`https://i.ytimg.com/vi/${y}/default.jpg`:'')};
