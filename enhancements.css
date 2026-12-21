@@ -318,3 +318,7 @@
 .dgrid .sites .sitelist li{flex:0 1 auto;flex-direction:row;align-items:baseline;gap:6px;padding:5px 12px;border-radius:999px;max-width:100%}
 .dgrid .sites .sitelist span:empty{display:none}
 .dgrid .sites .sitelist a{white-space:nowrap}
+
+/* 2026-12-21b: Track Progress card removed; Ear Gasims, Executor, On the WWW share one full-width row of three */
+.dgrid .analyst,.dgrid .executor,.dgrid .risk{flex:1 1 calc((100% - 20px)/3)}
+@media(max-width:800px){.dgrid .analyst,.dgrid .executor,.dgrid .risk{flex:1 1 100%}}

@@ -157,11 +157,11 @@ function dashTrack(s,go){const y=ytId(s.youtube),img=asset(s.cover)||(y?`https:/
  $('#fTitle').innerHTML=titleHTML(s);$('#fArtist').textContent=s.artist?'· '+s.artist:'';$('#vTitle').innerHTML=titleHTML(s);
  if(go){plays++;try{localStorage.setItem(LS,plays);localStorage.setItem('rl_last',plainTitle(s))}catch(e){}showStats()}}
 function dashPlay(on){playing=!!on;$('#fPlayI').textContent=on?'⏸':'▶';$('#fPlay').setAttribute('aria-label',on?'Pause':'Play');
- $('#stText').textContent=on?'playing':(cur<0?'idle':'paused');$('#gState').textContent=on?'LIVE':(cur<0?'IDLE':'PAUSED');document.body.classList.toggle('isplaying',playing);if(on&&!vraf)vraf=requestAnimationFrame(viz)}
+ $('#stText').textContent=on?'playing':(cur<0?'idle':'paused');document.body.classList.toggle('isplaying',playing);if(on&&!vraf)vraf=requestAnimationFrame(viz)}
 $('#fPlay').onclick=()=>toggle();$('#fPrev').onclick=()=>step(-1);$('#fNext').onclick=()=>step(1);
 function dateTick(){const d=new Date(),p=n=>String(n).padStart(2,'0');$('#bigDate').textContent=p(d.getMonth()+1)+'/'+p(d.getDate())+'/'+d.getFullYear()}
 dateTick();setInterval(dateTick,30000);
-const vc=$('#viz'),vx=vc.getContext('2d'),arc=$('#gArc'),C=2*Math.PI*50,dj=$('#dj');let vraf=0,ph=0;arc.style.strokeDasharray=C;arc.style.strokeDashoffset=C;
+const vc=$('#viz'),vx=vc.getContext('2d'),dj=$('#dj');let vraf=0,ph=0;
 function vsize(){const d=devicePixelRatio||1,r=vc.getBoundingClientRect();vc.width=Math.max(1,r.width*d);vc.height=Math.max(1,r.height*d)}
 addEventListener('resize',vsize);vsize();
 function viz(t){vraf=0;const w=vc.width,h=vc.height;if(!w||!h){vsize()}
