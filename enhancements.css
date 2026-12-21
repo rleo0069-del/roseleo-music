@@ -279,3 +279,42 @@
 #creator-spotlight-1 .spotlight-desc{text-align:center;max-width:640px;margin:12px auto 4px;line-height:1.55;color:var(--tx);font-size:.95rem}
 #creator-spotlight-1 .spotlight-desc strong{color:#FFD400}
 #creator-spotlight-1 .pod-row{justify-content:center}
+
+/* 2026-12-21: Meet the Producer, Podcast and Official 24/7 Radio Jingle as one compact side-by-side row above Music (AI Creator Spotlight untouched) */
+.intro-split.intro-split{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1180px;gap:12px;align-items:stretch;margin:16px auto 0}
+.intro-split > .interview{padding:10px 10px 10px}
+.intro-split > .interview .ph{margin-bottom:4px}
+.intro-split > .interview .ph h2{font-size:.68rem}
+.intro-split > .interview .interview-title{font-size:.98rem;margin:4px 0 6px;line-height:1.2}
+.intro-split .interview-cap{font-size:.76rem;margin-top:8px}
+.intro-split .interview-cap a{white-space:normal}
+.intro-split #radio-jingle{display:flex;flex-direction:column;margin:0;max-width:none}
+.intro-split #radio-jingle .interview-title{font-size:1.15rem}
+.intro-split #radio-jingle .jingle-sub{font-size:.82rem;margin:0 0 8px}
+.intro-split #radio-jingle .jingle-frame{max-width:none;width:100%}
+.intro-split #podcast .pod-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+.intro-split #podcast .pod-row{gap:5px;margin-top:8px}
+.intro-split #podcast .pod-row .btn{font-size:.72rem;padding:4px 8px}
+.intro-split #podcast .pod-notes{margin-top:8px;padding-top:6px;font-size:.76rem}
+.intro-split #podcast .pod-notes h4{margin-bottom:3px;font-size:.68rem}
+.intro-split #podcast .pod-notes p{margin:0}
+@media(max-width:900px){.intro-split.intro-split{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
+@media(max-width:560px){.intro-split.intro-split{grid-template-columns:minmax(0,1fr);max-width:340px}}
+
+/* 2026-12-21: Track progress, Ear Gasims, Executor, On the WWW compact vertically; Interesting Sites full-width horizontal row below them */
+.dgrid .gauge,.dgrid .analyst,.dgrid .executor,.dgrid .risk{align-self:stretch;padding:8px 12px 10px}
+.dgrid .gauge .ph,.dgrid .analyst .ph,.dgrid .executor .ph,.dgrid .risk .ph{margin-bottom:4px}
+.dgrid .gauge .gwrap{width:76px;height:76px;margin:2px auto 0}
+.dgrid .gauge .gwrap b{font-size:1.05rem}
+.dgrid .analyst .kpi{margin:2px 0 4px}
+.dgrid .analyst .stats{margin:0}
+.dgrid .analyst .stats dt,.dgrid .analyst .stats dd{padding-top:1px;padding-bottom:1px}
+.dgrid .executor .xl{margin:2px 0 0}
+.dgrid .executor .xl li{margin:2px 0}
+.dgrid .risk .credits{margin:2px 0 0}
+.dgrid .sites{order:3;flex:1 1 100%;padding:8px 12px 10px}
+.dgrid .sites .ph{margin-bottom:6px}
+.dgrid .sites .sitelist{display:flex;flex-flow:row wrap;gap:6px;justify-content:center}
+.dgrid .sites .sitelist li{flex:0 1 auto;flex-direction:row;align-items:baseline;gap:6px;padding:5px 12px;border-radius:999px;max-width:100%}
+.dgrid .sites .sitelist span:empty{display:none}
+.dgrid .sites .sitelist a{white-space:nowrap}
