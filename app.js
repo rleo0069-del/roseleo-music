@@ -97,7 +97,7 @@ function playlistQueue(){if(!playlistRefs||!playlistRefs.length)return null;cons
 function setPlaylist(refs){playlistRefs=refs&&refs.length?refs.map(String):null;return playlistQueue()||[]}
 function playable(){const q=playlistQueue();if(q)return q;return songs.map((s,i)=>i).sort((a,b)=>rank(songs[a])-rank(songs[b])||songs[a].title.localeCompare(songs[b].title,undefined,{sensitivity:'base'})||a-b).filter(i=>!isAd(songs[i])&&mode(songs[i])!=='link')}
 function stopAll(){audio.pause();if(yt&&ytReady&&yt.stopVideo){ignoreYTEnd=true;yt.stopVideo()}clearInterval(ytTimer)}
-function load(i,go){stopAll();cur=i;chartActive();const s=songs[i];dashTrack(s,go);$('#pTitle').innerHTML=titleHTML(s);const sub=$('#pSub');if(sub){sub.textContent=s.subtitle||'';sub.hidden=!s.subtitle}$('#pArtist').textContent=s.artist||'';
+function load(i,go){stopAll();cur=i;tpEnded=false;tpShow(0);chartActive();const s=songs[i];dashTrack(s,go);$('#pTitle').innerHTML=titleHTML(s);const sub=$('#pSub');if(sub){sub.textContent=s.subtitle||'';sub.hidden=!s.subtitle}$('#pArtist').textContent=s.artist||'';
  const y=ytId(s.youtube),img=asset(s.cover)||(y?`https://i.ytimg.com/vi/${y}/default.jpg`:'');const pc=$('#pCover');pc.hidden=!img;if(img)pc.src=img;
  $('#ytWrap').classList.toggle('on',mode(s)==='youtube');$('#player').classList.remove('closed');const pa=$('#pArt');if(pa){const sh=mode(s)==='audio'&&!!img;pa.hidden=!sh;if(sh)pa.src=img}
  if(mode(s)==='audio'){audio.src=asset(s.audio);audio.volume=+$('#vol').value;if(go){logoHoldSong();audio.play().catch(()=>{})}}
@@ -106,7 +106,7 @@ function load(i,go){stopAll();cur=i;chartActive();const s=songs[i];dashTrack(s,g
 function withYT(cb){if(ytReady)return cb();window._ytq=cb;if(!window.YT){const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}}
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:240,height:136,playerVars:{playsinline:1,controls:0},events:{onReady:()=>{ytReady=true;window._ytq&&window._ytq()},
  onStateChange:e=>{setBtn(e.data===1);if(e.data===1)ignoreYTEnd=false;if(e.data===0){if(ignoreYTEnd){ignoreYTEnd=false;return}step(1)}}}})};
-function ytTick(){if(!ytReady||mode(songs[cur])!=='youtube')return;const d=yt.getDuration(),t=yt.getCurrentTime();$('#cur').textContent=fmt(t);$('#dur').textContent=fmt(d);if(d)$('#seek').value=t/d*100}
+function ytTick(){if(!ytReady||mode(songs[cur])!=='youtube')return;trackProgress();const d=yt.getDuration(),t=yt.getCurrentTime();$('#cur').textContent=fmt(t);$('#dur').textContent=fmt(d);if(d)$('#seek').value=t/d*100}
 function isPlaying(){if(cur<0)return false;return mode(songs[cur])==='audio'?!audio.paused:(ytReady&&yt.getPlayerState&&yt.getPlayerState()===1)}
 function toggle(){if(cur<0){const p=playable();if(p.length)load(p[0],true);return}
  if(mode(songs[cur])==='audio'){if(audio.paused){logoHoldSong();audio.play()}else audio.pause()}else if(ytReady){if(isPlaying())yt.pauseVideo();else{logoHoldSong();yt.playVideo()}}}
@@ -115,6 +115,17 @@ function setBtn(on){dashPlay(on);$('#play').textContent=on?'⏸':'▶';$('#play'
  document.querySelectorAll('[data-play-song]').forEach(b=>{const i=findSongRef(b.getAttribute('data-play-song'));b.textContent=(i===cur&&on)?'Pause':'Play'})}
 $('#play').onclick=toggle;$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play-song]');if(!b)return;e.preventDefault();const i=findSongRef(b.getAttribute('data-play-song'));if(i<0)return;i===cur?toggle():load(i,true)});
+// 2026-12-21f: live Track Progress readout in the WAVEFORM · VISUALIZER card (replaces the static ENERGY 0%)
+let tpEnded=false;
+function tpPct(t,d){t=+t;d=+d;if(!Number.isFinite(d)||d<=0||!Number.isFinite(t))return 0;return Math.min(100,Math.max(0,Math.round(t/d*100)))}
+function tpShow(p){const e=$('#eNum');if(e&&e.textContent!==p+'%')e.textContent=p+'%'}
+function trackProgress(){if(cur<0)return tpShow(0);const m=mode(songs[cur]);
+ if(m==='audio'){if(audio.ended||tpEnded)return tpShow(Number.isFinite(audio.duration)&&audio.duration>0?100:0);return tpShow(tpPct(audio.currentTime,audio.duration))}
+ if(m==='youtube'&&ytReady&&yt.getDuration){try{return tpShow(tpPct(yt.getCurrentTime(),yt.getDuration()))}catch(e){}}
+ tpShow(0)}
+['timeupdate','loadedmetadata','durationchange','seeked','play','pause'].forEach(ev=>audio.addEventListener(ev,()=>{if(ev==='play'||ev==='seeked')tpEnded=false;trackProgress()}));
+audio.addEventListener('ended',()=>{tpEnded=true;trackProgress()});
+audio.addEventListener('emptied',()=>{tpEnded=false;tpShow(0)});
 audio.onplay=()=>setBtn(true);audio.onpause=()=>setBtn(false);audio.onended=()=>step(1);
 audio.ontimeupdate=()=>{$('#cur').textContent=fmt(audio.currentTime);$('#dur').textContent=fmt(audio.duration);if(audio.duration)$('#seek').value=audio.currentTime/audio.duration*100};
 $('#seek').oninput=e=>{if(cur<0)return;const f=e.target.value/100;if(mode(songs[cur])==='audio'){if(audio.duration)audio.currentTime=f*audio.duration}else if(ytReady)yt.seekTo(f*yt.getDuration(),true)};
