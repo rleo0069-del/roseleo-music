@@ -324,7 +324,7 @@
 @media(max-width:800px){.dgrid .analyst,.dgrid .executor,.dgrid .risk{flex:1 1 100%}}
 
 /* 2026-12-21c: Swood Media / AG Agency LIVE ad replaces "Original Art by Rose Marie Leo".
-   Desktop: vertical Swood ad on the left; all other ads in one compact row to its right. */
+   Desktop: vertical Swood ad on the left; all other ads beside it. */
 .ads-col .swood-ad .body{background:linear-gradient(180deg,#0e1912 0%,#070e0a 100%);border-radius:12px}
 .ads-col .swood-ad{border-color:#2f5a3c}
 .swood-ad .swood-brand{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#f3efe6}
@@ -339,26 +339,36 @@
 .swood-ad .swood-links{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:auto;padding-top:6px}
 .swood-ad .swood-links .btn{text-align:center;white-space:normal}
 .swood-ad .swood-cta{background:#f2df7a!important;color:#0b0f0a!important;border-color:#f2df7a!important;font-weight:600}
+/* 2026-12-21e: other ads stacked beside the vertical Swood ad in rows of 4 (4, 4, 3), content-height cards */
+.adrest{display:contents}
+.adstack{display:contents}
 @media(min-width:1101px){
-  .ads-col .adgrid{display:flex;flex-flow:row nowrap;align-items:stretch;gap:8px}
-  .ads-col .adgrid>.swood-ad{flex:0 0 236px;width:236px;max-width:236px}
-  .ads-col .adgrid>.adcard:not(.swood-ad){flex:1 1 0;width:auto;max-width:none;min-width:0}
-  .ads-col .adgrid>.adcard:not(.swood-ad) .body{padding:6px}
-  .ads-col .adgrid>.adcard:not(.swood-ad) h3{font-size:.7rem;line-height:1.2;display:block;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:break-word;hyphens:manual}
-  .ads-col .adgrid>.adcard:not(.swood-ad) .subtitle{font-size:.56rem}
-  .ads-col .adgrid>.adcard:not(.swood-ad) button.ad-frame{aspect-ratio:1/1;max-height:none;border-radius:7px;margin:5px 0}
-  .ads-col .adgrid>.adcard:not(.swood-ad) .ad-zoom{font-size:.52rem;padding:8px 3px 2px;text-align:center}
-  .ads-col .adgrid>.adcard:not(.swood-ad) .meta{font-size:.64rem;line-height:1.3;display:block;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:break-word}
-  .ads-col .adgrid>.adcard:not(.swood-ad) .ad-list{font-size:.58rem;line-height:1.25}
-  .ads-col .adgrid>.adcard:not(.swood-ad) .ad-list li{flex-direction:column;align-items:flex-start;gap:0;padding:1px 0}
-  .ads-col .adgrid>.adcard:not(.swood-ad) .ad-lower{display:flex;flex-direction:column;gap:4px}
-  .ads-col .adgrid>.adcard:not(.swood-ad) .sblib-logo{max-height:54px}
-  .ads-col .adgrid>.adcard:not(.swood-ad) .ad-contact,.ads-col .adgrid>.adcard:not(.swood-ad) .ad-fine{font-size:.58rem;overflow-wrap:break-word}
-  .ads-col .adgrid>.adcard:not(.swood-ad) .row{display:flex;flex-direction:column;align-items:stretch;gap:4px}
-  .ads-col .adgrid>.adcard:not(.swood-ad) .btn{font-size:.6rem;padding:4px 3px;text-align:center;white-space:normal;line-height:1.2;overflow-wrap:anywhere;min-width:0;max-width:100%;box-sizing:border-box}
-  .ads-col .adgrid>.adcard:not(.swood-ad) .starlink-mark{font-size:.5rem;top:4px}
+  .ads-col .adgrid{display:grid;grid-template-columns:236px minmax(0,1fr);align-items:start;gap:10px}
+  .ads-col .adgrid>.swood-ad{width:236px;max-width:236px;align-self:start}
+  .ads-col .adgrid>.adrest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start;min-width:0}
+  .ads-col .adrest>.adstack{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .ads-col .adrest>.adcard{width:100%;max-width:none;min-width:0;height:auto}
+  .ads-col .adrest>.adcard h3{-webkit-line-clamp:unset;overflow:visible}
+  .ads-col .adrest>.adcard .meta{-webkit-line-clamp:unset;overflow:visible}
   .ads-col .swood-ad .body{padding:10px}
 }
 @media(max-width:1100px){
   .ads-col .adgrid>.swood-ad{max-width:420px}
+}
+
+/* 2026-12-21e: SPCX certificate photo added to the Trump Accounts ad, shown whole at its natural proportions */
+.ads-col #trump-accounts-ad button.ad-frame.trump-spcx{aspect-ratio:1206/1914;height:auto;max-height:none}
+.ads-col #trump-accounts-ad .trump-spcx img{width:100%;height:100%;object-fit:contain}
+@media(max-width:1100px){
+  .ads-col .adcard.o1{order:1}
+  .ads-col .adcard.o2{order:2}
+  .ads-col .adcard.o3{order:3}
+  .ads-col .adcard.o4{order:4}
+  .ads-col .adcard.o5{order:5}
+  .ads-col .adcard.o6{order:6}
+  .ads-col .adcard.o7{order:7}
+  .ads-col .adcard.o8{order:8}
+  .ads-col .adcard.o9{order:9}
+  .ads-col .adcard.o10{order:10}
+  .ads-col .adcard.o11{order:11}
 }
