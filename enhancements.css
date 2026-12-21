@@ -372,3 +372,31 @@
   .ads-col .adcard.o10{order:10}
   .ads-col .adcard.o11{order:11}
 }
+
+
+/* 2026-12-21g: Creator Spotlight #1 (podcast) and AG Agency / Swood Media ad side by side, equal halves, same size */
+.creator-ag-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;margin:14px auto}
+.creator-ag-split > #creator-spotlight-1{max-width:none;width:100%;margin:0;display:flex;flex-direction:column}
+.creator-ag-split > #creator-spotlight-1 .spotlight-frame{max-width:none;width:100%}
+.creator-ag-split > #creator-spotlight-1 .spotlight-desc{max-width:none}
+.creator-ag-split > #creator-spotlight-1 .pod-row{margin-top:auto;padding-top:12px}
+.ag-live-ad{margin:0;width:100%;max-width:none;display:flex;flex-direction:column;scroll-margin-top:120px;border:1px solid #b6ff2e;box-shadow:0 0 18px rgba(182,255,46,.18),0 0 36px rgba(168,85,247,.14);background:linear-gradient(160deg,rgba(30,14,62,.9),rgba(10,8,30,.95))}
+.ag-live-ad .ph h2{color:#d9ff7a}
+.ag-live-ad .ag-tag{color:#0d0a1f;background:linear-gradient(135deg,#d9ff3f,#b6ff2e);border-color:#b6ff2e;font-weight:700}
+.ag-live-ad .interview-title{color:#d9ff3f}
+.ag-banner-wrap{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0;padding:14px 0}
+.ag-banner{position:relative;display:block;width:100%;padding:0;border:1px solid rgba(182,255,46,.55);border-radius:14px;overflow:hidden;background:#0b0718;cursor:zoom-in;box-shadow:0 0 18px rgba(168,85,247,.25)}
+.ag-banner img{display:block;width:100%;height:auto}
+.ag-banner:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ag-live-ad .ag-copy{text-align:center;margin:0 auto 4px;line-height:1.55;color:var(--tx);font-size:.95rem}
+.ag-live-ad .ag-prod{text-align:center;margin:4px auto 0;color:var(--tx);font-size:.95rem}
+.ag-live-ad .ag-prod strong{color:#d9ff3f}
+.ag-live-ad .ag-links{justify-content:center;margin-top:auto;padding-top:14px}
+.ag-live-ad .ag-links .btn{background:#0b1834;color:var(--tx);border:1px solid #3a3366;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.85rem;text-decoration:none;display:inline-block}
+.ag-live-ad .ag-links .btn:hover{border-color:#b6ff2e}
+.ag-live-ad .ag-links .btn.ag-cta{background:linear-gradient(135deg,#d9ff3f,#b6ff2e);border-color:#b6ff2e;color:#0d0a1f;font-weight:700}
+@media(max-width:820px){
+  .creator-ag-split{grid-template-columns:minmax(0,1fr);gap:12px}
+  .creator-ag-split > #creator-spotlight-1{max-width:700px;justify-self:center}
+  .ag-live-ad{max-width:700px;justify-self:center}
+}
