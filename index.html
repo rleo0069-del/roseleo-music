@@ -373,4 +373,54 @@
 <div class="adlb-stage" id="adLbStage"></div>
 </div>
 <script src="app.js?v=20261221f"></script>
-<script src="enhancements.js?v=20261129a"></script><script src="platforms.js?v=20261221b"></script><script src="counter.js"></script><script src="karaoke.js?v=20261219k"></script></body></html>
+<script src="enhancements.js?v=20261129a"></script><script src="platforms.js?v=20261221b"></script><script src="counter.js"></script><script src="karaoke.js?v=20261219k"></script>
+<!-- ===== Tesla CaraokeMic free ad — Karaoke section (card #3) =====
+     Drop-in: paste this whole block just before </body> in index.html (after <script src="karaoke.js..."></script>).
+     Assets to add to the repo: assets/ads/caraokemic-web.mp4 and assets/ads/caraokemic-poster-720.jpg
+     Why a script: karaoke.js rebuilds #karaokeList.innerHTML from data/karaoke.json after its fetch,
+     so a static <article> inside #karaokeList would be wiped. This appends the card after render and
+     re-appends it if the list is ever re-rendered. The Karaoke tab count [data-kc] stays = track count. -->
+<style>
+.kgrid{align-items:start} /* keep song cards their natural height beside the taller ad card */
+/* Tesla CaraokeMic ad card — reuses .kcard / .khead / .ktitle / .kmeta / .kactions / .kbtn styling */
+.kcard.ktesla{border-color:rgba(212,175,55,.45)}
+.kcard.ktesla .kbadge{flex:0 0 auto;height:30px;padding:0 11px;border-radius:999px;display:grid;place-items:center;font:700 .7rem ui-monospace,monospace;letter-spacing:.08em;color:#000;background:linear-gradient(135deg,var(--gold,#d4af37),#f472b6)}
+.kcard.ktesla .kdur{font-size:.72rem;letter-spacing:.04em}
+.ktesla-video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;border:1px solid rgba(212,175,55,.3);display:block;object-fit:cover}
+.ktesla-copy{margin:0;font-size:.84rem;line-height:1.45;color:#dcdcdc}
+.ktesla-inc{margin:0;font-size:.78rem;line-height:1.45;color:var(--mu,#bdbdbd)}
+.ktesla-inc b{color:#f0a6c8;font-weight:600}
+.kcard.ktesla .kbtn.kdl{white-space:nowrap}
+</style>
+<template id="teslaCaraokeTpl">
+<article class="kcard ktesla" data-kid="tesla-caraokemic" aria-label="Tesla CaraokeMic — featured free ad">
+<div class="khead"><span class="kbadge" aria-hidden="true">TESLA</span><div><h3 class="ktitle">CaraokeMic</h3><p class="ksub">Official Tesla accessory</p></div><span class="kdur">$215</span></div>
+<video class="ktesla-video" controls playsinline preload="metadata" poster="assets/ads/caraokemic-poster-720.jpg" aria-label="Tesla CaraokeMic official product video">
+<source src="assets/ads/caraokemic-web.mp4" type="video/mp4">
+</video>
+<p class="kmeta">Featured · Free ad · Tesla Shop</p>
+<p class="ktesla-copy">Grab the mic, queue up your favorite songs and take your karaoke game to the next level. The CaraokeMic works with your favorite media apps on both the front and rear touchscreens. Features anti-howling technology so all your notes come through crisp and clear. Comes with two wireless microphones that automatically pair with your vehicle and have over 10 hours of continuous singing time per charge.</p>
+<p class="ktesla-inc"><b>Includes:</b> 2x microphones · 1x receiver · 1x data cable · 1x charging cable · 1x storage bag</p>
+<div class="kactions"><a class="kbtn kdl" href="https://shop.tesla.com/product/caraokemic?sku=1997689-00-A" target="_blank" rel="noopener noreferrer">Shop CaraokeMic at Tesla &#8599;</a></div>
+</article>
+</template>
+<script>
+(function () {
+  var list = document.getElementById('karaokeList');
+  var tpl = document.getElementById('teslaCaraokeTpl');
+  if (!list || !tpl) return;
+  function add() {
+    if (list.querySelector('.kcard.ktesla')) return;
+    if (!list.querySelector('.kcard')) return; // wait for karaoke.js to render the tracks
+    list.appendChild(tpl.content.cloneNode(true));
+    var v = list.querySelector('.kcard.ktesla video');
+    if (v) v.addEventListener('play', function () {
+      document.querySelectorAll('#karaokeList audio, #audio').forEach(function (a) { if (!a.paused) a.pause(); });
+    });
+  }
+  new MutationObserver(add).observe(list, { childList: true });
+  add();
+})();
+</script>
+<!-- ===== end Tesla CaraokeMic free ad ===== -->
+</body></html>
