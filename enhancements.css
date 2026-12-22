@@ -415,3 +415,7 @@
 @media(max-width:1200px) and (min-width:761px){.oom-adv-line1{gap:6px 12px}.oom-adv-title{font-size:1.2rem}.oom-adv-rates{font-size:.88rem}.oom-adv-btn,.oom-adv-btn:visited{font-size:.86rem;padding:6px 12px}}
 @media(max-width:1079px) and (min-width:761px){.oom-adv-line1{flex-wrap:wrap;justify-content:center}}
 @media(max-width:760px){.oom-advertise{padding:12px 14px}.oom-adv-line1{flex-direction:column;gap:6px}.oom-adv-title{white-space:normal}.oom-adv-rates{white-space:normal}.oom-adv-btn,.oom-adv-btn:visited{white-space:normal;text-align:center;padding:8px 14px}}
+
+/* 2026-12-21j: Odyssey of Music Monthly (PDF) download button next to YouTube; keep button labels on one line and let the row wrap instead of squashing */
+.dhead .hero-btns .hero-btn-monthly{white-space:nowrap}
+@media(min-width:901px){.dhead .hero-btns{flex-wrap:wrap}}
