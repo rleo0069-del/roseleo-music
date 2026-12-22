@@ -645,3 +645,35 @@ main>.music+.music{margin-top:20px}
 .foot .foot-links{margin:8px 0 0}
 .foot .foot-social{flex-wrap:wrap}
 .foot a.fsoc img{width:26px;height:26px;border-radius:6px;display:block}
+
+/* ===== 2026-12-22: paired cards as two stacked mini-rectangles inside one card box, each with its own Play + Copy link (replaces diagonal slash) ===== */
+.paircell{display:flex;flex-direction:column;gap:6px;padding:6px;overflow:hidden}
+.paircell>.pairmain,.paircell>.pairside{position:relative;inset:auto;flex:1 1 0;min-height:0;clip-path:none!important;-webkit-clip-path:none!important}
+.paircell::after{display:none}
+.paircell .card{position:relative;inset:auto;height:100%;display:flex;flex-direction:column;border:1px solid rgba(212,175,55,.45)!important;border-radius:9px;overflow:hidden;background:rgba(6,8,22,.45)}
+.paircell .cover{position:relative;inset:auto;flex:1 1 auto;min-height:44px;aspect-ratio:auto}
+.paircell .cover::after{display:none}
+.paircell .body{position:static;max-width:none!important;padding:4px 6px 6px;align-items:flex-start!important;text-align:left!important}
+.pairmain .body{top:auto;right:auto}
+.pairside .body{bottom:auto;left:auto}
+.paircell .meta{display:none}
+.paircell .row{justify-content:flex-start!important;gap:4px;margin-top:3px}
+.paircell .row .copylink{display:inline-block;font-size:.62rem;padding:2px 7px}
+.paircell .row a.btn.yticon{display:none}
+#grid .paircell .cover .pbtn,.paircell .cover .pbtn{width:26px;height:26px;right:4px;left:auto;top:auto;bottom:4px;transform:none}
+.pairmain .cover .rn{left:4px;right:auto;top:4px}
+.pairside .cover .rn{left:4px;right:auto;top:4px;bottom:auto}
+.pairmain .body::before{content:"VIDEO";order:-1}
+.pairside .body .pairlbl{order:-1}
+
+/* ===== 2026-12-22: "All songs" list moved to the top of Music, collapsible on phones AND desktop ===== */
+.allsongs-top{margin:12px 0 4px}
+.allsongs-top .sideT{display:inline-block;background:#1d1840;color:var(--tx);border:1px solid #d4af37;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.allsongs-top .sideB{display:none;flex-direction:column;margin-top:8px;padding:10px 12px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(6,8,22,.45)}
+.allsongs-top .sideB.open{display:flex}
+.allsongs-top .slist{max-height:50vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* 2026-12-22a: keep the Music heading below the fixed top player when jumping to #music */
+#music,.music{scroll-margin-top:146px}
+@media(max-width:760px){#music,.music{scroll-margin-top:228px}}
+#grid .card .cover,#grid .card h3,#gridBooks .card .cover,#gridBooks .card h3{cursor:pointer}

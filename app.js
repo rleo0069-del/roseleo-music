@@ -217,6 +217,17 @@ function favInit(){loadFavs();drawFavs();document.addEventListener('click',e=>{c
 document.getElementById('pClose')&&document.getElementById('pClose').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();try{stopAll();setBtn(false)}catch(_){}document.getElementById('player').classList.add('closed');logoReleaseSong()});
 window.oomLogoAd=on=>{logoAdHold=!!on;on?logoPause():logoTryPlay()};
 window.load=load;window.playable=playable;window.render=render;window.findSongRef=findSongRef;window.setPlaylist=setPlaylist;window.step=step;
+
+/* 2026-12-22a: tap/click a song cover or title to play it (buttons, links, Copy link, Lyrics and the action row keep their own behavior) */
+document.addEventListener('click',e=>{
+ const t=e.target;if(!t||!t.closest)return;
+ const card=t.closest('#grid .card, #gridBooks .card');if(!card)return;
+ if(t.closest('button, a, input, select, textarea, .row, .lyrics, .favbtn, .pbtn, .copylink, [data-open-lb]'))return;
+ if(!t.closest('.cover, h3'))return;
+ const i=songs.findIndex(s=>String(s.id)===card.dataset.sid);if(i<0)return;
+ if(mode(songs[i])==='link')return;
+ i===cur?toggle():load(i,true);
+});
 })();
 
 (()=>{const P=document.getElementById('player'),g=P&&P.querySelector('.pgrip');if(!g)return;let sx,sy,ox,oy,d=false,pid=null;
@@ -251,4 +262,10 @@ document.addEventListener('click',e=>{const openBtn=e.target.closest('[data-open
 close&&close.addEventListener('click',e=>{e.stopPropagation();hide()});
 lb.addEventListener('click',e=>{if(e.target===lb)hide()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden){e.preventDefault();hide()}});
+})();
+
+/* 2026-12-22: All songs drawer toggles on every screen size */
+(()=>{const t=document.getElementById('sideT'),b=document.getElementById('sideB');if(!t||!b)return;
+ t.onclick=()=>{const o=b.classList.toggle('open');t.setAttribute('aria-expanded',o)};
+ document.getElementById('sList').addEventListener('click',()=>{b.classList.remove('open');t.setAttribute('aria-expanded','false')});
 })();
