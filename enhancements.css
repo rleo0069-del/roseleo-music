@@ -419,3 +419,57 @@
 /* 2026-12-21j: Odyssey of Music Monthly (PDF) download button next to YouTube; keep button labels on one line and let the row wrap instead of squashing */
 .dhead .hero-btns .hero-btn-monthly{white-space:nowrap}
 @media(min-width:901px){.dhead .hero-btns{flex-wrap:wrap}}
+
+
+/* ===== 2026-12-21k: Neon artwork #1 (v2) background theme — approved by Rose Dec 21, 2026 ===== */
+/* Background layer: #1 at 60% opacity, screen blend so the starfield shows behind her, soft edge fade */
+.neon-bg-rose{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.60;mix-blend-mode:screen;
+ background:url("assets/oom-neon-bg.jpg") center 30% / cover no-repeat;
+ -webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 46%,#000 45%,rgba(0,0,0,.7) 72%,transparent 100%);
+ mask-image:radial-gradient(ellipse 72% 78% at 50% 46%,#000 45%,rgba(0,0,0,.7) 72%,transparent 100%);}
+@media (max-width:700px){.neon-bg-rose{background-position:center 22%;background-size:auto 78%;
+ -webkit-mask-image:radial-gradient(ellipse 95% 60% at 50% 38%,#000 50%,rgba(0,0,0,.7) 76%,transparent 100%);
+ mask-image:radial-gradient(ellipse 95% 60% at 50% 38%,#000 50%,rgba(0,0,0,.7) 76%,transparent 100%);}}
+/* Hero panel: no box, content floats */
+.dhead.panel{background:transparent !important;border-color:transparent !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
+/* Floating logo */
+.dhead .logowrap{padding:6px;border-radius:16px;background:rgba(8,10,28,.22);border:1px solid rgba(255,255,255,.22);
+ box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 22px rgba(255,47,198,.28),0 0 30px rgba(25,227,255,.20);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+.dhead .oom-logo,.dhead .oom-logo-poster{background:#000;}
+/* Listen Live floats with stronger glow */
+.dhead .listen-live-btn,.dhead .listen-live-btn:visited{box-shadow:0 0 0 4px rgba(255,40,40,.30),0 12px 34px rgba(0,0,0,.55),0 0 40px rgba(255,40,70,.55) !important;}
+/* Floating clock ("our time") */
+.dhead .dright{background:rgba(8,10,28,.26) !important;border:1px solid rgba(255,212,0,.55) !important;
+ box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 18px rgba(255,212,0,.25);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+.dhead .bignum b,.dhead .bignum .lbl{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.7) !important;}
+/* Body copy readability */
+.dhead .bio,.dhead .dtitle,.dhead .status,.dhead .today,.dhead .hlp-title,footer,.sec,.sub,.interview-cap,.bio{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8);}
+.dhead .hlp-title{text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.9) !important;}
+/* Floating song player */
+.player{background:rgba(6,8,22,.34) !important;backdrop-filter:blur(6px) !important;-webkit-backdrop-filter:blur(6px) !important;
+ box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 1px rgba(59,130,246,.35),0 0 26px rgba(59,130,246,.30) !important;}
+.player .pt,.player .pgrip,.player .ps{text-shadow:0 1px 3px #000;}
+/* Cards: light frosted glass so #1 and stars show through */
+.panel,.card,.side,.news,.favitem,.agames li,.favghost{background:rgba(6,8,22,.26) !important;border-color:rgba(255,255,255,.28) !important;
+ backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);}
+.dash .side,.news{background:none !important;border:0 !important;}
+.oom-advertise{background:rgba(10,14,40,.30) !important;}
+.creator{background:linear-gradient(160deg,rgba(46,22,92,.32),rgba(14,10,40,.30)) !important;}
+.ag-live-ad{background:linear-gradient(160deg,rgba(30,14,62,.32),rgba(10,8,28,.30)) !important;}
+.panel *,.card *{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.6);}
+.panel button,.panel .btn,.hero-btn,.oom-adv-btn,.creator-btn{text-shadow:none;}
+.interview-frame,.podcast .pod-video,.ktesla-video{box-shadow:0 8px 24px rgba(0,0,0,.5);}
+
+/* 2026-12-21k: Music section moved to top (under LISTEN & EXPLORE) — frosted glass to match the v2 theme; category cover art stays crisp */
+.music-top{margin:18px 0 0}
+.music-top .album-intro,.music-top .count,.music-top .ranknote,.starthere h3,.playlists>span{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8)}
+.cattile.catall{background:rgba(6,8,22,.30) !important;border-color:rgba(255,255,255,.32) !important;
+ backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+.cattile.catall .catname{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8)}
+#music #search{background:rgba(6,8,22,.30) !important;border-color:rgba(255,255,255,.32) !important;color:var(--tx);
+ backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 6px 18px rgba(0,0,0,.35);}
+#music #search::placeholder{color:rgba(235,235,245,.82);text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.starthere .startcard,.playlists button{background:rgba(6,8,22,.28) !important;border-color:rgba(255,255,255,.30) !important;
+ backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);text-shadow:0 1px 3px rgba(0,0,0,.9);}
+.starthere .startcard:hover,.playlists button:hover,.playlists button[aria-pressed=true]{background:rgba(56,189,248,.22) !important;border-color:var(--acc) !important;}
+#tags.tags button{background:rgba(6,8,22,.28);border-color:rgba(255,255,255,.30);}

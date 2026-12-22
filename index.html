@@ -2,10 +2,12 @@
 <title>Odyssey of Music</title><meta name="description" content="Odyssey of Music: AI Studio by RML"><link rel="canonical" href="https://odysseyofmusic.com/"><meta property="og:title" content="Odyssey of Music · AI Studio by RML"><meta property="og:description" content="Odyssey of Music AI Studio by RML: Songs of inner and outer space, past and future memory, and motion — a catalog of AI-assisted music exploring the cosmos, love, and the future of mind, body and machine. Listen to the full catalog."><meta property="og:type" content="website"><meta property="og:url" content="https://odysseyofmusic.com/"><meta property="og:site_name" content="Odyssey of Music"><meta property="og:image" content="https://odysseyofmusic.com/assets/og-music.jpg?v=20261118i"><meta property="og:image:secure_url" content="https://odysseyofmusic.com/assets/og-music.jpg?v=20261118i"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Odyssey of Music AI Studio by RML: the Music heading, album description, and a collage of cover art"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Odyssey of Music · Rose Leo"><meta name="twitter:description" content="Odyssey of Music AI Studio by RML: Songs of inner and outer space, past and future memory, and motion — a catalog of AI-assisted music exploring the cosmos, love, and the future of mind, body and machine. Listen to the full catalog."><meta name="twitter:image" content="https://odysseyofmusic.com/assets/og-music.jpg?v=20261118i"><meta name="twitter:image:alt" content="Odyssey of Music AI Studio by RML: the Music heading, album description, and a collage of cover art">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261220b">
-<link rel="stylesheet" href="enhancements.css?v=20261221j">
+<link rel="stylesheet" href="enhancements.css?v=20261221k">
 <link rel="stylesheet" href="karaoke.css?v=20261219k">
 </head><body>
 <canvas id="stars" aria-hidden="true"></canvas>
+<!-- Neon artwork #1 background layer (v2 theme, Dec 21 2026) -->
+<div class="neon-bg-rose" aria-hidden="true"></div>
 <div class="dash" id="top">
 <header class="dhead panel">
 <div class="logowrap">
@@ -27,6 +29,11 @@
 </div><h2 class="hlp-title">LISTEN &amp; EXPLORE</h2>
 <nav class="links hero-btns" aria-label="Main links"><a class="hero-btn" href="grokapedia/how-to-win-modeling-contracts.html">About Producer</a><a class="hero-btn" href="#books">Books and things</a><a class="hero-btn" href="#music">Music</a><a class="hero-btn" href="#podcast">Podcast</a><a class="hero-btn hero-btn-creator" href="#creator-form">Creator Form</a><a class="hero-btn" href="https://www.youtube.com/@OdysseyOfMusicHQ" target="_blank" rel="noopener">YouTube</a><a class="hero-btn hero-btn-monthly" href="assets/Odyssey-of-Music-Monthly-Issue-1.pdf" download="Odyssey-of-Music-Monthly-Issue-1.pdf">Odyssey of Music Monthly (PDF)</a></nav>
 </header>
+<div class="music-top">
+<section id="music" class="music"><h2 class="sec">Music</h2><p class="album-intro">Odyssey of Music is a journey through love, space, tech and pure fun. It's over a hundred original songs, from heartfelt romantic ballads to rocket-fueled space anthems, pulsing techno and playful slop core, each one with its own cover art and story.</p><nav id="catbar" class="catbar" aria-label="Song categories"></nav><div class="controls"><input id="search" type="search" placeholder="Search songs…" aria-label="Search songs">
+<div id="tags" class="tags" hidden role="group" aria-label="Filter by genre" data-genres="20261115a"></div></div>
+<p id="count" class="count" aria-live="polite"></p><p class="ranknote">Numbers are YouTube view ranks as of Nov 2026.</p><div id="grid"></div></section>
+</div>
 <script>(function(){var v=document.getElementById('oomLogo');if(v&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();v.removeAttribute('autoplay');}var a=document.getElementById('logoAudio'),b=document.getElementById('logoMute');if(!a)return;try{if(localStorage.getItem('oom-logo-muted')==='1'){a.pause();if(b){b.textContent='🔇';b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Unmute logo music');b.title='Unmute logo music';}}else{a.play().catch(function(){})}}catch(e){}})();</script>
 <section class="panel oom-advertise" id="advertise" aria-labelledby="advertiseTitle">
 <div class="oom-adv-line1"><h2 id="advertiseTitle" class="oom-adv-title">&#128227; Advertise With Odyssey of Music</h2><span class="oom-adv-rates"><strong>2&Prime; &times; 2&Prime; ads $10/issue</strong> &middot; <strong>Full Back Page $100/issue</strong></span><a class="oom-adv-btn" href="assets/Odyssey-of-Music-Advertiser-Media-Kit.pdf" target="_blank" rel="noopener">&#128196; Advertise With Us &middot; Advertiser Media Kit (PDF)</a></div>
@@ -60,11 +67,6 @@
 <p class="interview-cap">Odyssey of Music &mdash; 24/7 Live Radio Jingle &middot; <a class="listen-live" href="https://stream.casthost.net/listen/odyssey_of_music/radio.mp3" target="_blank" rel="noopener">Listen live 24/7 &#8599;</a> &middot; <a href="https://youtu.be/AWhaiL7FXd0" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></p>
 </section></div>
 <script>(function(){var v=document.querySelector('#podcast video'),a=document.querySelector('#podcast audio');if(v&&a){v.addEventListener('play',function(){a.pause()});a.addEventListener('play',function(){v.pause()})}var b=document.getElementById('podCopy');if(b)b.addEventListener('click',function(){var u=location.origin+location.pathname+'#podcast';function ok(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link'},1800)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){})}else{var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}})})();</script>
-<div class="music-top">
-<section id="music" class="music"><h2 class="sec">Music</h2><p class="album-intro">Odyssey of Music is a journey through love, space, tech and pure fun. It's over a hundred original songs, from heartfelt romantic ballads to rocket-fueled space anthems, pulsing techno and playful slop core, each one with its own cover art and story.</p><nav id="catbar" class="catbar" aria-label="Song categories"></nav><div class="controls"><input id="search" type="search" placeholder="Search songs…" aria-label="Search songs">
-<div id="tags" class="tags" hidden role="group" aria-label="Filter by genre" data-genres="20261115a"></div></div>
-<p id="count" class="count" aria-live="polite"></p><p class="ranknote">Numbers are YouTube view ranks as of Nov 2026.</p><div id="grid"></div></section>
-</div>
 <div class="creator-ag-split">
 <section class="panel interview podcast spotlight" id="creator-spotlight-1" aria-label="Creator Spotlight #1: Cyrus">
 <div class="ph"><span class="ic">&#10024;</span><h2>AI CREATOR SPOTLIGHT</h2><span class="tag">CREATOR SPOTLIGHT #1</span></div>
