@@ -291,3 +291,7 @@ body{padding-top:14px !important}
 
 /* Hide redundant idle status + duplicate date line (already shown under DJ girl) */
 .dhead .status{display:none !important}
+
+/* Center the All songs button underneath Search songs and above the song count */
+.allsongs-top{display:flex;flex-direction:column;align-items:center;text-align:center;margin:10px auto 6px}
+.allsongs-top .sideB{width:min(680px,100%);text-align:left}
