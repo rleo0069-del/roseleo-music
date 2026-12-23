@@ -71,37 +71,59 @@
 <audio id="audio" preload="none"></audio></div>
 </div>
 </header>
+<!-- ===== Featured song: waiting for you (right under Listen Live) ===== -->
+<div class="wfy-feature" id="wfyFeature" hidden><div class="wfy-slot" id="wfySlot"></div></div>
+<style>
+.wfy-feature{max-width:980px;margin:6px auto 0;display:flex;justify-content:center}
+.dhead-right>.wfy-feature{width:100%;max-width:220px;margin:8px auto 0}
+.music-top{margin-top:6px!important}
+.wfy-slot{width:180px;max-width:100%}
+.wfy-slot .card{border-color:#d4af37;box-shadow:0 0 14px rgba(212,175,55,.22)}
+.wfy-slot .card .body{padding:6px 8px 8px}
+.wfy-slot .card .body h3{font-size:.85rem;margin:0}
+@media (max-width:520px){.wfy-slot{width:160px}}
+</style>
+<!-- ===== end Featured song ===== -->
 <!-- ===== FCSS Membership card (right under Listen Live) ===== -->
 <section class="panel fcss-home-card" id="fcss-membership" aria-labelledby="fcssHomeTitle">
 <style>
-.fcss-home-card{max-width:980px;margin:14px auto 6px;padding:14px 18px 14px;border:2px solid #d4af37;border-radius:16px;background:linear-gradient(135deg,rgba(22,34,74,.92),rgba(11,16,32,.95));box-shadow:0 0 22px rgba(212,175,55,.22);color:var(--tx,#eee)}
-.fcss-home-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;text-align:left}
-.fcss-home-seal{flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px double #FFD400;background:radial-gradient(circle at 50% 38%,#1d2a5a 0,#070a1c 70%);box-shadow:0 0 14px rgba(255,212,0,.3);font:700 1.15rem/1 'Cormorant Garamond',Georgia,serif;color:#FFD400;letter-spacing:.06em}
-.fcss-home-head{flex:1 1 320px;min-width:0}
-.fcss-home-kicker{margin:0 0 2px;font:600 .72rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7dd3fc}
-.fcss-home-card h2{margin:0;font:700 clamp(1.3rem,2.6vw,1.7rem)/1.15 'Cormorant Garamond',Georgia,serif;color:#FFD400;letter-spacing:.02em}
-.fcss-home-sub{margin:3px 0 0;font-size:.92rem;line-height:1.35}
+.fcss-home-card{max-width:980px;margin:8px auto 0;padding:8px 16px 8px;border:2px solid #d4af37;border-radius:16px;background:linear-gradient(135deg,rgba(22,34,74,.92),rgba(11,16,32,.95));box-shadow:0 0 22px rgba(212,175,55,.22);color:var(--tx,#eee)}
+.fcss-home-row{display:flex;align-items:center;gap:14px}
+.fcss-home-left{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:196px}
+.fcss-home-main{flex:1 1 auto;min-width:0;text-align:left}
+.fcss-home-seal{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px double #FFD400;background:radial-gradient(circle at 50% 38%,#1d2a5a 0,#070a1c 70%);box-shadow:0 0 14px rgba(255,212,0,.3);font:700 1rem/1 'Cormorant Garamond',Georgia,serif;color:#FFD400;letter-spacing:.06em}
+.fcss-home-head{min-width:0}
+.fcss-home-kicker{margin:0 0 1px;font:600 .68rem/1.15 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7dd3fc}
+.fcss-home-card h2{margin:0;font:700 clamp(1.2rem,2.4vw,1.5rem)/1.1 'Cormorant Garamond',Georgia,serif;color:#FFD400;letter-spacing:.02em}
+.fcss-home-sub{margin:2px 0 0;font-size:.86rem;line-height:1.25}
 .fcss-home-sub strong{color:#FFD400}
-.fcss-home-perks{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px}
-.fcss-home-perks li{position:relative;padding:2px 0 2px 18px;font-size:.88rem;line-height:1.35}
+.fcss-home-perks{list-style:none;margin:5px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px}
+.fcss-home-perks li{position:relative;padding:1px 0 1px 16px;font-size:.83rem;line-height:1.25}
 .fcss-home-perks li:before{content:"\2726";position:absolute;left:0;color:#FFD400}
 .fcss-home-perks strong{color:#fff1a8}
-.fcss-home-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin-top:12px}
-.fcss-home-btn,.fcss-home-btn:visited{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;border-radius:12px;border:2px solid #fff1a8;background:linear-gradient(135deg,#FFE066,#FFD400 50%,#d4af37);color:#1a0f2e !important;font:700 .95rem/1.15 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 0 12px rgba(255,212,0,.4)}
+.fcss-home-actions{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;margin:0}
+.fcss-home-btn,.fcss-home-btn:visited{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:32px;padding:5px 10px;border-radius:10px;border:2px solid #fff1a8;background:linear-gradient(135deg,#FFE066,#FFD400 50%,#d4af37);color:#1a0f2e !important;font:700 .82rem/1.15 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 0 12px rgba(255,212,0,.4)}
 .fcss-home-btn.alt,.fcss-home-btn.alt:visited{background:rgba(8,12,30,.9);color:#FFD400 !important;border-color:#d4af37;box-shadow:none}
 .fcss-home-btn:hover,.fcss-home-btn:focus-visible{transform:translateY(-2px)}
 .fcss-home-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.fcss-home-note{margin:8px 0 0;text-align:center;font-size:.8rem;color:#cfd3e6}
-@media (max-width:760px){.fcss-home-perks{grid-template-columns:repeat(2,minmax(0,1fr))}.fcss-home-top{text-align:center;justify-content:center}.fcss-home-head{flex-basis:100%}}
-@media (max-width:460px){.fcss-home-perks{grid-template-columns:1fr}.fcss-home-card{padding:12px 14px}}
+.fcss-home-note{margin:4px 0 0;text-align:left;font-size:.76rem;line-height:1.25;color:#cfd3e6}
+@media (max-width:760px){.fcss-home-perks{grid-template-columns:repeat(2,minmax(0,1fr))}.fcss-home-row{gap:10px}.fcss-home-left{width:170px}}
+@media (max-width:560px){.fcss-home-row{flex-direction:column;align-items:stretch;gap:6px}.fcss-home-left{width:100%;flex-direction:row;justify-content:center;align-items:center;gap:10px}.fcss-home-actions{width:auto;min-width:0;flex:0 1 230px}.fcss-home-main{text-align:center}.fcss-home-note{text-align:center}.fcss-home-perks{text-align:left}}
+@media (max-width:460px){.fcss-home-perks{grid-template-columns:1fr}.fcss-home-card{padding:8px 12px}}
 </style>
-<div class="fcss-home-top">
+<div class="fcss-home-row">
+<div class="fcss-home-left">
 <span class="fcss-home-seal" aria-hidden="true">FCSS</span>
+<div class="fcss-home-actions">
+<a class="fcss-home-btn" href="fcss.html">&#10022; FCSS Membership &amp; Join &#10022;</a>
+<a class="fcss-home-btn alt" href="https://x.com/OdysseyOfMusic" target="_blank" rel="noopener noreferrer">&#127925; Join Now on X &#8599;</a>
+</div>
+</div>
+<div class="fcss-home-main">
 <div class="fcss-home-head">
 <p class="fcss-home-kicker">&#10022; FCSS Membership &#10022;</p>
 <h2 id="fcssHomeTitle">The Frequency Collective of Signal &amp; Sound</h2>
 <p class="fcss-home-sub">Odyssey of Music&rsquo;s creator association &amp; verified member guild &middot; <strong>Yearly memberships $5&ndash;$100/year</strong> across seven yearly tiers, including <strong>Gravitas</strong> ($100/year supporter &amp; donation tier) &middot; never monthly, never over $100/year</p>
-</div>
 </div>
 <ul class="fcss-home-perks">
 <li>Official <strong>FCSS / Odyssey of Music Member Seal</strong> &amp; logo rights</li>
@@ -111,11 +133,9 @@
 <li><strong>Unlimited gift memberships</strong> &middot; businesses &amp; music schools may use OOM Barter Coins</li>
 <li><strong>Join Now on X</strong> (@OdysseyOfMusic) &middot; no mailed checks</li>
 </ul>
-<div class="fcss-home-actions">
-<a class="fcss-home-btn" href="fcss.html">&#10022; FCSS Membership &amp; Join &#10022;</a>
-<a class="fcss-home-btn alt" href="https://x.com/OdysseyOfMusic" target="_blank" rel="noopener noreferrer">&#127925; Join Now on X &#8599;</a>
-</div>
 <p class="fcss-home-note">Payments are made on X. We don&rsquo;t collect payments ourselves, and please do not mail checks.</p>
+</div>
+</div>
 </section>
 <!-- ===== end FCSS Membership card ===== -->
 <div class="music-top">
@@ -517,4 +537,41 @@
 </script>
 <!-- ===== end Tesla CaraokeMic free ad ===== -->
 <script src="tiphat.js?v=20261223a"></script>
+<!-- Featured song: waiting for you placement script -->
+<script>
+(function(){
+function init(){
+ var slot=document.getElementById('wfySlot'),box=document.getElementById('wfyFeature'),gb=document.getElementById('gridBooks');
+ if(!slot||!gb)return;
+ var right=document.querySelector('.dhead-right'),home=box.parentNode,homeNext=box.nextSibling;
+ function dock(){var pl=document.getElementById('player');if(right&&pl&&right.contains(pl)){if(box.parentNode!==right)right.appendChild(box)}else if(box.parentNode!==home){home.insertBefore(box,homeNext)}}
+ dock();
+ function place(){
+  var c=gb.querySelector('.card[data-slug="waiting-for-you"]');
+  if(!c)return;
+  while(slot.firstChild)slot.removeChild(slot.firstChild);
+  slot.appendChild(c);
+  c.removeAttribute('draggable');
+  box.hidden=false;
+ }
+ new MutationObserver(place).observe(gb,{childList:true});
+ place();
+ function song(){var c=slot.querySelector('.card');var L=window.songs||[];return c?L.findIndex(function(s){return String(s.id)===c.dataset.sid}):-1}
+ slot.addEventListener('click',function(e){
+  var t=e.target,card=t.closest('.card');if(!card)return;
+  var cp=t.closest('[data-copy]');
+  if(cp){e.preventDefault();e.stopPropagation();var url='https://odysseyofmusic.com/song/'+encodeURIComponent(card.dataset.slug||card.dataset.sid)+'/';
+   var done=function(){cp.textContent='Copied';cp.classList.add('copied');setTimeout(function(){cp.textContent='Copy link';cp.classList.remove('copied')},1400)};
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(function(){prompt('Copy this link',url)});else prompt('Copy this link',url);return}
+  if(t.closest('button, a, input, select, textarea, .row, .lyrics')){
+   if(!t.closest('[data-play]'))return;
+  } else if(!t.closest('.cover, h3'))return;
+  var i=song();if(i<0||!window.load)return;
+  var pb=document.getElementById('play'),same=card.classList.contains('playing')||(document.getElementById('pTitle')&&document.getElementById('pTitle').textContent.trim().toLowerCase()==='waiting for you');
+  if(same&&pb){pb.click()}else{window.load(i,true)}
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </body></html>
