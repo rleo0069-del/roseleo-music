@@ -473,3 +473,8 @@
  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);text-shadow:0 1px 3px rgba(0,0,0,.9);}
 .starthere .startcard:hover,.playlists button:hover,.playlists button[aria-pressed=true]{background:rgba(56,189,248,.22) !important;border-color:var(--acc) !important;}
 #tags.tags button{background:rgba(6,8,22,.28);border-color:rgba(255,255,255,.30);}
+
+/* 2026-12-23a: prevent Grace, Manners & Belonging podcast buttons from shifting when Copy link is clicked */
+#podcast .pod-row .btn{white-space:nowrap}
+#podCopy{min-width:84px;text-align:center;box-sizing:border-box}
+#podCopy.copied{border-color:var(--gold,#FFD400);color:var(--gold,#FFD400)}
