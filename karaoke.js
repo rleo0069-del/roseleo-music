@@ -47,7 +47,18 @@
       };
       if (b) b.addEventListener('click', () => { if (a.paused) { pauseOthers(a); a.play().catch(() => {}); } else a.pause(); });
       a.addEventListener('play', () => { pauseOthers(a); sync(); });
-      ['pause', 'ended'].forEach(ev => a.addEventListener(ev, sync));
+      a.addEventListener('pause', sync);
+      a.addEventListener('ended', () => {
+        sync();
+        const all = [...list.querySelectorAll('.kcard audio')];
+        const idx = all.indexOf(a);
+        if (all.length > 1 && idx >= 0) {
+          const next = all[(idx + 1) % all.length];
+          pauseOthers(next);
+          next.currentTime = 0;
+          next.play().catch(() => {});
+        }
+      });
       a.addEventListener('loadedmetadata', () => { if (d) d.textContent = fmt(a.duration); });
       a.addEventListener('error', () => { c.classList.add('kerr'); if (b) b.disabled = true; });
     });

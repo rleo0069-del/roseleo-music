@@ -403,11 +403,11 @@
 <div class="adlb-stage" id="adLbStage"></div>
 </div>
 <script src="app.js?v=20261223s"></script>
-<script src="enhancements.js?v=20261129a"></script><script src="platforms.js?v=20261223a"></script><script src="counter.js"></script><script src="karaoke.js?v=20261219k"></script>
+<script src="enhancements.js?v=20261129a"></script><script src="platforms.js?v=20261223a"></script><script src="counter.js"></script><script src="karaoke.js?v=20261223t"></script>
 <!-- ===== Tesla CaraokeMic free ad — Karaoke section (card #3) =====
-     Drop-in: paste this whole block just before </body> in index.html (after <script src="karaoke.js..."></script>).
+     Drop-in: paste this whole block just before </body> in index.html (after <script src="karaoke.js?v=20261223t..."></script>).
      Assets to add to the repo: assets/ads/caraokemic-web.mp4 and assets/ads/caraokemic-poster-720.jpg
-     Why a script: karaoke.js rebuilds #karaokeList.innerHTML from data/karaoke.json after its fetch,
+     Why a script: karaoke.js?v=20261223t rebuilds #karaokeList.innerHTML from data/karaoke.js?v=20261223ton after its fetch,
      so a static <article> inside #karaokeList would be wiped. This appends the card after render and
      re-appends it if the list is ever re-rendered. The Karaoke tab count [data-kc] stays = track count. -->
 <style>
@@ -455,7 +455,7 @@
   if (!list || !tpl) return;
   function add() {
     if (list.querySelector('.kcard.ktesla')) return;
-    if (!list.querySelector('.kcard')) return; // wait for karaoke.js to render the tracks
+    if (!list.querySelector('.kcard')) return; // wait for karaoke.js?v=20261223t to render the tracks
     list.appendChild(tpl.content.cloneNode(true));
     var v = list.querySelector('.kcard.ktesla video');
     if (v) v.addEventListener('play', function () {
