@@ -62,7 +62,7 @@ function catSet(id){const out=new Set(songs.filter(s=>secOf(s)==='music'&&(s.cat
 function drawCatBar(){const bar=$('#catbar');if(!bar||!songs.length)return;
  if(!bar.dataset.built){bar.dataset.built='1';const tot=songs.filter(s=>secOf(s)==='music').length;
   bar.innerHTML=CATS.map(c=>'<button type="button" class="cattile" data-cat="'+c[0]+'" aria-pressed="false"><img src="'+c[2]+'" alt="" width="160" height="160" decoding="async"><span class="catname">'+esc(c[1])+'</span><span class="catn">'+catSet(c[0]).size+'</span></button>').join('')+'<button type="button" class="cattile catall" data-cat="" aria-pressed="false"><span class="catname">All songs</span><span class="catn">'+tot+'</span></button>';
-  bar.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat||null;try{history.replaceState(null,'',cat?location.pathname+location.search+'#category-'+cat:location.pathname+location.search)}catch(_){}render()})}
+  bar.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat||null;try{history.replaceState(null,'',cat?location.pathname+location.search+'#category-'+cat:location.pathname+location.search)}catch(_){}render();requestAnimationFrame(()=>{const first=$('#grid .card')||$('#grid');if(first){first.style.scrollMarginTop='16px';first.scrollIntoView({behavior:'smooth',block:'start'})}})})}
  bar.querySelectorAll('[data-cat]').forEach(b=>{const on=(b.dataset.cat||null)===cat;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
 addEventListener('hashchange',()=>{if(/^#category-/.test(location.hash)){readCatFromUrl();if(songs.length)render()}});
 function render(){const q=$('#search').value.trim().toLowerCase();const cs=cat?catSet(cat):null;
