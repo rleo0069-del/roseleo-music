@@ -265,3 +265,26 @@ body{padding-top:14px !important}
     width:100% !important;
   }
 }
+
+/* Vertical stacked hero nav buttons in exact order at bottom of center column */
+.dhead-center{
+  justify-content:flex-end !important;
+  align-self:stretch !important;
+  padding-bottom:8px;
+}
+.dhead-center .hero-btns{
+  display:flex !important;
+  flex-direction:column !important;
+  flex-wrap:nowrap !important;
+  align-items:stretch !important;
+  width:min(310px,100%) !important;
+  margin:8px auto 0 !important;
+  gap:8px !important;
+}
+.dhead-center .hero-btns .hero-btn,
+.dhead-center .hero-btns .hero-btn:visited{
+  width:100% !important;
+  box-sizing:border-box !important;
+  text-align:center !important;
+  flex:none !important;
+}
