@@ -61,21 +61,25 @@
   .tiphat-btn,.tiphat-btn:visited{font-size:.95rem;padding:10px 16px}
 }
 
-/* Placement: Top Tip Hat alone on top-left (transparent frame), LISTEN LIVE centered on top, OOM Logo + Date on right */
-.dhead > .oom-tiphat{grid-column:1;grid-row:1;justify-self:start;align-self:start;width:184px;max-width:100%;margin:0;padding:6px;overflow:visible;background:rgba(8,10,28,.22) !important;border:1px solid rgba(255,212,0,.45) !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+/* Placement: Top Tip Hat on top-left, LISTEN LIVE centered on top, OOM Logo + bigger DJ girl/Date stacked on right to balance height & width */
+.dhead > .oom-tiphat{grid-column:1;grid-row:1;justify-self:start;align-self:start;width:214px;max-width:100%;margin:0;padding:6px;overflow:visible;background:rgba(8,10,28,.22) !important;border:1px solid rgba(255,212,0,.45) !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
 .dhead > .oom-tiphat .tiphat-inner{flex-direction:column;gap:6px;align-items:center}
-.dhead > .oom-tiphat .tiphat-stage{width:100%;max-width:170px;border-radius:12px;background:transparent}
+.dhead > .oom-tiphat .tiphat-stage{width:100%;max-width:200px;border-radius:12px;background:transparent}
 .dhead > .oom-tiphat .tiphat-copy{flex:0 0 auto;max-width:100%;width:100%}
 .dhead > .oom-tiphat .tiphat-kicker,.dhead > .oom-tiphat .tiphat-title,.dhead > .oom-tiphat .tiphat-cap,.dhead > .oom-tiphat .tiphat-hint{display:none}
 .dhead > .oom-tiphat .tiphat-actions{gap:5px}
-.dhead > .oom-tiphat .tiphat-btn,.dhead > .oom-tiphat .tiphat-btn:visited{flex-direction:column;gap:1px;line-height:1.15;font-size:.76rem;padding:7px 8px;min-height:36px;width:100%;border-radius:10px}
+.dhead > .oom-tiphat .tiphat-btn,.dhead > .oom-tiphat .tiphat-btn:visited{flex-direction:column;gap:1px;line-height:1.15;font-size:.78rem;padding:7px 8px;min-height:36px;width:100%;border-radius:10px}
 .dhead > .oom-tiphat .tiphat-preview{font-size:.72rem;padding:4px 10px;background:rgba(8,10,28,.35)}
 @media(min-width:901px){
-  .dhead{grid-template-areas:"tiphat live logo" "tiphat title right" "tiphat navlabel right" "tiphat nav right" !important;grid-template-columns:190px minmax(0,1fr) 190px !important;align-items:start !important}
+  .dhead{grid-template-areas:"tiphat live logo" "tiphat title right" "tiphat navlabel right" "tiphat nav right" !important;grid-template-columns:220px minmax(0,1fr) 220px !important;align-items:start !important}
   .dhead > .oom-tiphat{grid-area:tiphat;justify-self:start;align-self:start}
   .dhead .listen-live-wrap{grid-area:live;justify-self:center;align-self:start;margin-top:4px}
-  .dhead .logowrap{grid-area:logo;justify-self:end;align-self:start}
-  .dhead .dright{grid-area:right;justify-self:end;align-self:start;margin-top:4px}
+  .dhead .logowrap{grid-area:logo;justify-self:end;align-self:start;width:214px !important;max-width:214px !important}
+  .dhead .oom-logo,.dhead .oom-logo-poster{width:100% !important;max-width:214px !important}
+  .dhead .dright{grid-area:right;justify-self:end;align-self:start;width:214px !important;max-width:214px !important;margin-top:6px;padding:16px 12px !important;gap:10px !important}
+  .dhead .dright .djwrap,.dhead .dright .portrait.dj{width:110px !important;height:110px !important}
+  .dhead .dright .bignum b{font-size:1.35rem !important}
+  .dhead .dright .bignum .lbl{font-size:.72rem !important}
 }
 @media(max-width:900px){
   .dhead{grid-template-areas:"live live live" "logo right right" "tiphat tiphat tiphat" "title title title" "navlabel navlabel navlabel" "nav nav nav" !important}
