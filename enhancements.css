@@ -564,3 +564,29 @@
 @media(max-width:480px){
   .intro-split.media-five-row{grid-template-columns:minmax(0,1fr);max-width:280px}
 }
+
+/* 2026-12-23c: tighten Filter, Ear Gasims, Executor, and On the WWW into one compact horizontal row of 4 */
+.dgrid .filter,
+.dgrid .analyst,
+.dgrid .executor,
+.dgrid .risk{
+  order:2;
+  flex:1 1 calc((100% - 30px) / 4);
+  min-width:0;
+  padding:8px 10px 9px;
+  align-self:stretch;
+}
+.dgrid .filter .ph,.dgrid .analyst .ph,.dgrid .executor .ph,.dgrid .risk .ph{margin-bottom:4px}
+.dgrid .filter .desc{margin:0 0 4px;font-size:.74rem;line-height:1.3}
+.dgrid .filter .latest{margin:0;padding-left:1.35em;font-size:.74rem;line-height:1.4}
+.dgrid .analyst .kpi{margin:0 0 4px}
+.dgrid .analyst .stats{font-size:.74rem;gap:2px 8px}
+.dgrid .executor .xl{font-size:.76rem;line-height:1.5;margin:0}
+.dgrid .risk .credits{font-size:.74rem;line-height:1.5;margin:0}
+.dgrid .risk .gpbtn img{max-width:140px;height:auto}
+@media(max-width:1000px){
+  .dgrid .filter,.dgrid .analyst,.dgrid .executor,.dgrid .risk{flex:1 1 calc((100% - 10px) / 2)}
+}
+@media(max-width:560px){
+  .dgrid .filter,.dgrid .analyst,.dgrid .executor,.dgrid .risk{flex:1 1 100%}
+}
