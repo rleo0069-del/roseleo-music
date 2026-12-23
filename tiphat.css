@@ -61,91 +61,60 @@
   .tiphat-btn,.tiphat-btn:visited{font-size:.95rem;padding:10px 16px}
 }
 
-/* Placement: Top Tip Hat on top-left, LISTEN LIVE centered on top, OOM Logo + bigger DJ girl/Date stacked on right to balance height & width */
-.dhead > .oom-tiphat{grid-column:1;grid-row:1;justify-self:start;align-self:start;width:214px;max-width:100%;margin:0;padding:6px;overflow:visible;background:rgba(8,10,28,.22) !important;border:1px solid rgba(255,212,0,.45) !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
-.dhead > .oom-tiphat .tiphat-inner{flex-direction:column;gap:6px;align-items:center}
-.dhead > .oom-tiphat .tiphat-stage{width:100%;max-width:200px;border-radius:12px;background:transparent}
-.dhead > .oom-tiphat .tiphat-copy{flex:0 0 auto;max-width:100%;width:100%}
-.dhead > .oom-tiphat .tiphat-kicker,.dhead > .oom-tiphat .tiphat-title,.dhead > .oom-tiphat .tiphat-cap,.dhead > .oom-tiphat .tiphat-hint{display:none}
-.dhead > .oom-tiphat .tiphat-actions{gap:5px}
-.dhead > .oom-tiphat .tiphat-btn,.dhead > .oom-tiphat .tiphat-btn:visited{flex-direction:column;gap:1px;line-height:1.15;font-size:.78rem;padding:7px 8px;min-height:36px;width:100%;border-radius:10px}
-.dhead > .oom-tiphat .tiphat-preview{font-size:.72rem;padding:4px 10px;background:rgba(8,10,28,.35)}
-@media(min-width:901px){
-  .dhead{grid-template-areas:"tiphat title logo" "tiphat navlabel right" "tiphat nav right" !important;grid-template-columns:220px minmax(0,1fr) 220px !important;align-items:start !important}
-  .dhead > .oom-tiphat{grid-area:tiphat;justify-self:start;align-self:start}
-  .dhead .listen-live-wrap{grid-area:live;justify-self:center;align-self:start;margin-top:4px}
-  .dhead .logowrap{grid-area:logo;justify-self:end;align-self:start;width:214px !important;max-width:214px !important}
-  .dhead .oom-logo,.dhead .oom-logo-poster{width:100% !important;max-width:214px !important}
-  .dhead .dright{grid-area:right;justify-self:end;align-self:start;width:214px !important;max-width:214px !important;margin-top:6px;padding:16px 12px !important;gap:10px !important}
-  .dhead .dright .djwrap,.dhead .dright .portrait.dj{width:110px !important;height:110px !important}
-  .dhead .dright .bignum b{font-size:1.35rem !important}
-  .dhead .dright .bignum .lbl{font-size:.72rem !important}
-}
-@media(max-width:900px){
-  .dhead{grid-template-areas:"logo right right" "tiphat tiphat tiphat" "title title title" "navlabel navlabel navlabel" "nav nav nav" !important}
-  .dhead > .oom-tiphat{grid-area:tiphat;justify-self:center;width:min(240px,100%)}
-}
-@media(max-width:520px){
-  .dhead{grid-template-areas:"logo right" "tiphat tiphat" "title title" "navlabel navlabel" "nav nav" !important}
-  .dhead > .oom-tiphat{grid-area:tiphat;justify-self:center;width:min(240px,100%)}
-}
+/* ===== 3-column Header: Left (Top Tip Hat + Creator Form), Center (Neon Girl + Nav), Right (Even 3-vertical: OOM Logo, DJ Girl/Date, Anchored Player) ===== */
+body{padding-top:14px !important}
 
-/* ===== Vertical movable player with Listen Live inside (Dec 23 2026) ===== */
-body{padding-top:16px !important}
-.player{
-  display:flex !important;
-  flex-direction:column !important;
-  align-items:stretch !important;
-  gap:8px !important;
-  width:248px;
-  min-width:210px !important;
-  max-width:92vw !important;
-  min-height:190px !important;
-  top:14px;
-  left:calc(50% - 124px);
-  right:auto !important;
-  bottom:auto !important;
-  padding:24px 12px 12px !important;
-  border-radius:14px !important;
+.dhead-left,.dhead-right{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:stretch;
+  width:220px;
+  max-width:100%;
 }
-.player .pgrip{font-size:.58rem;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 24px 0 8px}
-.player .player-live-btn,.player .player-live-btn:visited{
-  position:relative;
+.dhead-center{
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:center;
-  gap:2px;
-  padding:9px 12px 9px 28px;
-  border-radius:11px;
-  border:1.5px solid rgba(255,255,255,.85);
-  background:linear-gradient(135deg,#ff3b3b,#d90429 55%,#9b001c);
-  color:#fff;
-  text-decoration:none;
-  box-shadow:0 0 14px rgba(255,40,70,.55);
-  transition:transform .15s ease,filter .15s ease;
-}
-.player .player-live-btn:hover,.player .player-live-btn:focus-visible{color:#fff;text-decoration:none;filter:brightness(1.12);transform:translateY(-1px)}
-.player .player-live-btn .ll-dot{position:absolute;left:12px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;animation:llPulse 1.6s ease-out infinite}
-.player .player-live-btn .ll-main{font:800 1.02rem/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-shadow:0 1px 3px rgba(0,0,0,.45)}
-.player .player-live-btn .ll-sub{font:700 .66rem/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.92}
-.player .np{justify-content:center;text-align:center}
-.player .pc{justify-content:center;gap:10px}
-.player .ps{width:100%;display:flex;align-items:center;gap:6px}
-.player .ps input[type=range]{flex:1 1 auto;min-width:0}
-.player .pv{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
-.player .pv input[type=range]{width:100%}
-@media(max-width:760px){
-  .player{width:min(260px,88vw);left:calc(50% - min(130px,44vw));top:10px}
+  min-width:0;
 }
 
-/* AI Creator Spotlight — Casting Now: 80% transparent oMo ornate gold/red music-notes background */
+/* Top Tip Hat card inside left column */
+.dhead-left > .oom-tiphat{
+  width:100%;
+  max-width:220px;
+  margin:0;
+  padding:6px;
+  overflow:visible;
+  background:rgba(8,10,28,.22) !important;
+  border:1px solid rgba(255,212,0,.45) !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+.dhead-left > .oom-tiphat .tiphat-inner{flex-direction:column;gap:6px;align-items:center}
+.dhead-left > .oom-tiphat .tiphat-stage{width:100%;max-width:206px;border-radius:12px;background:transparent}
+.dhead-left > .oom-tiphat .tiphat-copy{flex:0 0 auto;max-width:100%;width:100%}
+.dhead-left > .oom-tiphat .tiphat-kicker,
+.dhead-left > .oom-tiphat .tiphat-title,
+.dhead-left > .oom-tiphat .tiphat-cap,
+.dhead-left > .oom-tiphat .tiphat-hint{display:none}
+.dhead-left > .oom-tiphat .tiphat-actions{gap:5px}
+.dhead-left > .oom-tiphat .tiphat-btn,
+.dhead-left > .oom-tiphat .tiphat-btn:visited{flex-direction:column;gap:1px;line-height:1.15;font-size:.78rem;padding:7px 8px;min-height:36px;width:100%;border-radius:10px}
+.dhead-left > .oom-tiphat .tiphat-preview{font-size:.72rem;padding:4px 10px;background:rgba(8,10,28,.35)}
+
+/* AI Creator Spotlight — Casting Now under Top Tip Hat with 80% transparent oMo gold/red music-notes background */
 #creator-form.creator{
   position:relative;
   overflow:hidden;
-  background:rgba(20,4,8,.38) !important;
-  border:1.5px solid rgba(212,175,55,.85);
-  box-shadow:0 0 24px rgba(212,175,55,.28),0 0 42px rgba(155,0,28,.28);
+  width:100%;
+  margin:0 !important;
+  padding:12px 10px !important;
+  border-radius:14px;
+  background:rgba(20,4,8,.42) !important;
+  border:1px solid rgba(212,175,55,.78) !important;
+  box-shadow:0 0 18px rgba(212,175,55,.22),0 0 30px rgba(155,0,28,.24) !important;
 }
 #creator-form.creator::before{
   content:"";
@@ -156,12 +125,141 @@ body{padding-top:16px !important}
   pointer-events:none;
   z-index:0;
 }
-#creator-form.creator > *{
-  position:relative;
-  z-index:1;
+#creator-form.creator > *{position:relative;z-index:1}
+#creator-form.creator .ph{gap:4px;margin-bottom:6px;flex-wrap:wrap;justify-content:center}
+#creator-form.creator .ph h2{font-size:.66rem;letter-spacing:.08em}
+#creator-form.creator .ph .creator-tag{font-size:.58rem;padding:2px 6px}
+#creator-form.creator .interview-title{font-size:1.05rem;line-height:1.18;margin:0 0 6px;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+#creator-form.creator .creator-copy{font-size:.74rem;line-height:1.38;margin:0 0 8px;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+#creator-form.creator .creator-btn-wrap{margin:4px 0 8px}
+#creator-form.creator .creator-btn,
+#creator-form.creator .creator-btn:visited{display:inline-block;width:100%;box-sizing:border-box;padding:9px 10px;font-size:.86rem;border-radius:999px}
+#creator-form.creator .creator-note{font-size:.70rem;line-height:1.35;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+
+/* Right column: even 3-vertical stack (OOM Logo, DJ Girl & Date lifted up, Anchored Song/Radio Player) */
+.dhead-right .logowrap{
+  width:100% !important;
+  max-width:220px !important;
+  margin:0 !important;
 }
-#creator-form.creator .interview-title,
-#creator-form.creator .creator-copy,
-#creator-form.creator .creator-note{
-  text-shadow:0 2px 10px rgba(0,0,0,.85);
+.dhead-right .oom-logo,
+.dhead-right .oom-logo-poster{
+  width:100% !important;
+  max-width:220px !important;
+  display:block;
+}
+.dhead-right .dright{
+  position:static !important;
+  top:auto !important;
+  right:auto !important;
+  width:100% !important;
+  max-width:220px !important;
+  margin:0 !important;
+  padding:14px 10px !important;
+  gap:8px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  background:rgba(8,10,28,.34) !important;
+  border:1px solid rgba(255,212,0,.45) !important;
+  border-radius:14px !important;
+  box-sizing:border-box;
+}
+.dhead-right .dright .djwrap,
+.dhead-right .dright .portrait.dj{width:108px !important;height:108px !important}
+.dhead-right .dright .bignum{align-items:center !important;text-align:center !important}
+.dhead-right .dright .bignum b{font-size:1.32rem !important}
+.dhead-right .dright .bignum .lbl{font-size:.70rem !important}
+
+/* Anchored vertical Song + 24/7 Radio Player */
+#player.player,
+#player.player.closed{
+  position:static !important;
+  top:auto !important;
+  left:auto !important;
+  right:auto !important;
+  bottom:auto !important;
+  transform:none !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  gap:8px !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:220px !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:12px 10px !important;
+  border-radius:14px !important;
+  border:1px solid rgba(255,212,0,.45) !important;
+  background:rgba(8,10,28,.38) !important;
+  box-shadow:none !important;
+  resize:none !important;
+  overflow:visible !important;
+  box-sizing:border-box;
+}
+#player.player .pgrip,
+#player.player .pclose{display:none !important}
+#player.player .player-live-btn,
+#player.player .player-live-btn:visited{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  padding:9px 10px 9px 26px;
+  border-radius:11px;
+  border:1.5px solid rgba(255,255,255,.85);
+  background:linear-gradient(135deg,#ff3b3b,#d90429 55%,#9b001c);
+  color:#fff;
+  text-decoration:none;
+  box-shadow:0 0 14px rgba(255,40,70,.55);
+  transition:transform .15s ease,filter .15s ease;
+}
+#player.player .player-live-btn:hover,
+#player.player .player-live-btn:focus-visible{color:#fff;text-decoration:none;filter:brightness(1.12);transform:translateY(-1px)}
+#player.player .player-live-btn .ll-dot{position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fff;animation:llPulse 1.6s ease-out infinite}
+#player.player .player-live-btn .ll-main{font:800 .96rem/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+#player.player .player-live-btn .ll-sub{font:700 .62rem/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.92}
+#player.player .np{justify-content:center;text-align:center}
+#player.player .pc{justify-content:center;gap:10px}
+#player.player .ps{width:100%;display:flex;align-items:center;gap:6px}
+#player.player .ps input[type=range]{flex:1 1 auto;min-width:0}
+#player.player .pv{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+#player.player .pv input[type=range]{width:100%}
+
+@media(min-width:901px){
+  .dhead{
+    display:grid !important;
+    grid-template-columns:220px minmax(0,1fr) 220px !important;
+    grid-template-areas:"left center right" !important;
+    align-items:start !important;
+    gap:18px !important;
+  }
+  .dhead-left{grid-area:left;justify-self:start}
+  .dhead-center{grid-area:center;padding-top:96px}
+  .dhead-right{grid-area:right;justify-self:end}
+}
+
+@media(max-width:900px){
+  .dhead{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    gap:14px !important;
+  }
+  .dhead-left,.dhead-center,.dhead-right{
+    width:min(320px,100%) !important;
+    align-items:center !important;
+  }
+  .dhead-left > .oom-tiphat,
+  #creator-form.creator,
+  .dhead-right .logowrap,
+  .dhead-right .dright,
+  #player.player{
+    max-width:320px !important;
+    width:100% !important;
+  }
 }
