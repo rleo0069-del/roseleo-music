@@ -424,11 +424,12 @@
 /* Horizontal layout on wide screens: fills the space beside the two song cards */
 .ktesla-media,.ktesla-info{min-width:0;display:flex;flex-direction:column;gap:10px}
 @media(min-width:900px){
-.kcard.ktesla{grid-column:span 2;display:grid;grid-template-columns:minmax(240px,1.05fr) 1fr;gap:16px;align-items:center;align-self:stretch}
-.ktesla-info{gap:7px}
-.ktesla-info .kactions{margin-top:2px}
-.ktesla-info .ktesla-copy{font-size:.8rem;line-height:1.38}
-.ktesla-media{justify-content:center}
+.kcard.ktesla{grid-column:span 2;display:grid;grid-template-columns:minmax(220px,0.95fr) 1fr;gap:14px;align-items:start;align-self:stretch;padding:12px 14px}
+.ktesla-info{gap:5px}
+.ktesla-info .ktesla-copy{font-size:.77rem;line-height:1.34}
+.ktesla-info .ktesla-inc{font-size:.73rem;line-height:1.34}
+.ktesla-media{justify-content:flex-start;align-items:center;gap:8px}
+.ktesla-media .kactions{margin-top:0;justify-content:center}
 }
 </style>
 <template id="teslaCaraokeTpl">
@@ -437,13 +438,13 @@
 <video class="ktesla-video" controls playsinline preload="metadata" poster="assets/ads/caraokemic-poster-720.jpg" aria-label="Tesla CaraokeMic official product video">
 <source src="assets/ads/caraokemic-web.mp4" type="video/mp4">
 </video>
+<div class="kactions"><a class="kbtn kdl" href="https://shop.tesla.com/product/caraokemic?sku=1997689-00-A" target="_blank" rel="noopener noreferrer">Shop Karaoke at Tesla &#8599;</a></div>
 </div>
 <div class="ktesla-info">
 <div class="khead"><span class="kbadge" aria-hidden="true">TESLA</span><div><h3 class="ktitle">CaraokeMic</h3><p class="ksub">Official Tesla accessory</p></div><span class="kdur">$215</span></div>
 <p class="kmeta">Featured · Free ad · Tesla Shop</p>
 <p class="ktesla-copy">Grab the mic, queue up your favorite songs and take your karaoke game to the next level. The CaraokeMic works with your favorite media apps on both the front and rear touchscreens. Features anti-howling technology so all your notes come through crisp and clear. Comes with two wireless microphones that automatically pair with your vehicle and have over 10 hours of continuous singing time per charge.</p>
 <p class="ktesla-inc"><b>Includes:</b> 2x microphones · 1x receiver · 1x data cable · 1x charging cable · 1x storage bag</p>
-<div class="kactions"><a class="kbtn kdl" href="https://shop.tesla.com/product/caraokemic?sku=1997689-00-A" target="_blank" rel="noopener noreferrer">Shop CaraokeMic at Tesla &#8599;</a></div>
 </div>
 </article>
 </template>
