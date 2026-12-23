@@ -108,12 +108,12 @@ window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:240,height:136,
  onStateChange:e=>{setBtn(e.data===1);if(e.data===1)ignoreYTEnd=false;if(e.data===0){if(ignoreYTEnd){ignoreYTEnd=false;return}step(1)}}}})};
 function ytTick(){if(!ytReady||mode(songs[cur])!=='youtube')return;trackProgress();const d=yt.getDuration(),t=yt.getCurrentTime();$('#cur').textContent=fmt(t);$('#dur').textContent=fmt(d);if(d)$('#seek').value=t/d*100}
 function isPlaying(){if(cur<0)return false;return mode(songs[cur])==='audio'?!audio.paused:(ytReady&&yt.getPlayerState&&yt.getPlayerState()===1)}
-function toggle(){if(cur<0){const p=playable();if(p.length)load(p[0],true);return}
- if(mode(songs[cur])==='audio'){if(audio.paused){logoHoldSong();audio.play()}else audio.pause()}else if(ytReady){if(isPlaying())yt.pauseVideo();else{logoHoldSong();yt.playVideo()}}}
+function toggle(){const otherAud=[...document.querySelectorAll('audio')].filter(a=>a!==audio&&!a.paused);if(otherAud.length&&audio.paused&&!(ytReady&&yt.getPlayerState&&yt.getPlayerState()===1)){otherAud.forEach(a=>a.pause());return}if(cur<0){const p=playable();if(p.length)load(p[0],true);return}
+ if(mode(songs[cur])==='audio'){if(audio.paused){otherAud.forEach(a=>a.pause());logoHoldSong();audio.play().catch(()=>{})}else audio.pause()}else if(ytReady){if(isPlaying())yt.pauseVideo();else{otherAud.forEach(a=>a.pause());logoHoldSong();yt.playVideo()}}}
 function step(d){const p=playable();if(!p.length)return;let k=p.indexOf(cur);if(k<0)k=d>=0?-1:0;k=(k+d+p.length)%p.length;load(p[k],true)}
 function setBtn(on){dashPlay(on);$('#play').textContent=on?'⏸':'▶';$('#play').setAttribute('aria-label',on?'Pause':'Play');document.querySelectorAll('.card.playing .pbtn').forEach(b=>b.textContent=on?'⏸':'▶');
  document.querySelectorAll('[data-play-song]').forEach(b=>{const i=findSongRef(b.getAttribute('data-play-song'));b.textContent=(i===cur&&on)?'Pause':'Play'})}
-$('#play').onclick=toggle;$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#play').onclick=toggle;$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#pArt')&&($('#pArt').onclick=toggle);$('#player .np')&&($('#player .np').onclick=toggle);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play-song]');if(!b)return;e.preventDefault();const i=findSongRef(b.getAttribute('data-play-song'));if(i<0)return;i===cur?toggle():load(i,true)});
 // 2026-12-21f: live Track Progress readout in the WAVEFORM · VISUALIZER card (replaces the static ENERGY 0%)
 let tpEnded=false;

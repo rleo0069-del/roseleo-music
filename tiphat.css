@@ -296,3 +296,12 @@ body{padding-top:14px !important}
 .allsongs-top{display:flex;flex-direction:column;align-items:center;text-align:center;margin:10px auto 6px}
 .allsongs-top .sideB{width:min(680px,100%);text-align:left}
 #count.count,.ranknote{text-align:center !important}
+
+/* 2026-12-23q: keep LISTEN LIVE at bottom on mobile/desktop; make player cover/title tap-to-pause */
+#player.player .np{order:1;cursor:pointer}
+#player.player .pc{order:2;position:relative;z-index:2}
+#player.player .ps{order:3}
+#player.player .pv{order:4}
+#player.player .player-live-btn{order:10}
+#player.player #pArt{cursor:pointer}
+#player.player #play{position:relative;z-index:2}
