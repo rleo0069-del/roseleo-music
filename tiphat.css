@@ -230,20 +230,23 @@ body{padding-top:14px !important}
 #player.player .pv{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
 #player.player .pv input[type=range]{width:100%}
 
-@media(min-width:901px){
+@media(min-width:700px){
   .dhead{
     display:grid !important;
-    grid-template-columns:220px minmax(0,1fr) 220px !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+    grid-template-columns:minmax(190px,220px) minmax(0,1fr) minmax(190px,220px) !important;
     grid-template-areas:"left center right" !important;
     align-items:start !important;
-    gap:18px !important;
+    justify-items:stretch !important;
+    gap:14px !important;
   }
-  .dhead-left{grid-area:left;justify-self:start}
-  .dhead-center{grid-area:center;padding-top:96px}
-  .dhead-right{grid-area:right;justify-self:end}
+  .dhead-left{grid-area:left !important;grid-column:1 !important;justify-self:start !important;width:100% !important;max-width:220px !important}
+  .dhead-center{grid-area:center !important;grid-column:2 !important;justify-self:stretch !important;padding-top:96px}
+  .dhead-right{grid-area:right !important;grid-column:3 !important;justify-self:end !important;width:100% !important;max-width:220px !important}
 }
 
-@media(max-width:900px){
+@media(max-width:699px){
   .dhead{
     display:flex !important;
     flex-direction:column !important;
