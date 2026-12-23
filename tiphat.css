@@ -295,3 +295,4 @@ body{padding-top:14px !important}
 /* Center the All songs button underneath Search songs and above the song count */
 .allsongs-top{display:flex;flex-direction:column;align-items:center;text-align:center;margin:10px auto 6px}
 .allsongs-top .sideB{width:min(680px,100%);text-align:left}
+#count.count,.ranknote{text-align:center !important}
