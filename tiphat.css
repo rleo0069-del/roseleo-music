@@ -71,7 +71,7 @@
 .dhead > .oom-tiphat .tiphat-btn,.dhead > .oom-tiphat .tiphat-btn:visited{flex-direction:column;gap:1px;line-height:1.15;font-size:.78rem;padding:7px 8px;min-height:36px;width:100%;border-radius:10px}
 .dhead > .oom-tiphat .tiphat-preview{font-size:.72rem;padding:4px 10px;background:rgba(8,10,28,.35)}
 @media(min-width:901px){
-  .dhead{grid-template-areas:"tiphat live logo" "tiphat title right" "tiphat navlabel right" "tiphat nav right" !important;grid-template-columns:220px minmax(0,1fr) 220px !important;align-items:start !important}
+  .dhead{grid-template-areas:"tiphat title logo" "tiphat navlabel right" "tiphat nav right" !important;grid-template-columns:220px minmax(0,1fr) 220px !important;align-items:start !important}
   .dhead > .oom-tiphat{grid-area:tiphat;justify-self:start;align-self:start}
   .dhead .listen-live-wrap{grid-area:live;justify-self:center;align-self:start;margin-top:4px}
   .dhead .logowrap{grid-area:logo;justify-self:end;align-self:start;width:214px !important;max-width:214px !important}
@@ -82,10 +82,59 @@
   .dhead .dright .bignum .lbl{font-size:.72rem !important}
 }
 @media(max-width:900px){
-  .dhead{grid-template-areas:"live live live" "logo right right" "tiphat tiphat tiphat" "title title title" "navlabel navlabel navlabel" "nav nav nav" !important}
+  .dhead{grid-template-areas:"logo right right" "tiphat tiphat tiphat" "title title title" "navlabel navlabel navlabel" "nav nav nav" !important}
   .dhead > .oom-tiphat{grid-area:tiphat;justify-self:center;width:min(240px,100%)}
 }
 @media(max-width:520px){
-  .dhead{grid-template-areas:"live live" "logo right" "tiphat tiphat" "title title" "navlabel navlabel" "nav nav" !important}
+  .dhead{grid-template-areas:"logo right" "tiphat tiphat" "title title" "navlabel navlabel" "nav nav" !important}
   .dhead > .oom-tiphat{grid-area:tiphat;justify-self:center;width:min(240px,100%)}
+}
+
+/* ===== Vertical movable player with Listen Live inside (Dec 23 2026) ===== */
+body{padding-top:16px !important}
+.player{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  gap:8px !important;
+  width:248px;
+  min-width:210px !important;
+  max-width:92vw !important;
+  min-height:190px !important;
+  top:14px;
+  left:calc(50% - 124px);
+  right:auto !important;
+  bottom:auto !important;
+  padding:24px 12px 12px !important;
+  border-radius:14px !important;
+}
+.player .pgrip{font-size:.58rem;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 24px 0 8px}
+.player .player-live-btn,.player .player-live-btn:visited{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  padding:9px 12px 9px 28px;
+  border-radius:11px;
+  border:1.5px solid rgba(255,255,255,.85);
+  background:linear-gradient(135deg,#ff3b3b,#d90429 55%,#9b001c);
+  color:#fff;
+  text-decoration:none;
+  box-shadow:0 0 14px rgba(255,40,70,.55);
+  transition:transform .15s ease,filter .15s ease;
+}
+.player .player-live-btn:hover,.player .player-live-btn:focus-visible{color:#fff;text-decoration:none;filter:brightness(1.12);transform:translateY(-1px)}
+.player .player-live-btn .ll-dot{position:absolute;left:12px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;animation:llPulse 1.6s ease-out infinite}
+.player .player-live-btn .ll-main{font:800 1.02rem/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.player .player-live-btn .ll-sub{font:700 .66rem/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.92}
+.player .np{justify-content:center;text-align:center}
+.player .pc{justify-content:center;gap:10px}
+.player .ps{width:100%;display:flex;align-items:center;gap:6px}
+.player .ps input[type=range]{flex:1 1 auto;min-width:0}
+.player .pv{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.player .pv input[type=range]{width:100%}
+@media(max-width:760px){
+  .player{width:min(260px,88vw);left:calc(50% - min(130px,44vw));top:10px}
 }
