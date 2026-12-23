@@ -23,13 +23,14 @@ SITE = 'https://odysseyofmusic.com'
 SITE_NAME = 'Odyssey of Music'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GEN_VERSION = '2'          # bump to force every share image to rebuild
-# X only renders twitter:card=player for allowlisted domains; for others it falls
-# back to a SMALL link card. summary_large_image gives the best real result, so
-# the player card is off unless the domain gets approved by X.
-USE_X_PLAYER_CARD = False
+# 2026-12-23: player card ON for every playable song/podcast share page, per Rose:
+# shared links should carry the playable card (twitter:player -> /embed/<slug>/).
+# X only shows twitter:card=player for domains it has allowlisted; elsewhere X falls
+# back to the twitter:image large card, which is still the song's own card image.
+USE_X_PLAYER_CARD = True
 EMBED_AUDIO_W, EMBED_AUDIO_H = 480, 152
 EMBED_VIDEO_W, EMBED_VIDEO_H = 560, 315
-SECTION_LABEL = {'music': 'Music', 'books': 'Books and things'}
+SECTION_LABEL = {'music': 'Music', 'books': 'Books and things', 'podcast': 'Podcast & Video'}
 CACHE = os.path.join(ROOT, '.cache', 'share-src')
 MANIFEST = os.path.join(ROOT, 'tools', 'share-manifest.json')
 FONT_DIRS = ['/usr/share/fonts/truetype/sand-box/google', '/usr/share/fonts', os.path.expanduser('~/.fonts')]
@@ -60,6 +61,9 @@ def yt_id(u):
 def mode(s):
     if s.get('video'): return 'video'
     return 'audio' if s.get('audio') else ('youtube' if yt_id(s.get('youtube')) else 'link')
+
+def page_dir(s): return s.get('_dir') or 'song'   # podcast/featured cards live under /podcast/<slug>/
+def page_url(s): return f'{SITE}/{page_dir(s)}/{s["slug"]}/'
 
 def is_ad(s): return s.get('section') == 'ads' or s.get('genre') == 'Free ads'
 def section(s): return s.get('section') if s.get('section') in SECTION_LABEL else 'music'
@@ -343,7 +347,7 @@ def title_html(s):
 
 def meta_block(s, share_img, img_v):
     slug = s['slug']; m = mode(s); y = yt_id(s.get('youtube'))
-    url = f'{SITE}/song/{slug}/'
+    url = page_url(s)
     title = plain_title(s)
     artist = s.get('artist') or 'Rose Marie Leo'
     desc = description(s)
@@ -393,7 +397,7 @@ def meta_block(s, share_img, img_v):
         t.append('<meta name="twitter:card" content="summary_large_image">')
     t += [f'<meta name="twitter:title" content="{E(title)}">', f'<meta name="twitter:description" content="{E(desc)}">',
           f'<meta name="twitter:image" content="{img}">', f'<meta name="twitter:image:alt" content="{E(alt)}">',
-          f'<link rel="alternate" type="application/json+oembed" href="{SITE}/song/{slug}/oembed.json" title="{E(title)}">']
+          f'<link rel="alternate" type="application/json+oembed" href="{SITE}/{page_dir(s)}/{slug}/oembed.json" title="{E(title)}">']
     ld = {'@context': 'https://schema.org', '@type': 'MusicRecording' if m != 'link' else 'CreativeWork',
           'name': title, 'url': url, 'image': cover_url(s),
           'byArtist': {'@type': 'MusicGroup' if m != 'link' else 'Person', 'name': artist}}
@@ -415,8 +419,8 @@ def meta_block(s, share_img, img_v):
 
 def song_page(s, share_img, img_v, v):
     slug = s['slug']; m = mode(s); y = yt_id(s.get('youtube'))
-    url = f'{SITE}/song/{slug}/'
-    full = f'{SITE}/#song-{slug}'
+    url = page_url(s)
+    full = s.get('_full') or f'{SITE}/#song-{slug}'
     cover = cover_url(s)
     title = plain_title(s)
     artist = s.get('artist') or 'Rose Marie Leo'
@@ -523,7 +527,7 @@ sk.addEventListener('input',function(){if(a.duration)a.currentTime=sk.value/1000
 def embed_page(s):
     slug = s['slug']; m = mode(s); y = yt_id(s.get('youtube'))
     title = plain_title(s); artist = s.get('artist') or 'Rose Marie Leo'
-    url = f'{SITE}/song/{slug}/'
+    url = page_url(s)
     head = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)} · {SITE_NAME} player</title><meta name="robots" content="noindex"><link rel="canonical" href="{url}">'
             f'<style>{CSS_EMBED}{CSS_EMBED_VIDEO if m == "video" else ""}{CSS_CODA_EMBED_FIT if slug == "coda" else ""}</style></head><body>')
@@ -561,6 +565,41 @@ def oembed(s, share_img, img_v):
             'html': f'<iframe src="{SITE}/embed/{slug}/" width="{w}" height="{h}" title="{html.escape(t, quote=True)}" '
                     'style="border:0;border-radius:14px" allow="autoplay; encrypted-media; fullscreen" loading="lazy"></iframe>'}
 
+# ---------- podcast / featured audio-video cards on the homepage (2026-12-23) ----------
+# Each gets its own share page at /podcast/<slug>/ (+ /embed/<slug>/ player, oEmbed, share image).
+PODCASTS = [
+    {'slug': 'creator-spotlight-1-cyrus', 'title': 'Creator Spotlight #1: Cyrus', 'subtitle': 'Inspirational Hip Hop · Odyssey of Music Creator Spotlight',
+     'youtube': 'H4hEpt8lOoo', 'cover': 'assets/covers/01-cyrus-creator-spotlight-cover.png', 'anchor': 'creator-spotlight-1', 'genre': 'Creator Spotlight'},
+    {'slug': 'meet-the-producer', 'title': 'Meet the Producer', 'subtitle': 'Meet the producer Rose Marie Leo of Odysseyofmusic.com',
+     'youtube': 'QV6rPThBzEc', 'cover': 'assets/covers/meet-the-producer-share.jpg', 'anchor': 'interview', 'genre': 'Video Interview'},
+    {'slug': 'grace-manners-and-belonging-podcast', 'title': 'Grace, Manners & Belonging', 'subtitle': 'A Life Guide for Adopted and Foster Youth · Odyssey of Music Podcast',
+     'youtube': '9C1MkI-aZUQ', 'cover': 'assets/covers/grace-manners-belonging-podcast-video.jpg', 'anchor': 'podcast', 'genre': 'Podcast Episode'},
+    {'slug': 'radio-jingle', 'title': 'Official 24/7 Radio Jingle', 'subtitle': 'Odyssey of Music 24/7 Live Radio · Call or text 512-956-9911',
+     'youtube': 'AWhaiL7FXd0', 'cover': 'assets/covers/radio-jingle-share.jpg', 'anchor': 'radio-jingle', 'genre': 'Radio Jingle'},
+]
+
+def podcast_entries():
+    out = []
+    for p in PODCASTS:
+        s = dict(p)
+        s.update({'section': 'podcast', 'artist': 'Rose Marie Leo', '_dir': 'podcast', '_full': f'{SITE}/#{p["anchor"]}'})
+        out.append(s)
+    return out
+
+def sitemap_extras(keep_prefixes):
+    """Keep non-song entries other commits added to sitemap.xml (pages, PDFs)."""
+    path = os.path.join(ROOT, 'sitemap.xml')
+    if not os.path.exists(path): return []
+    out = []
+    for line in open(path, encoding='utf-8').read().splitlines():
+        m = re.search(r'<loc>([^<]+)</loc>', line)
+        if not m: continue
+        loc = m.group(1)
+        if loc.rstrip('/') == SITE: continue
+        if any(loc.startswith(k) for k in keep_prefixes): continue
+        out.append('  ' + line.strip())
+    return out
+
 # ---------- main ----------
 def write_if_changed(path, content, changed, check):
     full = os.path.join(ROOT, path)
@@ -593,31 +632,50 @@ def main():
         write_if_changed(f'embed/{slug}/index.html', embed_page(s), changed, check)
         write_if_changed(f'song/{slug}/oembed.json', json.dumps(oembed(s, share_img, key), ensure_ascii=False, indent=1) + '\n', changed, check)
     # orphans (renamed/removed songs)
+    pods = podcast_entries()
+    for s in pods:
+        slug = s['slug']
+        share_img = f'assets/share/{slug}.jpg'
+        key = hashlib.sha1(json.dumps([GEN_VERSION, cover_identity(s), plain_title(s), s.get('artist'), s.get('subtitle'),
+                                       label(s), 'podcast'], ensure_ascii=False).encode()).hexdigest()[:10]
+        new_manifest[slug] = key
+        if manifest.get(slug) != key or not os.path.exists(os.path.join(ROOT, share_img)):
+            changed.append(share_img)
+            if not check:
+                print('  image', share_img)
+                make_share_image(s, os.path.join(ROOT, share_img))
+        write_if_changed(f'podcast/{slug}/index.html', song_page(s, share_img, key, None), changed, check)
+        write_if_changed(f'embed/{slug}/index.html', embed_page(s), changed, check)
+        write_if_changed(f'podcast/{slug}/oembed.json', json.dumps(oembed(s, share_img, key), ensure_ascii=False, indent=1) + '\n', changed, check)
+    # orphans (renamed/removed songs)
     keep = {s['slug'] for s in live}
-    for d in ('song', 'embed'):
+    embed_keep = keep | {s['slug'] for s in pods}
+    pod_keep = {s['slug'] for s in pods}
+    for d, ks in (('song', keep), ('embed', embed_keep), ('podcast', pod_keep)):
         base = os.path.join(ROOT, d)
         if os.path.isdir(base):
             for n in sorted(os.listdir(base)):
-                if n not in keep and os.path.isdir(os.path.join(base, n)):
+                if n not in ks and os.path.isdir(os.path.join(base, n)):
                     changed.append(f'{d}/{n} (removed)')
                     if not check: shutil.rmtree(os.path.join(base, n))
     sd = os.path.join(ROOT, 'assets', 'share')
     if os.path.isdir(sd):
         for n in sorted(os.listdir(sd)):
-            if n.endswith('.jpg') and n[:-4] not in keep:
+            if n.endswith('.jpg') and n[:-4] not in embed_keep:
                 changed.append(f'assets/share/{n} (removed)')
                 if not check: os.remove(os.path.join(sd, n))
     # sitemap + robots
     today = date.today().isoformat()
-    urls = [f'  <url><loc>{SITE}/</loc></url>'] + [
+    urls = [f'  <url><loc>{SITE}/</loc></url>'] + sitemap_extras([f'{SITE}/song/', f'{SITE}/podcast/']) + [
         f'  <url><loc>{SITE}/song/{s["slug"]}/</loc>' + (f'<lastmod>{s["date"]}</lastmod>' if re.fullmatch(r'\d{4}-\d{2}-\d{2}', s.get('date') or '') else '') + '</url>'
-        for s in sorted(live, key=lambda s: plain_title(s).lower())]
+        for s in sorted(live, key=lambda s: plain_title(s).lower())] + [
+        f'  <url><loc>{SITE}/podcast/{s["slug"]}/</loc></url>' for s in pods]
     write_if_changed('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n', changed, check)
     write_if_changed('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n', changed, check)
     if not check:
         open(MANIFEST, 'w').write(json.dumps(new_manifest, indent=1, sort_keys=True) + '\n')
-    print(f'{len(live)} songs · {len(changed)} file(s) {"out of date" if check else "updated"}')
-    for c in changed[:50]: print('  ', c)
+    print(f'{len(live)} songs + {len(pods)} podcast/featured · {len(changed)} file(s) {"out of date" if check else "updated"}')
+    for c in changed: print('  ', c)
     if check and changed: sys.exit(1)
 
 if __name__ == '__main__':
