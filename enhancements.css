@@ -478,3 +478,89 @@
 #podcast .pod-row .btn{white-space:nowrap}
 #podCopy{min-width:84px;text-align:center;box-sizing:border-box}
 #podCopy.copied{border-color:var(--gold,#FFD400);color:var(--gold,#FFD400)}
+
+/* 2026-12-23b: all 5 featured media/podcast/spotlight/AG cards compact — same size as regular Books and things cards, zero wasted bottom space */
+.intro-split.media-five-row{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  max-width:none;
+  width:100%;
+  gap:10px;
+  align-items:start;
+  margin:12px auto 0;
+}
+.media-five-row > .panel,
+.media-five-row > .interview,
+.media-five-row > #podcast.podcast,
+.media-five-row > #radio-jingle,
+.media-five-row > #creator-spotlight-1,
+.media-five-row > .ag-live-ad{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:8px 9px 9px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-self:start;
+  min-width:0;
+}
+.media-five-row .ph{margin-bottom:4px;gap:4px;flex-wrap:wrap}
+.media-five-row .ph .ic{font-size:.7rem}
+.media-five-row .ph h2{font-size:.6rem;letter-spacing:.08em}
+.media-five-row .ph .tag{font-size:.55rem;padding:1px 5px}
+.media-five-row .interview-title,
+.media-five-row #radio-jingle .interview-title,
+.media-five-row #podcast .interview-title{
+  font-size:.84rem;
+  line-height:1.2;
+  margin:2px 0 6px;
+}
+.media-five-row .jingle-sub{font-size:.72rem;margin:0 0 6px}
+.media-five-row .interview-frame,
+.media-five-row #radio-jingle .jingle-frame,
+.media-five-row #creator-spotlight-1 .spotlight-frame{
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+.media-five-row .interview-cap{font-size:.7rem;line-height:1.35;margin:6px 0 0}
+.media-five-row #podcast .pod-row,
+.media-five-row #creator-spotlight-1 .pod-row,
+.media-five-row .ag-live-ad .ag-links{
+  margin-top:6px;
+  padding-top:0;
+  gap:4px;
+  justify-content:center;
+}
+.media-five-row .pod-row .btn,
+.media-five-row .ag-live-ad .ag-links .btn{
+  font-size:.68rem;
+  padding:3px 7px;
+}
+.media-five-row #podCopy{min-width:74px}
+.media-five-row #podcast .pod-notes{margin-top:6px;padding-top:5px;font-size:.7rem;line-height:1.35}
+.media-five-row #podcast .pod-notes h4{font-size:.6rem;margin-bottom:2px}
+.media-five-row #creator-spotlight-1 .spotlight-desc{
+  font-size:.72rem;
+  line-height:1.38;
+  margin:6px 0 0;
+  max-width:none;
+}
+.media-five-row .ag-banner-wrap{flex:0 0 auto;padding:2px 0 6px;gap:6px}
+.media-five-row .ag-banner{border-radius:8px}
+.media-five-row .ag-live-ad .ag-copy,
+.media-five-row .ag-live-ad .ag-prod{
+  font-size:.72rem;
+  line-height:1.35;
+  margin:2px 0 0;
+}
+@media(max-width:1100px){
+  .intro-split.media-five-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .intro-split.media-five-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+@media(max-width:480px){
+  .intro-split.media-five-row{grid-template-columns:minmax(0,1fr);max-width:280px}
+}
