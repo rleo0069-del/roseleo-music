@@ -288,3 +288,6 @@ body{padding-top:14px !important}
   text-align:center !important;
   flex:none !important;
 }
+
+/* Hide redundant idle status + duplicate date line (already shown under DJ girl) */
+.dhead .status{display:none !important}
