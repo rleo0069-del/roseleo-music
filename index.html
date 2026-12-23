@@ -71,6 +71,53 @@
 <audio id="audio" preload="none"></audio></div>
 </div>
 </header>
+<!-- ===== FCSS Membership card (right under Listen Live) ===== -->
+<section class="panel fcss-home-card" id="fcss-membership" aria-labelledby="fcssHomeTitle">
+<style>
+.fcss-home-card{max-width:980px;margin:14px auto 6px;padding:14px 18px 14px;border:2px solid #d4af37;border-radius:16px;background:linear-gradient(135deg,rgba(22,34,74,.92),rgba(11,16,32,.95));box-shadow:0 0 22px rgba(212,175,55,.22);color:var(--tx,#eee)}
+.fcss-home-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;text-align:left}
+.fcss-home-seal{flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px double #FFD400;background:radial-gradient(circle at 50% 38%,#1d2a5a 0,#070a1c 70%);box-shadow:0 0 14px rgba(255,212,0,.3);font:700 1.15rem/1 'Cormorant Garamond',Georgia,serif;color:#FFD400;letter-spacing:.06em}
+.fcss-home-head{flex:1 1 320px;min-width:0}
+.fcss-home-kicker{margin:0 0 2px;font:600 .72rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7dd3fc}
+.fcss-home-card h2{margin:0;font:700 clamp(1.3rem,2.6vw,1.7rem)/1.15 'Cormorant Garamond',Georgia,serif;color:#FFD400;letter-spacing:.02em}
+.fcss-home-sub{margin:3px 0 0;font-size:.92rem;line-height:1.35}
+.fcss-home-sub strong{color:#FFD400}
+.fcss-home-perks{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px}
+.fcss-home-perks li{position:relative;padding:2px 0 2px 18px;font-size:.88rem;line-height:1.35}
+.fcss-home-perks li:before{content:"\2726";position:absolute;left:0;color:#FFD400}
+.fcss-home-perks strong{color:#fff1a8}
+.fcss-home-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin-top:12px}
+.fcss-home-btn,.fcss-home-btn:visited{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;border-radius:12px;border:2px solid #fff1a8;background:linear-gradient(135deg,#FFE066,#FFD400 50%,#d4af37);color:#1a0f2e !important;font:700 .95rem/1.15 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 0 12px rgba(255,212,0,.4)}
+.fcss-home-btn.alt,.fcss-home-btn.alt:visited{background:rgba(8,12,30,.9);color:#FFD400 !important;border-color:#d4af37;box-shadow:none}
+.fcss-home-btn:hover,.fcss-home-btn:focus-visible{transform:translateY(-2px)}
+.fcss-home-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fcss-home-note{margin:8px 0 0;text-align:center;font-size:.8rem;color:#cfd3e6}
+@media (max-width:760px){.fcss-home-perks{grid-template-columns:repeat(2,minmax(0,1fr))}.fcss-home-top{text-align:center;justify-content:center}.fcss-home-head{flex-basis:100%}}
+@media (max-width:460px){.fcss-home-perks{grid-template-columns:1fr}.fcss-home-card{padding:12px 14px}}
+</style>
+<div class="fcss-home-top">
+<span class="fcss-home-seal" aria-hidden="true">FCSS</span>
+<div class="fcss-home-head">
+<p class="fcss-home-kicker">&#10022; FCSS Membership &#10022;</p>
+<h2 id="fcssHomeTitle">The Frequency Collective of Signal &amp; Sound</h2>
+<p class="fcss-home-sub">Odyssey of Music&rsquo;s creator association &amp; verified member guild &middot; <strong>Yearly memberships $5&ndash;$50/year</strong> &middot; never monthly, never over $50/year</p>
+</div>
+</div>
+<ul class="fcss-home-perks">
+<li>Official <strong>FCSS / Odyssey of Music Member Seal</strong> &amp; logo rights</li>
+<li>A <strong>&ldquo;New Members&rdquo; welcome blurb</strong> in <em>Odyssey of Music Monthly</em></li>
+<li>A <strong>clickable website link</strong> to your music</li>
+<li>A <strong>physical gold music lapel pin</strong>, mailed to every member</li>
+<li><strong>Unlimited gift memberships</strong> &middot; businesses &amp; music schools may use OOM Barter Coins</li>
+<li><strong>Join Now on X</strong> (@OdysseyOfMusic) &middot; no mailed checks</li>
+</ul>
+<div class="fcss-home-actions">
+<a class="fcss-home-btn" href="fcss.html">&#10022; FCSS Membership &amp; Join &#10022;</a>
+<a class="fcss-home-btn alt" href="https://x.com/OdysseyOfMusic" target="_blank" rel="noopener noreferrer">&#127925; Join Now on X &#8599;</a>
+</div>
+<p class="fcss-home-note">Payments are made on X. We don&rsquo;t collect payments ourselves, and please do not mail checks.</p>
+</section>
+<!-- ===== end FCSS Membership card ===== -->
 <div class="music-top">
 <section id="music" class="music"><h2 class="sec">Music</h2><p class="album-intro">Odyssey of Music is a journey through love, space, tech and pure fun. It's over a hundred original songs, from heartfelt romantic ballads to rocket-fueled space anthems, pulsing techno and playful slop core, each one with its own cover art and story.</p><nav id="catbar" class="catbar" aria-label="Song categories"></nav><div class="controls"><input id="search" type="search" placeholder="Search songs…" aria-label="Search songs">
 <div id="tags" class="tags" hidden role="group" aria-label="Filter by genre" data-genres="20261115a"></div></div>
