@@ -61,30 +61,26 @@
   .tiphat-btn,.tiphat-btn:visited{font-size:.95rem;padding:10px 16px}
 }
 
-/* Placement: inside the header grid, directly under the OOM logo (left column) */
-.dhead > .oom-tiphat{grid-column:1;grid-row:2;justify-self:start;align-self:start;width:300px;max-width:100%;margin:2px 0 0;padding:10px;overflow:visible}
-.dhead > .oom-tiphat .tiphat-inner{flex-direction:column;gap:10px;align-items:center}
-.dhead > .oom-tiphat .tiphat-stage{width:100%;max-width:270px}
+/* Placement: inside the header grid, directly under the OOM logo (left column), keeping LISTEN LIVE dead-center */
+.dhead > .oom-tiphat{grid-column:1;grid-row:2;justify-self:start;align-self:start;width:184px;max-width:100%;margin:4px 0 0;padding:8px;overflow:visible}
+.dhead > .oom-tiphat .tiphat-inner{flex-direction:column;gap:6px;align-items:center}
+.dhead > .oom-tiphat .tiphat-stage{width:100%;max-width:166px;border-radius:12px}
 .dhead > .oom-tiphat .tiphat-copy{flex:0 0 auto;max-width:100%;width:100%}
-.dhead > .oom-tiphat .tiphat-kicker{font-size:.7rem;letter-spacing:.16em}
-.dhead > .oom-tiphat .tiphat-title{font-size:1.7rem;margin-bottom:6px}
-.dhead > .oom-tiphat .tiphat-cap{font-size:.86rem;margin-bottom:10px}
-.dhead > .oom-tiphat .tiphat-btn,.dhead > .oom-tiphat .tiphat-btn:visited{font-size:.86rem;padding:8px 12px;min-height:40px;width:100%}
-.dhead > .oom-tiphat .tiphat-preview{font-size:.78rem;padding:5px 12px}
-.dhead > .oom-tiphat .tiphat-hint{font-size:.76rem;margin-top:8px}
+.dhead > .oom-tiphat .tiphat-kicker,.dhead > .oom-tiphat .tiphat-title,.dhead > .oom-tiphat .tiphat-cap,.dhead > .oom-tiphat .tiphat-hint{display:none}
+.dhead > .oom-tiphat .tiphat-actions{gap:6px}
+.dhead > .oom-tiphat .tiphat-btn,.dhead > .oom-tiphat .tiphat-btn:visited{flex-direction:column;gap:1px;line-height:1.15;font-size:.76rem;padding:7px 8px;min-height:36px;width:100%;border-radius:10px}
+.dhead > .oom-tiphat .tiphat-preview{font-size:.72rem;padding:4px 10px}
 @media(min-width:901px){
-  .dhead{grid-template-areas:"logo live right" "tiphat live right" "title title title" "navlabel navlabel navlabel" "nav nav nav" !important;grid-template-columns:300px minmax(0,1fr) auto}
+  .dhead{grid-template-areas:"logo live right" "tiphat live right" "title title title" "navlabel navlabel navlabel" "nav nav nav" !important;grid-template-columns:190px minmax(0,1fr) 190px !important}
   .dhead > .oom-tiphat{grid-area:tiphat}
-}
-@media(max-width:900px){
-  .dhead > .oom-tiphat{grid-column:1/-1;grid-row:auto;justify-self:center;width:min(340px,100%)}
+  .dhead .listen-live-wrap{justify-self:center;align-self:center}
+  .dhead .dright{justify-self:end;align-self:start}
 }
 @media(max-width:900px){
   .dhead{grid-template-areas:"logo live live" "logo right right" "tiphat tiphat tiphat" "title title title" "navlabel navlabel navlabel" "nav nav nav" !important}
-  .dhead > .oom-tiphat{grid-area:tiphat;justify-self:start}
+  .dhead > .oom-tiphat{grid-area:tiphat;justify-self:center;width:min(240px,100%)}
 }
 @media(max-width:520px){
   .dhead{grid-template-areas:"logo live" "right right" "tiphat tiphat" "title title" "navlabel navlabel" "nav nav" !important}
-  .dhead > .oom-tiphat{grid-area:tiphat;justify-self:center;width:min(320px,100%)}
+  .dhead > .oom-tiphat{grid-area:tiphat;justify-self:center;width:min(240px,100%)}
 }
-.dhead > .oom-tiphat .tiphat-btn,.dhead > .oom-tiphat .tiphat-btn:visited{flex-direction:column;gap:1px;line-height:1.15}
