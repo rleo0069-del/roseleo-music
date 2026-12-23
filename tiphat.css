@@ -71,9 +71,9 @@
 .dhead > .oom-tiphat .tiphat-btn,.dhead > .oom-tiphat .tiphat-btn:visited{flex-direction:column;gap:1px;line-height:1.15;font-size:.76rem;padding:7px 8px;min-height:36px;width:100%;border-radius:10px}
 .dhead > .oom-tiphat .tiphat-preview{font-size:.72rem;padding:4px 10px}
 @media(min-width:901px){
-  .dhead{grid-template-areas:"logo live right" "tiphat live right" "title title title" "navlabel navlabel navlabel" "nav nav nav" !important;grid-template-columns:190px minmax(0,1fr) 190px !important}
+  .dhead{grid-template-areas:"logo live right" "tiphat title right" "tiphat navlabel navlabel" "tiphat nav nav" !important;align-items:start !important;grid-template-columns:190px minmax(0,1fr) 190px !important}
   .dhead > .oom-tiphat{grid-area:tiphat}
-  .dhead .listen-live-wrap{justify-self:center;align-self:center}
+  .dhead .listen-live-wrap{justify-self:center;align-self:start;margin-top:6px}
   .dhead .dright{justify-self:end;align-self:start}
 }
 @media(max-width:900px){
