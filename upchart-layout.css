@@ -1435,3 +1435,120 @@ body:has(#player.uc-min) .uc-backtop { bottom: 64px; }
 #wfyFeature[hidden] {
   display: none !important;
 }
+
+/* ==========================================================================
+   Dec 26 2026: Larger, easy-to-read Music section on phones (no magnifying glass)
+   ========================================================================== */
+@media (max-width: 640px) {
+  #music.music > h2.sec {
+    font-size: 1.65rem !important;
+    line-height: 1.2 !important;
+  }
+  #music.music .album-intro,
+  #music.music #count {
+    font-size: 1.05rem !important;
+    line-height: 1.45 !important;
+  }
+  #music.music #catbar button,
+  #music.music #catbar .cat {
+    font-size: 1rem !important;
+    padding: 10px 14px !important;
+    min-height: 44px !important;
+  }
+  #music.music .controls input,
+  #music.music .controls select,
+  #music.music .controls button {
+    font-size: 1.05rem !important;
+    min-height: 46px !important;
+    padding: 10px 14px !important;
+  }
+  #grid .card {
+    min-height: 132px !important;
+    padding: 12px 12px 12px 8px !important;
+    gap: 12px !important;
+    align-items: flex-start !important;
+  }
+  #grid .card .cover,
+  #grid .card .cover img {
+    width: 96px !important;
+    height: 96px !important;
+  }
+  #grid .card .cover {
+    flex: 0 0 96px !important;
+    margin-left: 34px !important;
+  }
+  #grid .card .cover .rn {
+    left: -34px !important;
+    width: 30px !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+  }
+  #grid .card .cover .rn[data-rank="1"] {
+    font-size: 23px !important;
+  }
+  #grid .card .cover .pbtn {
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 1.3rem !important;
+  }
+  #grid .card .body {
+    gap: 5px !important;
+    padding: 2px 0 !important;
+  }
+  #grid .card .body h3 {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+  }
+  #grid .card .body .subtitle,
+  #grid .card .body .meta {
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+  }
+  #grid .card .body .gbadge {
+    font-size: 13px !important;
+    padding: 3px 8px !important;
+  }
+  #grid .card .body .row {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 8px !important;
+    margin-top: 8px !important;
+  }
+  #grid .card .body .row button,
+  #grid .card .body .row a.btn {
+    font-size: 15px !important;
+    padding: 8px 14px !important;
+    min-height: 42px !important;
+    border-radius: 8px !important;
+  }
+  #grid .card .body .lyrics:not([hidden]) {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+  }
+  .allsongs-list li a,
+  .allmusic-list li a {
+    font-size: 1.1rem !important;
+    min-height: 48px !important;
+    padding: 10px 8px !important;
+  }
+  .allsongs-list .ln,
+  .allmusic-list .ln {
+    flex: 0 0 36px !important;
+    font-size: 1rem !important;
+  }
+  .allsongs-search {
+    font-size: 1rem !important;
+    min-height: 42px !important;
+  }
+  .allsongs-toggle {
+    font-size: 1rem !important;
+    min-height: 46px !important;
+  }
+}
