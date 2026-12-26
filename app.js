@@ -57,7 +57,7 @@ const pairKey=(x,k)=>typeof k==='string'?x.slug===k:(!!x.rank&&+x.rank===k);
 // Song categories (data/songs.json "categories"). A pair tile shows whenever either half is in the category.
 const CATS=[['holiday-music','Holiday Music','assets/catcovers/holiday-music.jpg'],['ai-si','AI / SI','assets/catcovers/ai-si.jpg'],['dance-edm-techno','Dance / EDM / Techno','assets/catcovers/dance-edm-techno.jpg'],['romantic','Romantic','assets/catcovers/romantic.jpg'],['space','Space','assets/catcovers/space.jpg'],['slop-hack','Slop / Hack','assets/catcovers/slop-hack.jpg'],['period-romance','Period Romance','assets/catcovers/period-romance.jpg']];
 let cat=null;const catName=id=>(CATS.find(c=>c[0]===id)||[])[1]||'';
-function readCatFromUrl(){const m=location.hash.match(/^#category-([\w-]+)$/),q=new URLSearchParams(location.search).get('category'),id=m?m[1]:q;cat=id&&CATS.some(c=>c[0]===id)?id:'holiday-music'} /* default category on load: Holiday Music (2026-12-21) */
+function readCatFromUrl(){const m=location.hash.match(/^#category-([\w-]+)$/),q=new URLSearchParams(location.search).get('category'),id=m?m[1]:q;cat=id&&CATS.some(c=>c[0]===id)?id:null} /* default category on load: All songs (2026-12-26, Christmas is over) */
 function catSet(id){const out=new Set(songs.filter(s=>secOf(s)==='music'&&(s.categories||[]).includes(id)));PAIRS.forEach(([vr,ar])=>{const v=songs.find(x=>pairKey(x,vr)&&secOf(x)==='music'),a=songs.find(x=>pairKey(x,ar)&&secOf(x)==='music');if(v&&a&&(out.has(v)||out.has(a))){out.add(v);out.add(a)}});return out}
 function drawCatBar(){const bar=$('#catbar');if(!bar||!songs.length)return;
  if(!bar.dataset.built){bar.dataset.built='1';const tot=songs.filter(s=>secOf(s)==='music').length;
