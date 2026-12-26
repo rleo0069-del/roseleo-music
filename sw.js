@@ -2,7 +2,7 @@
    Audio/video, range requests, cross-origin requests (e.g. the Ear Gasims visit
    counter at abacus.jasoncameron.dev, the radio stream) and non-GET requests are
    never intercepted, so streaming and live counters are never broken or stale. */
-const CACHE = 'oom-shell-v1';
+const CACHE = 'oom-shell-v2';
 
 self.addEventListener('install', (event) => { self.skipWaiting(); });
 
