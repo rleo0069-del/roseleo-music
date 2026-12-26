@@ -1,0 +1,186 @@
+/* ===== Odyssey of Music — Legal & Info Pages (2026-12-25) =====
+   Matches Odyssey of Music's exact cosmic palette, starfield, and neon background ("our girl in back"). */
+:root {
+  --bg: #05040d;
+  --acc: #c9a6ff;
+  --acc2: #ff7eb6;
+  --gold: #FFD400;
+  --tx: #ece8ff;
+  --mu: #b5afd1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #1b1240 0%, var(--bg) 60%);
+  color: var(--tx);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+}
+.neon-bg-rose {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.45;
+  mix-blend-mode: screen;
+  background: url("assets/oom-neon-bg.jpg") center 30% / cover no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 46%, #000 45%, rgba(0,0,0,0.7) 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 78% at 50% 46%, #000 45%, rgba(0,0,0,0.7) 72%, transparent 100%);
+}
+a { color: var(--acc); }
+a:hover { color: var(--acc2); }
+
+.doc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 51px;
+  background: rgba(8, 6, 22, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(201, 166, 255, 0.24);
+}
+.doc-topbar-inner {
+  max-width: 960px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.doc-brand {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--acc), var(--acc2), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+.doc-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.doc-nav::-webkit-scrollbar { display: none; }
+.doc-nav a {
+  color: var(--tx);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.doc-nav a:hover,
+.doc-nav a[aria-current="page"] {
+  background: rgba(201, 166, 255, 0.18);
+  color: #fff;
+}
+.doc-nav a.home-pill {
+  background: linear-gradient(135deg, rgba(201, 166, 255, 0.24), rgba(255, 126, 182, 0.24));
+  border: 1px solid rgba(201, 166, 255, 0.45);
+}
+
+.doc-wrap {
+  max-width: 860px;
+  margin: 24px auto 48px;
+  padding: 0 16px;
+}
+.doc-card {
+  background: rgba(10, 8, 28, 0.78);
+  border: 1px solid rgba(201, 166, 255, 0.28);
+  border-radius: 14px;
+  padding: 28px 30px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+.doc-kicker {
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.doc-card h1 {
+  margin: 0 0 8px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  line-height: 1.15;
+  background: linear-gradient(90deg, #fff, var(--acc), var(--acc2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.doc-meta {
+  margin: 0 0 22px;
+  font-size: 0.84rem;
+  color: var(--mu);
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(201, 166, 255, 0.18);
+}
+.doc-card h2 {
+  margin: 24px 0 8px;
+  font-size: 1.12rem;
+  color: var(--acc);
+  letter-spacing: 0.01em;
+}
+.doc-card p {
+  margin: 0 0 12px;
+  font-size: 0.94rem;
+}
+.doc-card ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 0.94rem;
+}
+.doc-card li {
+  margin-bottom: 6px;
+}
+.doc-callout {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(24, 18, 56, 0.72);
+  border-left: 3px solid var(--gold);
+  font-size: 0.92rem;
+}
+.doc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: #120d2a;
+  background: linear-gradient(135deg, var(--acc), var(--acc2));
+}
+.doc-back:hover { color: #120d2a; filter: brightness(1.06); }
+.doc-foot {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--mu);
+}
+.doc-foot a {
+  color: var(--acc);
+  text-decoration: none;
+  margin: 0 6px;
+}
+.doc-foot a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .doc-card { padding: 20px 16px; }
+}
