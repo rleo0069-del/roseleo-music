@@ -891,3 +891,82 @@ html, body {
     width: 100% !important;
   }
 }
+
+/* 2026-12-26: Free Ads — keep the first card (Swood Media) as it is; give the other Free Ad cards more horizontal width so they are easy to read.
+   The redesign's 3-column .adgrid squeezed .adrest (itself a 4-column grid) into one narrow column. Restore Swood beside the others, and lay the other ads out in 2 wide columns. */
+@media (min-width: 981px) {
+  .uc-below .ads .adgrid {
+    grid-template-columns: 236px minmax(0, 1fr) !important;
+    align-items: start !important;
+  }
+  .uc-below .ads .adgrid > .swood-ad {
+    width: 236px !important;
+    max-width: 236px !important;
+    justify-self: start !important;
+  }
+  .uc-below .ads .adgrid > .adrest {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .uc-below .ads .adrest > .adstack {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+  }
+  .uc-below .ads .adrest .adcard,
+  .uc-below .ads .adgrid > .adcard:not(.swood-ad) {
+    width: 100% !important;
+    max-width: none !important;
+    justify-self: stretch !important;
+  }
+  .uc-below .ads .adgrid > .adcard:not(.swood-ad) {
+    grid-column: 2 !important;
+  }
+  .uc-below .ads .adrest .adcard h3,
+  .uc-below .ads .adgrid > .adcard:not(.swood-ad) h3 {
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+    font-size: 1rem !important;
+  }
+  .uc-below .ads .adrest .adcard .meta,
+  .uc-below .ads .adgrid > .adcard:not(.swood-ad) .meta {
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+  }
+}
+@media (max-width: 980px) and (min-width: 641px) {
+  .uc-below .ads .adgrid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .uc-below .ads .adgrid > .adrest {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  .uc-below .ads .adrest > .adstack {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+  }
+  .uc-below .ads .adrest .adcard,
+  .uc-below .ads .adgrid > .adcard {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+@media (max-width: 640px) {
+  .uc-below .ads .adgrid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .uc-below .ads .adgrid > .adcard,
+  .uc-below .ads .adrest .adcard {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
