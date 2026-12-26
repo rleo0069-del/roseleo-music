@@ -1587,3 +1587,33 @@ body:has(#player.uc-min) .uc-backtop { bottom: 64px; }
     min-height: 46px !important;
   }
 }
+
+/* Dec 26 2026: All Songs + All Music (96 songs A–Z) always 2 columns, even on phones */
+.allsongs-list,
+.allmusic-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 10px !important;
+  row-gap: 2px !important;
+  columns: unset !important;
+}
+.allsongs-list li,
+.allmusic-list li {
+  min-width: 0 !important;
+}
+.allsongs-list li a,
+.allmusic-list li a {
+  gap: 6px !important;
+  padding: 8px 4px !important;
+  font-size: 0.92rem !important;
+  min-height: 44px !important;
+}
+.allsongs-list .ln,
+.allmusic-list .ln {
+  flex: 0 0 24px !important;
+  font-size: 0.85rem !important;
+}
+.allsongs-list .lt,
+.allmusic-list .lt {
+  overflow-wrap: anywhere !important;
+}
