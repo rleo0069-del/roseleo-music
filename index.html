@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="enhancements.css?v=20261225a">
 <link rel="stylesheet" href="karaoke.css?v=20261219k">
 <link rel="stylesheet" href="tiphat.css?v=20261223q">
-<link rel="stylesheet" href="upchart-layout.css?v=20261225b">
+<link rel="stylesheet" href="upchart-layout.css?v=20261225d">
 </head><body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <!-- Neon artwork #1 background layer (v2 theme, Dec 21 2026) -->
@@ -499,7 +499,7 @@
 <div class="ps"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek"><span id="dur">0:00</span></div>
 <div class="pv"><input id="vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume"><div id="pCorner" class="pcorner"><img id="pArt" class="part" alt="" hidden><div id="ytWrap" class="yt"><div id="yt"></div></div></div></div>
 <a class="player-live-btn" href="https://stream.casthost.net/listen/odyssey_of_music/radio.mp3" target="_blank" rel="noopener"><span class="ll-dot" aria-hidden="true"></span><span class="ll-main">&#9654; LISTEN LIVE</span><span class="ll-sub">24/7 Radio &#8599;</span></a>
-<audio id="audio" preload="none"></audio></div>
+<button type="button" id="pMin" class="pmin" aria-label="Minimize player" title="Minimize player">▾</button><button type="button" id="pExpand" class="pexpand" aria-label="Expand player" title="Expand player"><span class="pexpand-ico" aria-hidden="true">▲</span> Player</button><audio id="audio" preload="none"></audio></div>
 <a class="uc-help-fab" href="about.html" aria-label="About and Help" title="About &amp; Help">?</a>
 <div id="adLb" class="adlb" hidden role="dialog" aria-modal="true" aria-label="Ad preview">
 <button type="button" class="adlb-x" id="adLbClose" aria-label="Close">×</button>
@@ -606,6 +606,30 @@ function init(){
  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<script>
+(function(){
+  var player = document.getElementById('player');
+  var minBtn = document.getElementById('pMin');
+  var expBtn = document.getElementById('pExpand');
+  if (!player || !minBtn || !expBtn) return;
+  function setMin(on) {
+    player.classList.toggle('uc-min', !!on);
+    minBtn.setAttribute('aria-expanded', on ? 'false' : 'true');
+    expBtn.setAttribute('aria-expanded', on ? 'false' : 'true');
+  }
+  minBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    setMin(true);
+  });
+  expBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    setMin(false);
+  });
 })();
 </script>
 </body></html>
