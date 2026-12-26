@@ -3,9 +3,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261222a">
 <link rel="stylesheet" href="enhancements.css?v=20261225a">
-<link rel="stylesheet" href="karaoke.css?v=20261219k">
+<link rel="stylesheet" href="karaoke.css?v=20261226c">
 <link rel="stylesheet" href="tiphat.css?v=20261223q">
-<link rel="stylesheet" href="upchart-layout.css?v=20261225e">
+<link rel="stylesheet" href="upchart-layout.css?v=20261226c">
 </head><body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <!-- Neon artwork #1 background layer (v2 theme, Dec 21 2026) -->
@@ -131,17 +131,25 @@
 <div class="music-top">
 <section id="music" class="music"><h2 class="sec">Music</h2><p class="album-intro">Odyssey of Music is a journey through love, space, tech and pure fun. It's over a hundred original songs, from heartfelt romantic ballads to rocket-fueled space anthems, pulsing techno and playful slop core, each one with its own cover art and story.</p><nav id="catbar" class="catbar" aria-label="Song categories"></nav><div class="controls"><input id="search" type="search" placeholder="Search songs…" aria-label="Search songs">
 <div id="tags" class="tags" hidden role="group" aria-label="Filter by genre" data-genres="20261115a"></div></div>
-<div class="allsongs-top" id="allSongsTop"><button id="sideT" class="sideT" aria-expanded="false" aria-controls="sideB">☰ All songs</button><div id="sideB" class="sideB"><nav class="snav"><a href="#top">↑ Top</a><a href="#music">Music</a><a href="#books">Books and things</a><a href="#karaoke">Karaoke</a><a href="#advertise">Advertise With Us</a></nav><h3>All songs <span id="sCount"></span></h3><input id="sFilter" type="search" placeholder="Filter list…" aria-label="Filter song list"><ol id="sList" class="slist"></ol></div></div><p id="count" class="count" aria-live="polite"></p><p class="ranknote">Numbers are YouTube view ranks as of Nov 2026.</p><div id="grid"></div></section>
+<div class="allsongs-top" id="allSongsTop"><button id="sideT" class="sideT" aria-expanded="false" aria-controls="sideB">☰ All songs</button><div id="sideB" class="sideB"><nav class="snav"><a href="#top">↑ Top</a><a href="#music">Music</a><a href="#books">Books and things</a><a href="#karaoke">Karaoke</a><a href="#advertise">Advertise With Us</a></nav><h3>All songs <span id="sCount"></span></h3><input id="sFilter" type="search" placeholder="Filter list…" aria-label="Filter song list"><ol id="sList" class="slist"></ol></div></div><p id="count" class="count" aria-live="polite"></p><div id="grid"></div></section>
 </div>
+<section id="karaoke" class="music msec" aria-labelledby="karaokeTitle"><h2 class="sec" id="karaokeTitle">Karaoke</h2><p class="karaoke-intro" id="karaokeIntro">Sing along with Odyssey of Music! Press play to hear the instrumental track, and download the matching lyrics file (.srt) to follow the words in time.</p><div id="karaokeList" class="kgrid" aria-live="polite"></div></section>
 <script>(function(){var v=document.getElementById('oomLogo');if(v&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();v.removeAttribute('autoplay');}var a=document.getElementById('logoAudio'),b=document.getElementById('logoMute');if(!a)return;try{if(localStorage.getItem('oom-logo-muted')==='1'){a.pause();if(b){b.textContent='🔇';b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Unmute logo music');b.title='Unmute logo music';}}else{a.play().catch(function(){})}}catch(e){}})();</script>
 </div>
 <aside class="uc-rail side" aria-label="Site index and highlights">
 <section class="panel analyst"><div class="ph"><span class="ic">😍</span><h2>EAR GASIMS</h2><span class="tag">LIVE</span></div>
 <p class="kpi"><span id="hits" class="hits" title="Global visits, all visitors">✦ <b id="hitn">–</b> visits</span></p>
 <dl class="stats"><dt>Your plays (this browser)</dt><dd id="plays">0</dd><dt>Last song played</dt><dd id="lastPlayed">—</dd></dl></section>
+<div class="date-allmusic" id="dateAllMusic">
 <div class="dright">
 <div class="djwrap" id="dj" aria-hidden="true"><img class="portrait dj" src="assets/rose-portrait-v5.svg" width="160" height="160" alt="Rose as a black-and-gold cybernetic figure with silver hair, purple eyes and green lips"><span class="djring"></span></div>
 <div class="bignum"><span class="lbl">Today</span><b id="bigDate">--/--/----</b><span class="lbl" id="bigSub">local date · live</span></div>
+</div>
+<button type="button" id="allMusicBtn" class="allmusic-btn" aria-expanded="false" aria-controls="allMusicPanel"><span class="am-ico" aria-hidden="true">&#9776;</span><span class="am-txt">All Music</span><span class="am-count" id="allMusicBtnCount"></span><span class="am-caret" aria-hidden="true">&#9662;</span></button>
+</div>
+<div id="allMusicPanel" class="allmusic-panel panel" hidden>
+<p class="allmusic-head">All Music <span id="allMusicCount"></span> <small>Tap a song to play</small></p>
+<ol id="allMusicList" class="allmusic-list"></ol>
 </div>
 <!-- ===== Top Tip Hat (X Money tips) ===== -->
 <section class="panel oom-tiphat" id="top-tip-hat" aria-labelledby="tipHatTitle">
@@ -181,16 +189,10 @@
 <button class="node" id="fNext" aria-label="Next"><span class="ring"><img class="ncov" alt=""><i>⏭</i></span><small>next</small></button></div>
 <p class="fnow"><b id="fTitle">Select a song</b> <span id="fArtist"></span></p></section>
 <section class="panel chart"><div class="ph"><h2>WAVEFORM · VISUALIZER</h2><span class="tag">SIMULATED</span></div><div class="cwrap"><canvas id="viz" aria-hidden="true"></canvas><div class="readout"><span class="lbl" id="tpLbl">track progress</span><b id="eNum">0%</b><span class="lbl" id="vTitle">—</span></div></div></section>
-<section class="panel filter"><div class="ph"><span class="ic">▽</span><h2>FILTER</h2><span class="tag">LATEST</span></div>
-<p class="desc">Last songs uploaded <small>(top of the catalog, in channel order)</small></p><ol id="latest" class="latest"></ol>
+<section class="panel filter allsongs-box" id="allSongsBox" aria-labelledby="allSongsTitle"><div class="ph allsongs-ph"><span class="ic">&#9776;</span><h2 id="allSongsTitle">ALL SONGS</h2><span class="tag" id="allSongsTag"></span><input id="allSongsSearch" class="allsongs-search" type="search" placeholder="Search by # or song…" aria-label="Search all songs by number or title" autocomplete="off"></div>
+<ol id="latest" class="latest allsongs-list"></ol>
+<button type="button" id="allSongsToggle" class="allsongs-toggle" aria-expanded="false" aria-controls="latest">Show all songs &#9662;</button>
 </section>
-<div class="row2 combo"><section class="panel secs"><div class="ph"><h2>SECTIONS · CATALOG</h2><span class="tag" id="secTot">108</span></div><ul class="chk" id="secList"></ul></section>
-<section class="panel scout"><div class="ph"><span class="ic">◎</span><h2>SCOUT</h2><a class="tag" href="https://x.com" target="_blank" rel="noopener">X ↗</a></div>
-<p class="desc"><a class="xlink" href="https://x.com" target="_blank" rel="noopener">What’s happening on X.com ↗</a></p><div class="news" aria-label="What's happening"><ul id="news"></ul></div>
-<p class="kpi"><b id="songN">108</b> songs and counting</p></section></div>
-<section class="panel executor"><div class="ph"><span class="ic">⚡</span><h2>EXECUTOR</h2><span class="tag">GO</span></div>
-<ul class="xl"><li><a href="https://www.youtube.com/@OdysseyOfMusicHQ" target="_blank" rel="noopener">▶ New music on YouTube ↗</a></li><li><a href="#extras">◆ Games and tools: ISS Docking Simulator, Starship game and more below</a></li></ul></section>
-<section class="panel risk"><div class="ph"><span class="ic">></span><h2>ON THE WWW</h2><span class="tag">CREDITS</span></div><p class="credits">© Rose Leo ~ RML · <a class="glink" href="https://grok.com" target="_blank" rel="noopener"><img class="glogo" src="assets/grok-logo.svg" width="16" height="16" alt="Grok">Built w/love & Grok</a> · <a class="gpbtn" href="https://grokipedia.com" target="_blank" rel="noopener" aria-label="Grokipedia"><img src="assets/grokipedia-logo.jpg" width="210" height="70" alt="Grokipedia"></a></p></section>
 <section class="panel sites" id="sites" aria-label="Interesting sites found around the web">
 <div class="ph"><span class="ic">✦</span><h2>Interesting Sites Found Around the Web</h2></div>
 <ul id="siteList" class="sitelist">
@@ -266,7 +268,7 @@
 <span class="merch-banner-copy" aria-hidden="true"><span class="merch-banner-title">Odyssey of Music Merchandise <em>HERE</em></span><span class="merch-banner-sub">All proceeds go to charity</span></span>
 </a>
 <main><section id="books" class="music msec"><h2 class="sec">Books and things</h2><section id="gridBooks" class="grid"></section></section>
-<section id="karaoke" class="music msec" aria-labelledby="karaokeTitle"><h2 class="sec" id="karaokeTitle">Karaoke</h2><p class="karaoke-intro" id="karaokeIntro">Sing along with Odyssey of Music! Press play to hear the instrumental track, and download the matching lyrics file (.srt) to follow the words in time.</p><div id="karaokeList" class="kgrid" aria-live="polite"></div></section>
+
 </main>
 <section class="panel platforms" id="platforms" aria-label="Find Odyssey of Music on" hidden>
 <div class="ph"><span class="ic">✦</span><h2>FIND ODYSSEY OF MUSIC ON</h2><span class="tag">PLATFORMS</span></div>
@@ -506,7 +508,7 @@
 <button type="button" class="adlb-x" id="adLbClose" aria-label="Close">×</button>
 <div class="adlb-stage" id="adLbStage"></div>
 </div>
-<script src="app.js?v=20261226a"></script>
+<script src="app.js?v=20261226c"></script>
 <script src="enhancements.js?v=20261129a"></script><script src="platforms.js?v=20261223a"></script><script src="counter.js"></script><script src="karaoke.js?v=20261223t"></script>
 <!-- ===== Tesla CaraokeMic free ad — Karaoke section (card #3) =====
      Drop-in: paste this whole block just before </body> in index.html (after <script src="karaoke.js?v=20261223t..."></script>).
@@ -582,6 +584,9 @@ function init(){
  function dock(){var pl=document.getElementById('player');if(right&&pl&&right.contains(pl)){if(box.parentNode!==right)right.appendChild(box)}else if(box.parentNode!==home){home.insertBefore(box,homeNext)}}
  dock();
  function place(){
+   /* Dec 26 2026: "waiting for you" stays in Books and things (no longer featured at the top). */
+   box.hidden=true;
+   return;
   var c=gb.querySelector('.card[data-slug="waiting-for-you"]');
   if(!c)return;
   while(slot.firstChild)slot.removeChild(slot.firstChild);
@@ -655,5 +660,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   sync();
 })();
 </script>
+
 </body></html>
 

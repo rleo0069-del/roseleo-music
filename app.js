@@ -40,7 +40,7 @@ const songHash=s=>'#song-'+(s.slug||s.id);
 const SHARE_BASE='https://odysseyofmusic.com/song/';
 function songUrl(s){return SHARE_BASE+encodeURIComponent(s.slug||s.id)+'/'}
 function findSongRef(ref){if(!ref)return-1;let r=ref;try{r=decodeURIComponent(ref)}catch(e){}return songs.findIndex(s=>s.slug===r||String(s.id)===r)}
-fetch('data/songs.json?v=20261214d').then(r=>r.json()).then(d=>{songs=d.map(s=>({...s,tags:s.tags||(s.mood?[].concat(s.mood):[])}));addSlugs(songs);window.songs=songs;readCatFromUrl();tagsUI();render();sideUI();chartBind();goHash();dashInit();favInit();sitesInit()}).catch(e=>{$('#grid').textContent='Could not load songs.';console.error(e)});
+fetch('data/songs.json?v=20261214d').then(r=>r.json()).then(d=>{songs=d.map(s=>({...s,tags:s.tags||(s.mood?[].concat(s.mood):[])}));addSlugs(songs);numberSongs();window.songs=songs;readCatFromUrl();tagsUI();render();sideUI();chartBind();goHash();dashInit();favInit();sitesInit()}).catch(e=>{$('#grid').textContent='Could not load songs.';console.error(e)});
 const GENRES=['Romantic','Space theme','Techno','Slop core','Tech anthems','Free ads','More'];
 const GCOL={Romantic:'#f472b6','Space theme':'#7dd3fc',Techno:'#a78bfa','Slop core':'#fb923c','Tech anthems':'#34d399','Free ads':'#fbbf24',More:'#94a3b8','Holiday Music':'#e11d48'};
 function tagsUI(){const w=$('#tags');if(w){w.innerHTML='';w.hidden=true}}
@@ -48,6 +48,14 @@ $('#search').addEventListener('input',render);
 const SECS=[['music','#grid'],['books','#gridBooks']];
 const isAd=s=>s.section==='ads'||s.genre==='Free ads';
 const catalogSongs=()=>songs.filter(s=>!isAd(s));
+// Dec 26 2026: permanent 1, 2, 3... song numbers (music only, A-Z by title). Each song keeps its number in every category/search view.
+const songNo=new Map();
+function numberSongs(){songNo.clear();songs.map((s,i)=>[s,i]).filter(([s])=>!isAd(s)&&secOf(s)==='music').sort((a,b)=>a[0].title.localeCompare(b[0].title,undefined,{sensitivity:'base'})||a[1]-b[1]).forEach(([s],k)=>songNo.set(s,k+1))}
+const numOf=s=>songNo.get(s)||0;
+function numberedMusic(){return songs.map((s,i)=>[s,i]).filter(([s])=>songNo.has(s)).sort((a,b)=>numOf(a[0])-numOf(b[0]))}
+// "5", "#5", "number 5", "no 5", "no. 5", "song 5" -> 5
+function numQuery(q){const m=String(q||'').trim().toLowerCase().match(/^(?:#|no\.?|number|num\.?|song)?\s*#?\s*(\d{1,3})$/);return m?+m[1]:null}
+function songMatchesQuery(s,q){const n=numQuery(q);if(n!=null)return numOf(s)===n||String(s.title||'').toLowerCase().includes(q);return [s.title,s.titlePlain,s.titleStrike,s.subtitle,s.artist,s.lyrics,s.blurb,s.about,s.genre,s.genre2,...s.tags,...(s.labels||[]),...(s.categories||[]).map(catName)].join(' ').toLowerCase().includes(q)}
 const secOf=s=>isAd(s)?'ads':(SECS.some(x=>x[0]===s.section)?s.section:'music'),rank=s=>SECS.findIndex(x=>x[0]===secOf(s));
 // A paired tile has no in-flow content, so a grid row made only of paired tiles (e.g. two pairs side by side on phones) would collapse; give such tiles the height of the nearest standard tile.
 function fitPairs(g){const ps=[...g.querySelectorAll(':scope > .paircell')];ps.forEach(p=>p.style.height='');const std=[...g.querySelectorAll(':scope > .card')].filter(c=>c.getBoundingClientRect().height>40);ps.forEach(p=>{const r=p.getBoundingClientRect();if(r.height>40||!std.length)return;let best=null,bd=Infinity;std.forEach(c=>{const q=c.getBoundingClientRect();const d=Math.abs(q.top-r.top)*4+Math.abs(q.left-r.left);if(d<bd){bd=d;best=q.height}});if(best)p.style.height=Math.round(best)+'px'})}
@@ -67,14 +75,14 @@ function drawCatBar(){const bar=$('#catbar');if(!bar||!songs.length)return;
 addEventListener('hashchange',()=>{if(/^#category-/.test(location.hash)){readCatFromUrl();if(songs.length)render()}});
 function render(){const q=$('#search').value.trim().toLowerCase();const cs=cat?catSet(cat):null;
  view=songs.map((s,i)=>[s,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[0].title.localeCompare(b[0].title,undefined,{sensitivity:'base'})||a[1]-b[1]).map(x=>x[0]).filter(s=>{
-  return !isAd(s)&&(!cs||cs.has(s)||secOf(s)!=='music')/* books stay visible under a music category */&&(!q||[s.title,s.titlePlain,s.titleStrike,s.subtitle,s.artist,s.lyrics,s.blurb,s.about,s.genre,s.genre2,...s.tags,...(s.labels||[]),...(s.categories||[]).map(catName)].join(' ').toLowerCase().includes(q))});
+  return !isAd(s)&&(!cs||cs.has(s)||secOf(s)!=='music')/* books stay visible under a music category */&&(!q||songMatchesQuery(s,q))});
  const musicView=view.filter(s=>secOf(s)==='music'),musicTot=songs.filter(s=>secOf(s)==='music').length;
  $('#count').textContent=(q||cat)?musicView.length+' of '+musicTot+' songs'+(cat?' in '+catName(cat):'')+', A–Z':musicTot+' songs, A–Z';drawCatBar();
  const html=view.map((s,i)=>{const m=mode(s),y=ytId(s.youtube);const img=asset(s.cover)||(y?`https://i.ytimg.com/vi/${y}/hqdefault.jpg`:'');
  const badge=secOf(s)==='music'&&s.genre?`<span class="gbadge" style="background:${GCOL[s.genre]||'#94a3b8'}">${esc(s.genre)}</span>`:'';
  const badge2=s.genre2?`<span class="gbadge secbadge">also ${esc(s.genre2)}</span>`:'';
  const lab=(s.labels||[]).map(l=>'<span class="gbadge langbadge">'+esc(l)+'</span>').join('');
- const rn=s.rank?`<span class="rn" data-rank="${+s.rank}">${+s.rank}</span>`:'';
+ const rn=numOf(s)?`<span class="rn" data-num="${numOf(s)}">${numOf(s)}</span>`:(secOf(s)!=='music'&&s.rank?`<span class="rn" data-rank="${+s.rank}">${+s.rank}</span>`:'');
  const views=s.views!=null?' · '+Number(s.views).toLocaleString()+' views':'';
  return `<article class="card${songs.indexOf(s)===cur?' playing':''}" draggable="true" data-i="${i}" data-sid="${esc(s.id)}" data-slug="${esc(s.slug||s.id)}" id="song-${esc(s.slug||s.id)}"><div class="cover">${esc(plainTitle(s)).slice(0,2)}${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}${rn}
  
@@ -134,7 +142,7 @@ document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|BUTTON|A/.t
 
 // top: date + news
 $('#today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-fetch('data/news.json').then(r=>r.json()).then(n=>{$('#news').innerHTML=n.map(x=>`<li>${x.link?`<a href="${esc(x.link)}"${/^https?:/.test(x.link)?' target="_blank" rel="noopener"':''}>${esc(x.text)}</a>`:esc(x.text)}</li>`).join('')}).catch(()=>{$('.news').hidden=true});
+fetch('data/news.json').then(r=>r.json()).then(n=>{if(!$('#news'))return;$('#news').innerHTML=n.map(x=>`<li>${x.link?`<a href="${esc(x.link)}"${/^https?:/.test(x.link)?' target="_blank" rel="noopener"':''}>${esc(x.text)}</a>`:esc(x.text)}</li>`).join('')}).catch(()=>{$('.news').hidden=true});
 // sidebar
 
 function chartBind(){const root=$('#musicChart');if(!root||root.dataset.bound)return;root.dataset.bound='1';
@@ -155,12 +163,12 @@ $('#sList').addEventListener('click',e=>{const l=e.target.closest('[data-si]');i
 $('#sideT').onclick=()=>{const o=$('#sideB').classList.toggle('open');$('#sideT').setAttribute('aria-expanded',o)};
 // dashboard
 const LS='rl_plays';let plays=0,playing=false,energy=0;try{plays=+localStorage.getItem(LS)||0}catch(e){}
-function dashInit(){const cat=catalogSongs();$('#songN').textContent=cat.length;$('#secTot').textContent=cat.length;
+function dashInit(){const cat=catalogSongs();if($('#songN'))$('#songN').textContent=cat.length;if($('#secTot'))$('#secTot').textContent=cat.length;
  const n={music:0,books:0};cat.forEach(s=>n[secOf(s)]++);
  document.querySelectorAll('[data-sc]').forEach(b=>b.textContent=n[b.dataset.sc]);
  const nm={music:'Music',books:'Books and things'};
- $('#secList').innerHTML=Object.keys(n).map(k=>`<li><a href="#${k}"><i></i>${nm[k]}</a><span class="bar"><span style="width:${Math.round(n[k]/cat.length*100)}%"></span></span><b>${n[k]}</b></li>`).join('');
- $('#latest').innerHTML=cat.slice(0,5).map(s=>`<li><a href="${songHash(s)}">${titleHTML(s)}</a>${s.date?` <small>${esc(s.date)}</small>`:''}</li>`).join('');
+ if($('#secList'))$('#secList').innerHTML=Object.keys(n).map(k=>`<li><a href="#${k}"><i></i>${nm[k]}</a><span class="bar"><span style="width:${Math.round(n[k]/cat.length*100)}%"></span></span><b>${n[k]}</b></li>`).join('');
+ renderAllSongsBox();renderAllMusicPanel();
  showStats()}
 function showStats(){$('#plays').textContent=plays.toLocaleString();let l='';try{l=localStorage.getItem('rl_last')||''}catch(e){}$('#lastPlayed').textContent=l||'—'}
 function dashTrack(s,go){const y=ytId(s.youtube),img=asset(s.cover)||(y?`https://i.ytimg.com/vi/${y}/mqdefault.jpg`:'');
@@ -228,6 +236,40 @@ document.addEventListener('click',e=>{
  if(mode(songs[i])==='link')return;
  i===cur?toggle():load(i,true);
 });
+
+// ===== Dec 26 2026: All Songs box (Filter repurposed) + Date row "All Music" list =====
+let allSongsExpanded=false;
+function songListItem(s,i){return `<li data-sid="${esc(s.id)}"><a href="${songHash(s)}" data-playi="${i}"><span class="ln">${numOf(s)}</span><span class="lt">${titleHTML(s)}</span></a></li>`}
+function renderAllSongsBox(){
+ const ol=$('#latest');if(!ol||!songNo.size)return;
+ const inp=$('#allSongsSearch'),q=inp?inp.value.trim().toLowerCase():'';
+ const all=numberedMusic();
+ let rows=all,note='';
+ if(q){const n=numQuery(q);rows=all.filter(([s])=>n!=null?(numOf(s)===n||String(s.title||'').toLowerCase().includes(q)):String(plainTitle(s)+' '+(s.title||'')+' '+(s.artist||'')).toLowerCase().includes(q));note=rows.length+' found'}
+ else if(!allSongsExpanded)rows=all.slice(0,5);
+ ol.innerHTML=rows.length?rows.map(([s,i])=>songListItem(s,i)).join(''):'<li class="allsongs-empty">No song matches that number or title.</li>';
+ ol.classList.toggle('is-open',allSongsExpanded||!!q);
+ const tag=$('#allSongsTag');if(tag)tag.textContent=q?note:all.length+' songs';
+ const btn=$('#allSongsToggle');
+ if(btn){btn.hidden=!!q;btn.setAttribute('aria-expanded',allSongsExpanded?'true':'false');btn.innerHTML=allSongsExpanded?'Show fewer &#9652;':`Show all ${all.length} songs &#9662;`}
+}
+function renderAllMusicPanel(){
+ const ol=$('#allMusicList');if(!ol||!songNo.size)return;
+ const all=numberedMusic();
+ ol.innerHTML=all.map(([s,i])=>songListItem(s,i)).join('');
+ const c=$('#allMusicCount');if(c)c.textContent='('+all.length+' songs)';
+ const bc=$('#allMusicBtnCount');if(bc)bc.textContent=all.length;
+}
+function wireSongLists(){
+ const play=e=>{const a=e.target.closest('[data-playi]');if(!a)return;e.preventDefault();const i=+a.dataset.playi;if(songs[i]){history.pushState(null,'',songHash(songs[i]));focusSong(i,true)}};
+ const latest=$('#latest');if(latest)latest.addEventListener('click',play);
+ const aml=$('#allMusicList');if(aml)aml.addEventListener('click',play);
+ const t=$('#allSongsToggle');if(t)t.addEventListener('click',()=>{allSongsExpanded=!allSongsExpanded;renderAllSongsBox()});
+ const inp=$('#allSongsSearch');if(inp){inp.addEventListener('input',renderAllSongsBox);inp.addEventListener('search',renderAllSongsBox)}
+ const b=$('#allMusicBtn'),pn=$('#allMusicPanel');
+ if(b&&pn)b.addEventListener('click',()=>{const open=pn.hidden;if(open)renderAllMusicPanel();pn.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');b.classList.toggle('open',open)});
+}
+wireSongLists();
 })();
 
 (()=>{const P=document.getElementById('player'),g=P&&P.querySelector('.pgrip');if(!g)return;let sx,sy,ox,oy,d=false,pid=null;
@@ -262,7 +304,9 @@ document.addEventListener('click',e=>{const openBtn=e.target.closest('[data-open
 close&&close.addEventListener('click',e=>{e.stopPropagation();hide()});
 lb.addEventListener('click',e=>{if(e.target===lb)hide()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden){e.preventDefault();hide()}});
+
 })();
+
 
 /* 2026-12-22: All songs drawer toggles on every screen size */
 (()=>{const t=document.getElementById('sideT'),b=document.getElementById('sideB');if(!t||!b)return;
