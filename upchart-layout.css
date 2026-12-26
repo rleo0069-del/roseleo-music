@@ -1772,3 +1772,102 @@ body:has(#player.uc-min) .uc-backtop { bottom: 64px; }
     aspect-ratio: 1 / 1 !important;
   }
 }
+
+/* Dec 26 2026: Find Odyssey of Music On (#platforms) — Music (Internet Archive) full-width across top (1 col), Podcast (left) + Radio (right) side-by-side in 2 columns below */
+#platforms .pf-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: start !important;
+}
+#platforms .pf-group.pf-music {
+  grid-column: 1 / -1 !important;
+  order: 1 !important;
+}
+#platforms .pf-group.pf-music ul {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+}
+#platforms .pf-group.pf-podcast {
+  order: 2 !important;
+  min-width: 0 !important;
+}
+#platforms .pf-group.pf-radio {
+  order: 3 !important;
+  min-width: 0 !important;
+}
+#platforms .pf-group.pf-podcast ul,
+#platforms .pf-group.pf-radio ul {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 8px !important;
+}
+@media (max-width: 640px) {
+  #platforms .pf-list {
+    gap: 8px !important;
+  }
+  #platforms .pf-group a.pf-btn {
+    padding: 8px 10px !important;
+    font-size: 0.78rem !important;
+    gap: 6px !important;
+  }
+  #platforms .pf-group a.pf-btn .pf-go {
+    font-size: 0.95rem !important;
+  }
+}
+
+/* Dec 26 2026: Karaoke (#karaoke) — 4 horizontal columns on desktop (2 songs + Tesla split half-and-half across 2 cols), 2 columns on phones (2 songs side-by-side + Tesla split half-and-half below) */
+#karaoke .kgrid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+}
+#karaoke .kcard {
+  min-width: 0 !important;
+}
+#karaoke .kcard.ktesla {
+  grid-column: span 2 !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  align-items: start !important;
+  padding: 12px !important;
+}
+#karaoke .kcard.ktesla .ktesla-media,
+#karaoke .kcard.ktesla .ktesla-info {
+  min-width: 0 !important;
+}
+@media (max-width: 980px) {
+  #karaoke .kgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #karaoke .kcard {
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+  #karaoke .kcard .ktitle {
+    font-size: 1.12rem !important;
+  }
+  #karaoke .kcard .kplay {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 0.9rem !important;
+  }
+  #karaoke .kcard.ktesla {
+    grid-column: 1 / -1 !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    padding: 10px !important;
+  }
+  #karaoke .kcard.ktesla .ktesla-copy {
+    font-size: 0.74rem !important;
+    line-height: 1.32 !important;
+  }
+  #karaoke .kcard.ktesla .ktesla-inc {
+    font-size: 0.7rem !important;
+    line-height: 1.3 !important;
+  }
+}
