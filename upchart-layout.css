@@ -1078,3 +1078,42 @@ html, body {
   #player.player .pmin { right: 8px; top: 50%; transform: translateY(-50%); }
   #player.player { padding-right: 46px !important; }
 }
+
+/* 2026-12-26: phone polish + back-to-top */
+.uc-backtop {
+  position: fixed;
+  left: 12px;
+  bottom: 78px;
+  z-index: 170;
+  min-width: 64px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 166, 255, 0.5);
+  background: rgba(12, 8, 32, 0.92);
+  color: #fff;
+  font: 700 0.82rem/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+.uc-backtop[hidden] { display: none !important; }
+body:has(#player.uc-min) .uc-backtop { bottom: 64px; }
+
+@media (max-width: 640px) {
+  .uc-topbar .uc-nav a { padding: 6px 6px; font-size: 0.74rem; }
+  .uc-brand-text { font-size: 0.98rem; }
+  .uc-help-fab {
+    left: auto !important;
+    right: 12px !important;
+    bottom: 78px !important;
+  }
+  #grid .card .body .row {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+  }
+  #grid .card .body .row a.btn,
+  #grid .card .body .row button {
+    max-width: 100%;
+    white-space: normal !important;
+  }
+}
