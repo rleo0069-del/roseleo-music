@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.odysseyofmusic.app",
+      "sha256_cert_fingerprints": [
+        "14:B5:98:AF:C0:31:57:61:B1:BC:87:8F:59:53:77:93:6D:D6:D3:BD:A1:FE:FE:41:D7:33:53:06:B8:0A:28:E8"
+      ]
+    }
+  }
+]
