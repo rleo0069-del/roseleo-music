@@ -125,6 +125,7 @@
 .wa-left.wa-shaded .wa-main,.wa-eq.wa-shaded{height:14px;flex-basis:14px}
 .wa-pl.wa-shaded{height:14px}
 .wa-note{position:absolute;left:0;right:0;bottom:-16px;text-align:center;color:#f4e7b0;font:600 10px Inter,system-ui,sans-serif}
-@media (max-width: 620px){
-  .wa-overlay{align-items:flex-start;justify-content:flex-start;overflow-x:auto;overflow-y:auto}
+/* Phones: player stays at the doubled size; align to the start so the left edge is reachable by scrolling sideways. */
+@media (max-width: 980px), (max-height: 500px) and (max-width: 1024px){
+  .wa-overlay{align-items:flex-start;justify-content:flex-start;overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
 }

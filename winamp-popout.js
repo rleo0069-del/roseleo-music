@@ -391,6 +391,9 @@
     var availW = Math.max(200, window.innerWidth - 20);
     var availH = Math.max(120, window.innerHeight - 20);
     var scale = Math.min(base, availW / w, availH / h);
+    // Phones (Rose, Dec 26 2026): keep the full doubled size and let people scroll sideways to see the rest.
+    var phone = window.innerWidth <= 980 || (window.innerHeight <= 500 && window.innerWidth <= 1024);
+    if (phone) scale = base;
     desk.style.transform = "scale(" + scale + ")";
     box.style.width = Math.round(w * scale) + "px";
     box.style.height = Math.round(h * scale) + "px";
@@ -402,7 +405,10 @@
     applyPanels();
     fit();
     if (!raf) drawViz();
-    $("waClose").focus();
+    try { $("waClose").focus({ preventScroll: true }); } catch (_) { $("waClose").focus(); }
+    // Phones show the doubled player wider than the screen: start at the left edge.
+    $("waOverlay").scrollLeft = 0;
+    $("waOverlay").scrollTop = 0;
   }
   function closePop() {
     $("waOverlay").hidden = true;
