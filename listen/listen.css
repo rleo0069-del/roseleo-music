@@ -1,0 +1,12 @@
+body.lp{padding-bottom:30px}
+.lnav{text-align:center;padding:14px 12px;font-size:.9rem;color:var(--mu)}.lnav a{text-decoration:none;white-space:nowrap}
+.lhero{text-align:center;padding:14px 18px 6px}.lhero h1{font-size:clamp(2.2rem,7vw,4rem)}.kick{font-family:ui-monospace,monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#FFD400;margin:0 0 6px}
+.lmain{max-width:1100px;margin:0 auto;padding:10px 16px 24px}.lmain.narrow{max-width:760px}
+.lgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.sc .body{padding:10px 12px 12px}.sc h3{font-size:1rem;margin:0 0 4px}.sc h3 a{text-decoration:none;color:var(--tx)}.sc .sub{margin:0 0 4px;color:var(--mu);font-size:.8rem;font-style:italic}.sc .meta{margin:0 0 6px;color:var(--mu);font-size:.8rem}.sc audio{width:100%;height:34px;margin:2px 0 8px;display:block}
+.btn{display:inline-block;background:#1d1840;color:var(--tx);border:1px solid #3a3366;border-radius:999px;padding:6px 14px;font-size:.85rem;text-decoration:none}.btn:hover{border-color:var(--acc)}.btn.big{padding:12px 22px;font-size:1.05rem;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#120d2a;border:0;font-weight:600}
+.back{text-align:center;margin:26px 0}.panelx{background:var(--card);border:1px solid #2a2450;border-radius:16px;padding:20px;margin:14px 0;text-align:center}.panelx audio{width:100%}.panelx h2{margin:0 0 8px;font-family:'Cormorant Garamond',serif}.mu{color:var(--mu);font-size:.85rem}
+.onair{font-family:ui-monospace,monospace;letter-spacing:.14em;color:#ff7eb6}.onair i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff3b6b;margin-right:6px}
+.plat{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ltiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}.lt{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--card);border:1px solid #2a2450;border-radius:16px;padding:12px;text-decoration:none;color:var(--tx)}.lt:hover{border-color:var(--acc)}.lt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.lt .ico{font-size:3.5rem;aspect-ratio:1;display:flex;align-items:center}.lt span{color:var(--mu);font-size:.8rem}
+.lfoot{text-align:center;color:var(--mu);padding:10px;font-size:.85rem}
