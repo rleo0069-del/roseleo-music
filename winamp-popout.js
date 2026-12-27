@@ -385,10 +385,12 @@
     var desk = $("waDesk");
     var w = desk.offsetWidth || 550;
     var h = desk.offsetHeight || 232;
-    var avail = Math.max(280, window.innerWidth - 24);
-    var scale = 1;
-    if (avail < w) scale = Math.max(0.62, avail / w);
-    // If still wider than the screen at minimum scale, allow sideways scroll.
+    // Double size (Rose, Dec 26 2026): draw the whole horizontal player, equalizer and playlist at 2x,
+    // then shrink only as much as needed so it fits the screen width and height. Never stacks vertically.
+    var base = 2;
+    var availW = Math.max(200, window.innerWidth - 20);
+    var availH = Math.max(120, window.innerHeight - 20);
+    var scale = Math.min(base, availW / w, availH / h);
     desk.style.transform = "scale(" + scale + ")";
     box.style.width = Math.round(w * scale) + "px";
     box.style.height = Math.round(h * scale) + "px";
