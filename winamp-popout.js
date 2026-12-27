@@ -705,6 +705,7 @@
     });
     audio.addEventListener("play", function () { pauseOthers(); });
     audio.addEventListener("ended", onEnded);
+    window.addEventListener("hashchange", function () { if (wantsLinkedPlayer()) openPop(); });
     document.addEventListener("play", function (e) {
       var el = e.target;
       if (!el || el === audio) return;
@@ -714,6 +715,14 @@
       }
     }, true);
     window.addEventListener("resize", fit);
+  }
+
+  // Separate share link: /player/ sets window.__oomOpenSongPlayer; /?songplayer=1 or #songplayer also open the popup.
+  function wantsLinkedPlayer() {
+    if (window.__oomOpenSongPlayer) return true;
+    if (/^\/player\/?$/.test(location.pathname)) return true;
+    try { if (new URLSearchParams(location.search).get("songplayer") === "1") return true; } catch (_) {}
+    return /^#songplayer$/i.test(location.hash);
   }
 
   function boot() {
@@ -734,6 +743,7 @@
       .catch(function () {
         $("waList").textContent = "Could not load songs.";
       });
+    if (wantsLinkedPlayer()) openPop(); // opens the popup only; audio waits for Play
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
