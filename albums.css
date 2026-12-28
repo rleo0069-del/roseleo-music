@@ -1,0 +1,68 @@
+/* Odyssey of Music albums — swipeable deck of album covers (2026-12-27) */
+#oomAlbums{margin:4px 0 14px;scroll-margin-top:64px}
+#oomAlbums[hidden]{display:none}
+#oomAlbums .oa-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.oa-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 6px}
+.oa-title{margin:0;font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:#ff7eb6;letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.oa-hint{font-size:.74rem;color:var(--mu,#a49fc0);text-shadow:0 1px 3px rgba(0,0,0,.9);flex:1 1 160px;text-align:right;min-width:0}
+.oa-stage{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:1000/1315;height:auto;
+  --oa-w:calc(100% - 34px);touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;overflow:visible}
+.oa-stage:focus-visible{box-shadow:0 0 0 2px #ff4fd8;border-radius:12px}
+.oa-card{position:absolute;top:0;left:0;width:var(--oa-w);height:100%;padding:0;border:0;background:none;border-radius:10px;cursor:pointer;
+  transform-origin:left center;transition:transform .38s cubic-bezier(.22,.8,.3,1),opacity .38s ease,filter .38s ease;
+  -webkit-tap-highlight-color:transparent}
+.oa-card img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;pointer-events:none;
+  box-shadow:0 10px 28px rgba(0,0,0,.65),0 0 0 1px rgba(255,79,216,.55),0 0 18px rgba(255,46,147,.28)}
+.oa-card.oa-drag{transition:none}
+.oa-d0{transform:translateX(0) scale(1);opacity:1;filter:none}
+.oa-d1{transform:translateX(calc(var(--oa-w) * .045 + 8px)) scale(.965);opacity:1;filter:brightness(.82)}
+.oa-d2{transform:translateX(calc(var(--oa-w) * .09 + 16px)) scale(.93);opacity:1;filter:brightness(.66)}
+.oa-d3{transform:translateX(calc(var(--oa-w) * .12 + 22px)) scale(.90);opacity:0;pointer-events:none}
+.oa-back{transform:translateX(-14px) scale(.97);opacity:0;pointer-events:none}
+.oa-d1,.oa-d2{pointer-events:none}
+.oa-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px auto 0;max-width:420px}
+.oa-arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,79,216,.7);background:rgba(20,10,36,.78);color:#ffd6f1;
+  font-size:1.7rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 0 3px}
+.oa-arrow:hover,.oa-arrow:focus-visible{background:rgba(255,46,147,.28);outline:none}
+.oa-pos{min-width:11em;text-align:center;font-size:.86rem;color:#f3e9ff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+
+/* Opened album */
+.oa-open[hidden],.oa-deck[hidden]{display:none}
+.oa-obar{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.oa-close{border:1px solid rgba(255,79,216,.7);background:rgba(20,10,36,.8);color:#ffd6f1;border-radius:999px;padding:9px 16px;font-size:.9rem;font-weight:600;cursor:pointer;min-height:42px}
+.oa-close:hover,.oa-close:focus-visible{background:rgba(255,46,147,.28);outline:none}
+.oa-oname{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#ff7eb6;font-weight:700}
+.oa-otop{display:flex;gap:14px;align-items:center;margin:0 0 10px}
+.oa-ocover{width:112px;height:auto;aspect-ratio:1000/1315;object-fit:cover;border-radius:8px;flex:0 0 auto;
+  box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 0 1px rgba(255,79,216,.55)}
+.oa-oinfo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.oa-otitle{margin:0;font-family:'Cormorant Garamond',serif;font-size:1.6rem;line-height:1.1;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.oa-ocount{margin:0;color:var(--mu,#a49fc0);font-size:.85rem}
+.oa-playall{align-self:flex-start;margin-top:4px;border:0;border-radius:999px;padding:11px 18px;min-height:44px;font-size:.95rem;font-weight:700;color:#fff;cursor:pointer;
+  background:linear-gradient(90deg,#c2185b,#ff2e93 55%,#ff4fd8);box-shadow:0 0 16px rgba(255,46,147,.45)}
+.oa-playall:hover,.oa-playall:focus-visible{filter:brightness(1.12);outline:none}
+.oa-pick{margin:4px 2px 6px;font-size:.8rem;color:var(--mu,#a49fc0)}
+.oa-songs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.oa-songbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;min-height:58px;padding:6px 12px 6px 8px;
+  border-radius:12px;border:1px solid rgba(255,126,182,.55);color:#fff;font:inherit;
+  background:linear-gradient(90deg,rgba(120,20,80,.55),rgba(40,14,60,.78));
+  box-shadow:0 2px 8px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.04)}
+.oa-song:nth-child(even) .oa-songbtn{background:linear-gradient(90deg,rgba(80,24,110,.55),rgba(24,12,48,.8))}
+.oa-songbtn:hover,.oa-songbtn:focus-visible{border-color:#ff4fd8;box-shadow:0 0 14px rgba(255,79,216,.45);outline:none}
+.oa-songbtn[disabled]{opacity:.55;cursor:default}
+.oa-num{flex:0 0 22px;text-align:center;font-size:.8rem;color:#ffb3dc;font-weight:700}
+.oa-thumb{flex:0 0 46px;width:46px;height:46px;border-radius:8px;object-fit:cover;background:#1a1030;border:1px solid rgba(255,255,255,.14)}
+.oa-stitle{flex:1 1 auto;min-width:0;font-size:1rem;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.oa-stitle small{font-weight:400;color:var(--mu,#a49fc0)}
+.oa-dur{flex:0 0 auto;font-size:.78rem;color:#d9cff5}
+.oa-splay{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;color:#fff;
+  background:linear-gradient(135deg,#ff2e93,#c2185b);box-shadow:0 0 10px rgba(255,46,147,.5)}
+.oa-song.oa-current .oa-songbtn{border-color:#ffd6f1;background:linear-gradient(90deg,rgba(255,46,147,.55),rgba(120,30,140,.7));box-shadow:0 0 18px rgba(255,79,216,.6)}
+.oa-song.oa-playing .oa-stitle::after{content:" · playing";font-weight:400;font-size:.78rem;color:#ffd6f1}
+.oa-close-bottom{display:block;margin:12px auto 0}
+@media (min-width:760px){
+  .oa-stage{max-width:440px}
+  .oa-ocover{width:150px}
+  .oa-songs{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+}
+@media (prefers-reduced-motion:reduce){.oa-card{transition:none}}

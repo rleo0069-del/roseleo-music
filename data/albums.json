@@ -1,0 +1,437 @@
+[
+ {
+  "id": "romantic",
+  "title": "Romantic",
+  "cover": "assets/albums/romantic.jpg",
+  "songs": [
+   {
+    "title": "Black Rose",
+    "id": "A4JynbWIjX0"
+   },
+   {
+    "title": "Dance of Lovers",
+    "id": "O7JATfzNKWw"
+   },
+   {
+    "title": "In A Flash",
+    "id": "ir2xbpqq8nM"
+   },
+   {
+    "title": "Mentats",
+    "id": "mentats"
+   },
+   {
+    "title": "Rose of Texas",
+    "id": "rose-of-texas"
+   },
+   {
+    "title": "Smartest and Dumbest",
+    "id": "it-was-the-smartest-and-dumbest-of-times"
+   },
+   {
+    "title": "Son Présent",
+    "id": "son-present"
+   },
+   {
+    "title": "Supersonic Love",
+    "id": "JJhYOPzAE8M"
+   },
+   {
+    "title": "The Quiet Song",
+    "id": "57GBUlfMB4o"
+   },
+   {
+    "title": "Threads of Forever",
+    "id": "MV4aW1KNErA"
+   },
+   {
+    "title": "Winged Mischief-Maker",
+    "id": "VI9veq7hHt8"
+   }
+  ]
+ },
+ {
+  "id": "space-theme-album-1",
+  "title": "Space Theme Album 1",
+  "cover": "assets/albums/space-theme-album-1.jpg",
+  "songs": [
+   {
+    "title": "Accelerating Further",
+    "id": "OGlf0oQzFLU"
+   },
+   {
+    "title": "Ad Astra",
+    "id": "Pj8tTlDapOc"
+   },
+   {
+    "title": "Astrophysical Approximation",
+    "id": "nC9Y7H523N4"
+   },
+   {
+    "title": "Boss Battles",
+    "id": "Gc3W57QjZZk"
+   },
+   {
+    "title": "Burn for Stars",
+    "id": "-vWddZVJiDw"
+   },
+   {
+    "title": "Crimson Echoes",
+    "id": "UKVhVyxsmRg"
+   },
+   {
+    "title": "Destiny's Voice",
+    "id": "TpSCPTMip-g"
+   },
+   {
+    "title": "E's Orbit",
+    "id": "hIZnUurgGiE"
+   },
+   {
+    "title": "Echoes in Spaceflight",
+    "id": "YvYS_PjZQh4"
+   },
+   {
+    "title": "Energy Mass Light",
+    "id": "ec_SeXR0J2I"
+   }
+  ]
+ },
+ {
+  "id": "space-theme-album-2",
+  "title": "Space Theme Album 2",
+  "cover": "assets/albums/space-theme-album-2.jpg",
+  "songs": [
+   {
+    "title": "Fuzzy Dark Matter",
+    "id": "rNHMKe1QuT8"
+   },
+   {
+    "title": "Galactic Compute",
+    "id": "UZd_pMrb7iU"
+   },
+   {
+    "title": "Higher Frequency",
+    "id": "qtIE0bmyyKk"
+   },
+   {
+    "title": "I.N.B.E.D.",
+    "id": "X7BgJhxcClA"
+   },
+   {
+    "title": "K3",
+    "id": "k3"
+   },
+   {
+    "title": "K3 or Bust",
+    "id": "qnsH3NEbcDw"
+   },
+   {
+    "title": "Love of Space",
+    "id": "UH4Kkjo4nv8"
+   },
+   {
+    "title": "Maximize Consciousness",
+    "id": "maximize-the-light-cone-of-consciousness"
+   },
+   {
+    "title": "MaxQ",
+    "id": "AcZEF8v906s"
+   },
+   {
+    "title": "My Pilot",
+    "id": "JLw7mRlYTlY"
+   }
+  ]
+ },
+ {
+  "id": "space-theme-album-3",
+  "title": "Space Theme Album 3",
+  "cover": "assets/albums/space-theme-album-3.jpg",
+  "songs": [
+   {
+    "title": "No Escaping That",
+    "id": "lS-_foGHfA0"
+   },
+   {
+    "title": "Orbital March",
+    "id": "C-R1Y5qE_hs"
+   },
+   {
+    "title": "Physics and Superposition",
+    "id": "R03UTIWtmKg"
+   },
+   {
+    "title": "Pitch, Yaw & Roll",
+    "id": "pitch-yaw-roll"
+   },
+   {
+    "title": "Selene Moon",
+    "id": "pylzOHdr3u4"
+   },
+   {
+    "title": "Space Pirates",
+    "id": "poaSOXetAS4"
+   },
+   {
+    "title": "SpaceX Space X",
+    "id": "KgWdCcBLMF4"
+   },
+   {
+    "title": "Starbase Texas",
+    "id": "PsJ1HVrqBWs"
+   },
+   {
+    "title": "Stars Aligned",
+    "id": "1pGLgXhgS_I"
+   },
+   {
+    "title": "Starship's Mandate",
+    "id": "starships-mandate"
+   },
+   {
+    "title": "Universe Calls",
+    "id": "wsONoFuK70A"
+   }
+  ]
+ },
+ {
+  "id": "tech-anthems-album-1",
+  "title": "Tech Anthems Album 1",
+  "cover": "assets/albums/tech-anthems-album-1.jpg",
+  "songs": [
+   {
+    "title": "Boring",
+    "id": "i-dig-you-prufrock"
+   },
+   {
+    "title": "Code the Coder",
+    "id": "a5e23775-e139-46fc-a3c9-b3a7bfe6a1ff"
+   },
+   {
+    "title": "Crystal Sun",
+    "id": "crystal-sun"
+   },
+   {
+    "title": "Cyber-Inception",
+    "id": "cyber-inception"
+   },
+   {
+    "title": "Cyberpsychosis",
+    "id": "rWFf50CWEz4"
+   },
+   {
+    "title": "E M",
+    "id": "LLh_GW2pNCE"
+   },
+   {
+    "title": "Everything App",
+    "id": "7Q52XxCHrfY"
+   },
+   {
+    "title": "Grok Bot",
+    "id": "6otDDOzqTCc"
+   },
+   {
+    "title": "Grok Bot Trot",
+    "id": "lGxOiAsaGH4"
+   },
+   {
+    "title": "Grok by Xai",
+    "id": "6pvLCrFRyAk"
+   },
+   {
+    "title": "Grok Can",
+    "id": "osq7elSmEZ0"
+   }
+  ]
+ },
+ {
+  "id": "tech-anthems-album-2",
+  "title": "Tech Anthems Album 2",
+  "cover": "assets/albums/tech-anthems-album-2.jpg",
+  "songs": [
+   {
+    "title": "Hack the Simulation",
+    "id": "k_7w8PodJGU"
+   },
+   {
+    "title": "He Is Doing",
+    "id": "2IWMwBSaKV4"
+   },
+   {
+    "title": "Limitations of Supercompute",
+    "id": "2f02423c-2fd7-4621-925d-19683b0f010c"
+   },
+   {
+    "title": "Lobe Secret Sync",
+    "id": "JBQhDs_KJX8"
+   },
+   {
+    "title": "Mapping AGI",
+    "id": "wYBDZCSWCZ8"
+   },
+   {
+    "title": "My Grok",
+    "id": "K40EXnYhzAs"
+   },
+   {
+    "title": "Optimus Will",
+    "id": "vouabXN_Gts"
+   },
+   {
+    "title": "Storm of Cybercabs",
+    "id": "-37sSUMxo9A"
+   },
+   {
+    "title": "Tesla Cybercabs",
+    "id": "e7821f6f-a2ec-4c96-a16c-494f91cdb231"
+   },
+   {
+    "title": "The Coding Anthem",
+    "id": "rQ8LuhqvHHw"
+   },
+   {
+    "title": "Wired Whole Neuralink",
+    "id": "8UYz6gYLCsM"
+   }
+  ]
+ },
+ {
+  "id": "more",
+  "title": "More",
+  "cover": "assets/albums/more.jpg",
+  "songs": [
+   {
+    "title": "Bubbling Under",
+    "id": "bubbling-under-my-frontal-lobes"
+   },
+   {
+    "title": "Dragon Fire",
+    "id": "wJJbDJTToyg"
+   },
+   {
+    "title": "Dragonfly",
+    "id": "8pVLsB1lf70"
+   },
+   {
+    "title": "Everyone's a Friend",
+    "id": "everyone-is-a-friend-when-the-chips-are-up"
+   },
+   {
+    "title": "Fashion & Beauty",
+    "id": "WfVeZyVyy5w"
+   },
+   {
+    "title": "Fire",
+    "id": "ryqI7P25e8k"
+   },
+   {
+    "title": "I'm Enough",
+    "id": "cRRDyOqZpTk"
+   },
+   {
+    "title": "Moon's Pull",
+    "id": "0Wz17KhL4hM"
+   },
+   {
+    "title": "Penchants",
+    "id": "penchants"
+   },
+   {
+    "title": "Runway Ghosts",
+    "id": "52f1e677-acba-464d-b0c5-18a6f73f669c"
+   },
+   {
+    "title": "The Hundred Blooms",
+    "id": "KsvJ25najPo"
+   },
+   {
+    "title": "The Rose",
+    "id": "63546392-9631-4b38-a931-fb225db859ab"
+   },
+   {
+    "title": "The Thucydides Trap",
+    "id": "the-thucydides-trap"
+   }
+  ]
+ },
+ {
+  "id": "slop-core",
+  "title": "Slop Core",
+  "cover": "assets/albums/slop-core.jpg",
+  "songs": [
+   {
+    "title": "Fake People",
+    "id": "oUPXS9X1ywA"
+   },
+   {
+    "title": "Headless Horseman",
+    "id": "N19z1GUondA"
+   },
+   {
+    "title": "I Want More",
+    "id": "7b725a15-7c56-4b02-878d-251e95c61edf"
+   },
+   {
+    "title": "Meat Dream Echo",
+    "id": "HaLJNno3aw4"
+   },
+   {
+    "title": "Slopcore SpaceX SEXI",
+    "id": "Ge1cxetkV8I"
+   },
+   {
+    "title": "Super Sexy",
+    "id": "999abc47-3b4c-465f-bcd1-e46302eb4410"
+   },
+   {
+    "title": "VEX",
+    "id": "qBH7RIBObf4"
+   },
+   {
+    "title": "Your Giblets",
+    "id": "7A6_g5mq-Qs"
+   }
+  ]
+ },
+ {
+  "id": "smaller-groups",
+  "title": "Smaller Groups",
+  "cover": "assets/albums/smaller-groups.jpg",
+  "songs": [
+   {
+    "title": "Choir of the Muses",
+    "id": "choir-of-the-muses"
+   },
+   {
+    "title": "CODA",
+    "id": "coda"
+   },
+   {
+    "title": "Rockets Over the Rooftop",
+    "id": "rockets-over-the-rooftop"
+   },
+   {
+    "title": "Superposition",
+    "id": "y5IDtD65jiU"
+   },
+   {
+    "title": "The Lantern on the Last Road",
+    "id": "the-lantern-on-the-last-road"
+   },
+   {
+    "title": "Thunder Clap EDM",
+    "id": "ZjXyM303DoM"
+   },
+   {
+    "title": "Unfinished Lullaby",
+    "id": "Ue-wKTD1H00"
+   },
+   {
+    "title": "Void Pulse",
+    "id": "llzYCE73uIo"
+   }
+  ]
+ }
+]
