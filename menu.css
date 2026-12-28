@@ -55,3 +55,12 @@ body.oom-home{padding-top:0}
 body.oom-home .oom-menu-dock{top:60px}
 body.oom-home .oom-clean{padding-top:78px!important}
 body.oom-home .uc-hero{margin-top:0}
+
+/* Dec 27 2026: homepage edge to edge and bigger. Rose saw about two inches of empty space on each side. */
+body.oom-home .dash.oom-clean{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:6px!important;padding-right:6px!important}
+.oom-clean .oa-stagewrap{max-width:none;width:100%}
+.oom-clean .oa-stagewrap .oa-stage,.oom-clean .oa-stage{max-width:none}
+.oom-clean .oa-stage{--oa-w:calc(100% - 18px)}
+.oom-clean .oa-nav{max-width:none}
+.oom-clean #top-tip-hat{max-width:none}
+.oom-clean .platforms{max-width:none;width:100%}
