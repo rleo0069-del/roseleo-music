@@ -164,5 +164,5 @@ body.oom-home #platforms .pf-group a.pf-btn .pf-go{font-size:1.2rem!important}
 body.oom-home .tiphat-btn,body.oom-home .tiphat-btn:visited{flex-wrap:wrap;row-gap:2px}
 body.oom-home .tiphat-btn>span{white-space:nowrap}
 
-/* Dec 27 2026: Rose said the albums are so large, "maybe just shrink 'em down just a tad." About 10% smaller; side arrows stay beside the cover. */
-body.oom-home .oom-clean .oa-stagewrap .oa-stage,body.oom-home .oom-clean .oa-stage{flex:1 1 auto;width:auto;max-width:none;margin-left:3%;margin-right:3%}
+/* Dec 27 2026: Rose first said shrink the albums a tad, then "I hope it's half the size, cause it was so huge." About half the edge-to-edge size; side arrows stay beside the cover. */
+body.oom-home .oom-clean .oa-stagewrap .oa-stage,body.oom-home .oom-clean .oa-stage{flex:0 1 auto;width:calc(50% - 41px);max-width:calc(50% - 41px);margin-left:0;margin-right:0}
