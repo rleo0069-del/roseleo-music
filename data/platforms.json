@@ -1,6 +1,6 @@
 {
   "_note": "Platforms where Odyssey of Music is listed. Only status \"live\" entries appear in the homepage box. See tools/PLATFORMS-README.md to update.",
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "platforms": [
     {
       "name": "Amazon Music / Audible",
@@ -68,10 +68,10 @@
     {
       "name": "myRadioTuner",
       "category": "Radio",
-      "url": "",
-      "status": "unverified",
-      "date_verified": "2026-12-15",
-      "note": "Reported listed earlier; guessed station URLs return 404 and site search could not be queried"
+      "url": "https://myradiotuner.com/?StationID=24912",
+      "status": "live",
+      "date_verified": "2026-12-28",
+      "note": "Verified Dec 28: station lookup returns \"OdysseyofMusic.com Radio\" (StationID 24912, active) and the public player URL loads (HTTP 200)"
     },
     {
       "name": "myTuner",
@@ -106,10 +106,10 @@
     {
       "name": "Podcast Index",
       "category": "Podcast",
-      "url": "",
-      "status": "unverified",
-      "date_verified": "2026-12-15",
-      "note": "Site returns Cloudflare challenge (403); no listing URL found"
+      "url": "https://podcastindex.org/podcast/8158696",
+      "status": "live",
+      "date_verified": "2026-12-28",
+      "note": "Verified Dec 28: listing https://podcastindex.org/podcast/8158696 loads (HTTP 200); listing data title \"Odyssey of Music\", feed Spreaker 7702988"
     },
     {
       "name": "Podchaser",
@@ -121,10 +121,10 @@
     {
       "name": "Podverse",
       "category": "Podcast",
-      "url": "",
-      "status": "unverified",
-      "date_verified": "2026-12-15",
-      "note": "Podverse API search for 'odyssey of music' did not return the show"
+      "url": "https://podverse.fm/podcast/nInjULJpRlO",
+      "status": "live",
+      "date_verified": "2026-12-28",
+      "note": "Verified Dec 28: page title \"Odyssey of Music\" loads (HTTP 200), feed Spreaker 7702988"
     },
     {
       "name": "Radio Browser",
@@ -185,10 +185,10 @@
     {
       "name": "Radioguide.fm",
       "category": "Radio",
-      "url": "",
-      "status": "pending",
-      "date_verified": "2026-12-15",
-      "note": "Pending review; site returned HTTP 429"
+      "url": "https://www.radioguide.fm/internet-radio-usa-texas/odysseyofmusiccom-radio",
+      "status": "live",
+      "date_verified": "2026-12-28",
+      "note": "Verified Dec 28: page title \"OdysseyofMusic.com Radio Live | Listen Online Free | Radioguide.fm\" loads (HTTP 200)"
     },
     {
       "name": "Spotify",
