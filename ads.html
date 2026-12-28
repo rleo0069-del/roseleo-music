@@ -12,6 +12,16 @@
 <link rel="manifest" href="/site.webmanifest?v=20261226d">
 <meta name="apple-mobile-web-app-title" content="Odyssey of Music">
 <link rel="stylesheet" href="winamp-popout.css?v=20261226w2"><link rel="stylesheet" href="albums.css?v=20261228s"><link rel="stylesheet" href="menu.css?v=20261228m1">
+<style>
+/* 2026-12-28: Merchandise is now a regular ad card in the Free Ads grid (no standalone banner). */
+.ads-col .merch-ad{scroll-margin-top:80px}
+.ads-col .merch-ad h3{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:normal;overflow-wrap:anywhere;word-break:normal;max-width:100%}
+.ads-col .merch-ad button.ad-frame.merch-frame{aspect-ratio:2400/400;height:auto;max-height:none!important;width:100%;max-width:100%}
+.ads-col .merch-ad .merch-frame img{width:100%;height:100%;object-fit:contain;object-position:center}
+.ads-col .merch-ad .merch-frame .ad-zoom{display:none}
+.ads-col .merch-ad .row .btn{white-space:normal;max-width:100%}
+@media(max-width:1100px){.ads-col .adcard.o12{order:12}}
+</style>
 </head><body class="oom-sub">
 <canvas id="stars" aria-hidden="true"></canvas>
 <!-- Neon artwork #1 background layer (v2 theme, Dec 21 2026) -->
@@ -74,10 +84,6 @@
 <p class="ag-prod"><strong>Swood Media</strong> &mdash; production company</p>
 <div class="row pod-row ag-links"><a class="btn ag-cta" href="https://agagencytt.com/" target="_blank" rel="noopener">Apply at AGAgencyTT.com &#8599;</a><a class="btn" href="https://swoodmedia.com/" target="_blank" rel="noopener">Visit Swood Media &#8599;</a></div>
 </aside>
-<a class="merch-banner" id="merchandise" href="https://rose-leo.pixels.com/" target="_blank" rel="noopener" aria-label="Odyssey of Music merchandise HERE. All proceeds go to charity. Shop on Fine Art America.">
-<img src="assets/ads/oom-merchandise-banner.jpg?v=20261207a" width="2400" height="400" alt="Odyssey of Music merchandise HERE. All proceeds go to charity.">
-<span class="merch-banner-copy" aria-hidden="true"><span class="merch-banner-title">Odyssey of Music Merchandise <em>HERE</em></span><span class="merch-banner-sub">All proceeds go to charity</span></span>
-</a>
 <aside class="ads-col" id="gamesSongs">
 <section class="panel ads" aria-label="Free ads">
 <div class="ph"><h2>FREE ADS</h2></div>
@@ -113,13 +119,13 @@
 
 <article class="card xcard adcard o1">
 <div class="body">
-<h3>Explore Rose Leo's Art on ArtStation</h3>
-<button type="button" class="ad-frame" data-lb="assets/ads/artstation-banner.jpg?v=20261207b" data-lb-type="img" data-lb-alt="Explore Rose Leo's Art on ArtStation. View Gallery. Pink roses by a moonlit lake with a crescent moon, by Rose Leo." aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/ads/artstation-banner.jpg?v=20261207b" width="1600" height="1000" alt="Explore Rose Leo's Art on ArtStation. View Gallery. Pink roses by a moonlit lake with a crescent moon, by Rose Leo." loading="lazy">
+<h3>Nonprofit TV</h3>
+<button type="button" class="ad-frame" data-lb="assets/ads/nonprofit-tv-ad.jpg" data-lb-type="img" data-lb-alt="Your nonprofit deserves airtime. Nonprofit TV Global TV Network" aria-label="Your nonprofit deserves airtime. Nonprofit TV Global TV Network" aria-haspopup="dialog" aria-controls="adLb">
+<img src="assets/ads/nonprofit-tv-ad.jpg" width="1792" height="1008" alt="Your nonprofit deserves airtime. Nonprofit TV Global TV Network" loading="lazy">
 <span class="ad-zoom">Tap to enlarge</span>
 </button>
-<p class="meta">Paintings and digital art by Rose Marie Leo.</p>
-<div class="row"><a class="btn" href="https://www.artstation.com/enr" target="_blank" rel="noopener">View Gallery ↗</a></div>
+<p class="meta">Free broadcast time for registered nonprofits.</p>
+<div class="row"><a class="btn" href="https://nonprofitmediasolutions.org/" target="_blank" rel="noopener">Visit Nonprofit TV</a></div>
 </div>
 </article>
 
@@ -233,13 +239,13 @@
 
 <article class="card xcard adcard o11">
 <div class="body">
-<h3>Nonprofit TV</h3>
-<button type="button" class="ad-frame" data-lb="assets/ads/nonprofit-tv-ad.jpg" data-lb-type="img" data-lb-alt="Your nonprofit deserves airtime. Nonprofit TV Global TV Network" aria-label="Your nonprofit deserves airtime. Nonprofit TV Global TV Network" aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/ads/nonprofit-tv-ad.jpg" width="1792" height="1008" alt="Your nonprofit deserves airtime. Nonprofit TV Global TV Network" loading="lazy">
+<h3>Explore Rose Leo's Art on ArtStation</h3>
+<button type="button" class="ad-frame" data-lb="assets/ads/artstation-banner.jpg?v=20261207b" data-lb-type="img" data-lb-alt="Explore Rose Leo's Art on ArtStation. View Gallery. Pink roses by a moonlit lake with a crescent moon, by Rose Leo." aria-haspopup="dialog" aria-controls="adLb">
+<img src="assets/ads/artstation-banner.jpg?v=20261207b" width="1600" height="1000" alt="Explore Rose Leo's Art on ArtStation. View Gallery. Pink roses by a moonlit lake with a crescent moon, by Rose Leo." loading="lazy">
 <span class="ad-zoom">Tap to enlarge</span>
 </button>
-<p class="meta">Free broadcast time for registered nonprofits.</p>
-<div class="row"><a class="btn" href="https://nonprofitmediasolutions.org/" target="_blank" rel="noopener">Visit Nonprofit TV</a></div>
+<p class="meta">Paintings and digital art by Rose Marie Leo.</p>
+<div class="row"><a class="btn" href="https://www.artstation.com/enr" target="_blank" rel="noopener">View Gallery ↗</a></div>
 </div>
 </article>
 
@@ -277,6 +283,18 @@
 </button>
 <p class="meta">X Ads help line, a 50-second jingle.</p>
 <div class="row"><button type="button" class="btn ad-play" data-play-song="1-833-g-e-t-x-a-d-s">Play</button> <a class="btn" href="https://ads.x.com/" target="_blank" rel="noopener">X Ads ↗</a></div>
+</div>
+</article>
+
+<article class="card xcard adcard o12 merch-ad" id="merchandise">
+<div class="body">
+<h3>Odyssey of Music Merchandise Here</h3>
+<button type="button" class="ad-frame merch-frame" data-lb="assets/ads/oom-merchandise-banner.jpg?v=20261207a" data-lb-type="img" data-lb-alt="Odyssey of Music merchandise HERE. All proceeds go to charity." aria-haspopup="dialog" aria-controls="adLb">
+<img src="assets/ads/oom-merchandise-banner.jpg?v=20261207a" width="2400" height="400" alt="Odyssey of Music merchandise HERE. All proceeds go to charity.">
+<span class="ad-zoom">Tap to enlarge</span>
+</button>
+<p class="meta">All proceeds go to charity.</p>
+<div class="row"><a class="btn" href="https://rose-leo.pixels.com/" target="_blank" rel="noopener">Shop on Fine Art America &#8599;</a></div>
 </div>
 </article>
 
