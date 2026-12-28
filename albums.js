@@ -26,11 +26,13 @@
     root.innerHTML =
       '<div class="oa-deck" id="oaDeck">' +
         '<div class="oa-head"><h3 class="oa-title">Albums</h3><span class="oa-hint">Swipe for the next album · tap a cover to open it</span></div>' +
-        '<div class="oa-stage" id="oaStage" tabindex="0" role="group" aria-roledescription="album deck" aria-label="Album covers. Swipe or use the arrow keys to see the next album."></div>' +
+        '<div class="oa-stagewrap">' +
+          '<button type="button" class="oa-arrow oa-arrow-left" id="oaPrev" aria-label="Previous album">&#8249;</button>' +
+          '<div class="oa-stage" id="oaStage" tabindex="0" role="group" aria-roledescription="album deck" aria-label="Album covers. Swipe or use the arrow keys to see the next album."></div>' +
+          '<button type="button" class="oa-arrow oa-arrow-right" id="oaNext" aria-label="Next album">&#8250;</button>' +
+        '</div>' +
         '<div class="oa-nav">' +
-          '<button type="button" class="oa-arrow" id="oaPrev" aria-label="Previous album">&#8249;</button>' +
           '<span class="oa-pos" id="oaPos" aria-live="polite"></span>' +
-          '<button type="button" class="oa-arrow" id="oaNext" aria-label="Next album">&#8250;</button>' +
         '</div>' +
       '</div>' +
       '<div class="oa-open" id="oaOpen" hidden></div>' +

@@ -11,34 +11,69 @@
 <link rel="icon" href="/favicon.ico?v=20261226d">
 <link rel="manifest" href="/site.webmanifest?v=20261226d">
 <meta name="apple-mobile-web-app-title" content="Odyssey of Music">
-<link rel="stylesheet" href="winamp-popout.css?v=20261226w2"><link rel="stylesheet" href="albums.css?v=20261227a">
-</head><body>
+<link rel="stylesheet" href="winamp-popout.css?v=20261226w2"><link rel="stylesheet" href="albums.css?v=20261227b"><link rel="stylesheet" href="menu.css?v=20261227m2">
+</head><body class="oom-home">
+<script>
+/* Dec 27 2026: sections moved off the main page into the left menu. Old homepage anchors go to their new pages. */
+(function(){var h=location.hash||'';var map={'#books':'books.html','#karaoke':'karaoke.html','#podcast':'podcasts.html','#advertise':'ads.html#advertise','#ads':'ads.html','#gamesSongs':'ads.html','#extras':'extras.html','#sites':'extras.html','#creator-form':'creator-spotlight.html','#creator-spotlight-1':'podcasts.html#creator-spotlight-1','#interview':'podcasts.html#interview','#radio-jingle':'podcasts.html#radio-jingle','#fcss-membership':'studio.html#fcss-membership'};
+if(map[h]){location.replace(map[h]);return}
+if(/^#song-/.test(h)||/^#category-/.test(h)){location.replace('music.html'+location.search+h);return}
+if(new URLSearchParams(location.search).get('song')){location.replace('music.html'+location.search+h)}})();
+</script>
 <canvas id="stars" aria-hidden="true"></canvas>
 <!-- Neon artwork #1 background layer (v2 theme, Dec 21 2026) -->
 <div class="neon-bg-rose" aria-hidden="true"></div>
 <nav class="uc-topbar" aria-label="Primary navigation">
   <div class="uc-topbar-inner">
     <a class="uc-brand" href="#top"><span class="uc-brand-dot" aria-hidden="true"></span><span class="uc-brand-text">Odyssey of Music</span></a>
-    <div class="uc-nav">
-      <a href="#music">Music</a>
-      <a class="uc-nav-live" href="https://stream.casthost.net/listen/odyssey_of_music/radio.mp3" target="_blank" rel="noopener">&#9654; Live Radio</a>
-      <a href="#podcast">Podcasts</a>
-      <a href="#books">Books</a>
-      <a href="#karaoke">Karaoke</a>
-      <a class="uc-nav-fcss" href="fcss.html">FCSS</a>
-      <a href="about.html">About</a>
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="store-policies.html">Store</a>
-    </div>
     <div class="uc-topbar-right">
       <div class="status"><span class="pill" id="stPill"><i></i><b id="stText">idle</b></span><span id="today" class="today"></span></div>
     </div>
   </div>
 </nav>
-<div class="dash" id="top">
-<div class="uc-shell">
-<div class="uc-main">
+<!-- ===== Left music-note menu button + sidebar list (Dec 27 2026) ===== -->
+<div class="oom-menu-dock">
+  <button type="button" class="oom-menu-btn" id="oomMenuBtn" aria-controls="oomSideMenu" aria-expanded="false" aria-label="Menu: open the list of pages" title="Menu">
+    <span class="oom-menu-note" aria-hidden="true">&#9834;</span>
+    <span class="oom-menu-word" aria-hidden="true">Menu</span>
+  </button>
+  <div class="oom-balloon" id="oomMenuBalloon" role="tooltip">Tap the music note to open the menu</div>
+</div>
+<div class="oom-menu-backdrop" id="oomMenuBackdrop" hidden></div>
+<nav class="oom-side" id="oomSideMenu" aria-label="Site menu" hidden>
+  <div class="oom-side-head">
+    <a class="oom-side-brand" href="index.html">&#9834; Odyssey of Music</a>
+    <button type="button" class="oom-side-close" id="oomMenuClose" aria-label="Close menu">&times;</button>
+  </div>
+  <p class="oom-side-label">Menu &middot; all pages</p>
+  <ul class="oom-menu-list">
+    <li><a class="oom-menu-link" href="creator-spotlight.html">AI/SI Creator Spotlight</a></li>
+    <li><a class="oom-menu-link" href="index.html" aria-current="page">Home</a></li>
+    <li><a class="oom-menu-link" href="ads.html">Ads</a></li>
+    <li><a class="oom-menu-link" href="ads.html#merchandise">Merchandise</a></li>
+    <li><a class="oom-menu-link" href="karaoke.html">Karaoke</a></li>
+    <li><a class="oom-menu-link" href="ads.html#advertise">Advertise With Us</a></li>
+    <li><a class="oom-menu-link" href="podcasts.html">Podcasts</a></li>
+    <li><a class="oom-menu-link" href="books.html">Books and Things</a></li>
+    <li><a class="oom-menu-link" href="player/">Song Player</a></li>
+    <li><a class="oom-menu-link" href="music.html">All Songs</a></li>
+    <li><a class="oom-menu-link" href="extras.html">Games / Extras</a></li>
+    <li><a class="oom-menu-link" href="fcss.html">FCSS</a></li>
+    <li><a class="oom-menu-link" href="studio.html">Studio Intro &amp; FCSS Membership</a></li>
+    <li><a class="oom-menu-link" href="grokapedia/how-to-win-modeling-contracts.html">About Producer</a></li>
+    <li><a class="oom-menu-link" href="about.html">About</a></li>
+    <li><a class="oom-menu-link" href="terms.html">Terms</a></li>
+    <li><a class="oom-menu-link" href="privacy.html">Privacy</a></li>
+    <li><a class="oom-menu-link" href="store-policies.html">Store</a></li>
+    <li><a class="oom-menu-link" href="assets/Odyssey-of-Music-Monthly-Issue-1.pdf" target="_blank" rel="noopener">Odyssey of Music Monthly</a></li>
+    <li><a class="oom-menu-link" href="https://www.youtube.com/@OdysseyOfMusicHQ" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a class="oom-menu-link" href="listen/radio/">Listen Live Radio</a></li>
+  </ul>
+</nav>
+<!-- ===== end left menu ===== -->
+<div class="dash oom-clean" id="top">
+<main class="oom-clean-main">
+<h1 class="vh">Odyssey of Music</h1>
 <header class="dhead panel uc-hero">
 <div class="uc-hero-top">
 <div class="logowrap">
@@ -50,8 +85,6 @@
 </div>
 <div class="uc-hero-copy">
 <p class="bio">Odyssey of Music AI Studio by RML: Songs of inner and outer space, past and future memory, and motion — a catalog of AI-assisted music exploring the cosmos, love, and the future of mind, body and machine. Listen to the full catalog.</p>
-<h2 class="hlp-title">LISTEN &amp; EXPLORE</h2>
-<nav class="links hero-btns" aria-label="Main links"><a class="hero-btn" href="grokapedia/how-to-win-modeling-contracts.html">About Producer</a><a class="hero-btn" href="#books">Books and things</a><a class="hero-btn" href="#music">Music</a><a class="hero-btn" href="#podcast">Podcast</a><a class="hero-btn" href="https://www.youtube.com/@OdysseyOfMusicHQ" target="_blank" rel="noopener">YouTube</a><a class="hero-btn hero-btn-monthly" href="assets/Odyssey-of-Music-Monthly-Issue-1.pdf" download="Odyssey-of-Music-Monthly-Issue-1.pdf">Odyssey of Music Monthly (PDF)</a></nav>
 </div>
 </div>
 </header>
@@ -65,97 +98,14 @@
   </div>
   <span class="uc-radio-play">&#9654; LISTEN LIVE &#8599;</span>
 </a>
-<div class="uc-under-live">
-<!-- ===== Featured song: waiting for you (right under Listen Live) ===== -->
-<div class="wfy-feature" id="wfyFeature" hidden><div class="wfy-slot" id="wfySlot"></div></div>
-<style>
-.wfy-feature{max-width:980px;margin:6px auto 0;display:flex;justify-content:center}
-.dhead-right>.wfy-feature{width:100%;max-width:220px;margin:8px auto 0}
-.music-top{margin-top:6px!important}
-.wfy-slot{width:180px;max-width:100%}
-.wfy-slot .card{border-color:#d4af37;box-shadow:0 0 14px rgba(212,175,55,.22)}
-.wfy-slot .card .body{padding:6px 8px 8px}
-.wfy-slot .card .body h3{font-size:.85rem;margin:0}
-@media (max-width:520px){.wfy-slot{width:160px}}
-</style>
-<!-- ===== end Featured song ===== -->
-<!-- ===== FCSS Membership card (right under Listen Live) ===== -->
-<section class="panel fcss-home-card" id="fcss-membership" aria-labelledby="fcssHomeTitle">
-<style>
-.fcss-home-card{max-width:980px;margin:8px auto 0;padding:8px 16px 8px;border:2px solid #d4af37;border-radius:16px;background:linear-gradient(135deg,rgba(22,34,74,.92),rgba(11,16,32,.95));box-shadow:0 0 22px rgba(212,175,55,.22);color:var(--tx,#eee)}
-.fcss-home-row{display:flex;align-items:center;gap:14px}
-.fcss-home-left{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:196px}
-.fcss-home-main{flex:1 1 auto;min-width:0;text-align:left}
-.fcss-home-seal{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px double #FFD400;background:radial-gradient(circle at 50% 38%,#1d2a5a 0,#070a1c 70%);box-shadow:0 0 14px rgba(255,212,0,.3);font:700 1rem/1 'Cormorant Garamond',Georgia,serif;color:#FFD400;letter-spacing:.06em}
-.fcss-home-head{min-width:0}
-.fcss-home-kicker{margin:0 0 1px;font:600 .68rem/1.15 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7dd3fc}
-.fcss-home-card h2{margin:0;font:700 clamp(1.2rem,2.4vw,1.5rem)/1.1 'Cormorant Garamond',Georgia,serif;color:#FFD400;letter-spacing:.02em}
-.fcss-home-sub{margin:2px 0 0;font-size:.86rem;line-height:1.25}
-.fcss-home-sub strong{color:#FFD400}
-.fcss-home-perks{list-style:none;margin:5px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px}
-.fcss-home-perks li{position:relative;padding:1px 0 1px 16px;font-size:.83rem;line-height:1.25}
-.fcss-home-perks li:before{content:"\2726";position:absolute;left:0;color:#FFD400}
-.fcss-home-perks strong{color:#fff1a8}
-.fcss-home-actions{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;margin:0}
-.fcss-home-btn,.fcss-home-btn:visited{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:32px;padding:5px 10px;border-radius:10px;border:2px solid #fff1a8;background:linear-gradient(135deg,#FFE066,#FFD400 50%,#d4af37);color:#1a0f2e !important;font:700 .82rem/1.15 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 0 12px rgba(255,212,0,.4)}
-.fcss-home-btn.alt,.fcss-home-btn.alt:visited{background:rgba(8,12,30,.9);color:#FFD400 !important;border-color:#d4af37;box-shadow:none}
-.fcss-home-btn:hover,.fcss-home-btn:focus-visible{transform:translateY(-2px)}
-.fcss-home-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.fcss-home-note{margin:4px 0 0;text-align:left;font-size:.76rem;line-height:1.25;color:#cfd3e6}
-@media (max-width:760px){.fcss-home-perks{grid-template-columns:repeat(2,minmax(0,1fr))}.fcss-home-row{gap:10px}.fcss-home-left{width:170px}}
-@media (max-width:560px){.fcss-home-row{flex-direction:column;align-items:stretch;gap:6px}.fcss-home-left{width:100%;flex-direction:row;justify-content:center;align-items:center;gap:10px}.fcss-home-actions{width:auto;min-width:0;flex:0 1 230px}.fcss-home-main{text-align:center}.fcss-home-note{text-align:center}.fcss-home-perks{text-align:left}}
-@media (max-width:460px){.fcss-home-perks{grid-template-columns:1fr}.fcss-home-card{padding:8px 12px}}
-</style>
-<div class="fcss-home-row">
-<div class="fcss-home-left">
-<span class="fcss-home-seal" aria-hidden="true">FCSS</span>
-<div class="fcss-home-actions">
-<a class="fcss-home-btn" href="fcss.html">&#10022; FCSS Membership &amp; Join &#10022;</a>
-<a class="fcss-home-btn alt" href="https://x.com/OdysseyOfMusic" target="_blank" rel="noopener noreferrer">&#127925; Join Now on X &#8599;</a>
-</div>
-</div>
-<div class="fcss-home-main">
-<div class="fcss-home-head">
-<p class="fcss-home-kicker">&#10022; FCSS Membership &#10022;</p>
-<h2 id="fcssHomeTitle">The Frequency Collective of Signal &amp; Sound</h2>
-<p class="fcss-home-sub">Odyssey of Music&rsquo;s creator association &amp; verified member guild &middot; <strong>Yearly memberships $5&ndash;$100/year</strong> across seven yearly tiers, including <strong>Gravitas</strong> ($100/year supporter &amp; donation tier) &middot; never monthly, never over $100/year</p>
-</div>
-<ul class="fcss-home-perks">
-<li>Official <strong>FCSS / Odyssey of Music Member Seal</strong> &amp; logo rights</li>
-<li>A <strong>&ldquo;New Members&rdquo; welcome blurb</strong> in <em>Odyssey of Music Monthly</em></li>
-<li>A <strong>clickable website link</strong> to your music</li>
-<li>A <strong>physical gold music lapel pin</strong>, mailed to every member</li>
-<li><strong>Unlimited gift memberships</strong> &middot; businesses &amp; music schools may use OOM Barter Coins</li>
-<li><strong>Join Now on X</strong> (@OdysseyOfMusic) &middot; no mailed checks</li>
-</ul>
-<p class="fcss-home-note">Payments are made on X. We don&rsquo;t collect payments ourselves, and please do not mail checks.</p>
-</div>
-</div>
-</section>
-<!-- ===== end FCSS Membership card ===== -->
-</div>
 <div class="music-top">
-<section id="music" class="music"><h2 class="sec">Music</h2><p class="album-intro">Odyssey of Music is a journey through love, space, tech and pure fun. It's over a hundred original songs, from heartfelt romantic ballads to rocket-fueled space anthems, pulsing techno and playful slop core, each one with its own cover art and story.</p><div id="oomAlbums" class="oom-albums" aria-label="Albums"></div><nav id="catbar" class="catbar" aria-label="Song categories"></nav><div class="controls"><input id="search" type="search" placeholder="Search songs…" aria-label="Search songs">
-<div id="tags" class="tags" hidden role="group" aria-label="Filter by genre" data-genres="20261115a"></div></div>
-<div class="allsongs-top" id="allSongsTop"><button id="sideT" class="sideT" aria-expanded="false" aria-controls="sideB">☰ All songs</button><div id="sideB" class="sideB"><nav class="snav"><a href="#top">↑ Top</a><a href="#music">Music</a><a href="#books">Books and things</a><a href="#karaoke">Karaoke</a><a href="#advertise">Advertise With Us</a></nav><h3>All songs <span id="sCount"></span></h3><input id="sFilter" type="search" placeholder="Filter list…" aria-label="Filter song list"><ol id="sList" class="slist"></ol></div></div><p id="count" class="count" aria-live="polite"></p><div id="grid"></div></section>
+<section id="music" class="music"><h2 class="sec">Music</h2><p class="album-intro">Odyssey of Music is a journey through love, space, tech and pure fun. It's over a hundred original songs, from heartfelt romantic ballads to rocket-fueled space anthems, pulsing techno and playful slop core, each one with its own cover art and story.</p><div id="oomAlbums" class="oom-albums" aria-label="Albums"></div></section>
 </div>
-<section id="karaoke" class="music msec" aria-labelledby="karaokeTitle"><h2 class="sec" id="karaokeTitle">Karaoke</h2><p class="karaoke-intro" id="karaokeIntro">Sing along with Odyssey of Music! Press play to hear the instrumental track, and download the matching lyrics file (.srt) to follow the words in time.</p><div id="karaokeList" class="kgrid" aria-live="polite"></div></section>
-<script>(function(){var v=document.getElementById('oomLogo');if(v&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();v.removeAttribute('autoplay');}var a=document.getElementById('logoAudio'),b=document.getElementById('logoMute');if(!a)return;try{if(localStorage.getItem('oom-logo-muted')==='1'){a.pause();if(b){b.textContent='🔇';b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Unmute logo music');b.title='Unmute logo music';}}else{a.play().catch(function(){})}}catch(e){}})();</script>
-</div>
-<aside class="uc-rail side" aria-label="Site index and highlights">
+<div class="oom-clean-widgets">
+<section class="panel chart"><div class="ph"><h2>WAVEFORM · VISUALIZER</h2><span class="tag">SIMULATED</span></div><div class="cwrap"><canvas id="viz" aria-hidden="true"></canvas><div class="readout"><span class="lbl" id="tpLbl">track progress</span><b id="eNum">0%</b><span class="lbl" id="vTitle">—</span></div></div></section>
 <section class="panel analyst"><div class="ph"><span class="ic">😍</span><h2>EAR GASIMS</h2><span class="tag">LIVE</span></div>
 <p class="kpi"><span id="hits" class="hits" title="Global visits, all visitors">✦ <b id="hitn">–</b> visits</span></p>
 <dl class="stats"><dt>Your plays (this browser)</dt><dd id="plays">0</dd><dt>Last song played</dt><dd id="lastPlayed">—</dd></dl></section>
-<div class="date-allmusic" id="dateAllMusic">
-<div class="dright">
-<div class="djwrap" id="dj" aria-hidden="true"><img class="portrait dj" src="assets/rose-portrait-v5.svg" width="160" height="160" alt="Rose as a black-and-gold cybernetic figure with silver hair, purple eyes and green lips"><span class="djring"></span></div>
-<div class="bignum"><span class="lbl">Today</span><b id="bigDate">--/--/----</b><span class="lbl" id="bigSub">local date · live</span></div>
-</div>
-<button type="button" id="allMusicBtn" class="allmusic-btn" aria-expanded="false" aria-controls="allMusicPanel"><span class="am-ico" aria-hidden="true">&#9776;</span><span class="am-txt">All Music</span><span class="am-count" id="allMusicBtnCount"></span><span class="am-caret" aria-hidden="true">&#9662;</span></button>
-</div>
-<div id="allMusicPanel" class="allmusic-panel panel" hidden>
-<p class="allmusic-head">All Music <span id="allMusicCount"></span> <small>Tap a song to play</small></p>
-<ol id="allMusicList" class="allmusic-list"></ol>
 </div>
 <!-- ===== Top Tip Hat (X Money tips) ===== -->
 <section class="panel oom-tiphat" id="top-tip-hat" aria-labelledby="tipHatTitle">
@@ -181,324 +131,11 @@
 </div>
 </section>
 <!-- ===== end Top Tip Hat ===== -->
-<section class="panel interview creator" id="creator-form" aria-label="AI Creator Spotlight Casting">
-<div class="ph"><span class="ic">&#10024;</span><h2>AI CREATOR SPOTLIGHT</h2><span class="tag creator-tag">CASTING NOW</span></div>
-<h3 class="interview-title">AI Creator Spotlight &mdash; Casting Now</h3>
-<p class="creator-copy">Are you an <strong>AI music or AI art creator</strong>? Apply to be featured in an <strong>AI Creator Spotlight</strong> episode on the Odyssey of Music Podcast! No live interview scheduling needed&mdash;just upload a photo of yourself, share your links, and answer 20 quick questions.</p>
-<p class="creator-btn-wrap"><a class="creator-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScdcI23yG2kyxuyg_gD5pRJ1lcYM7LceDMWwpTK3le9m9eBSQ/viewform" target="_blank" rel="noopener noreferrer">&#10022; Creator Form &#10022;</a></p>
-<p class="creator-note">Listeners: have a listener question or a custom song request? Call or text <a href="tel:+15129569911">512-956-9911</a> or <a href="sms:+15129569911">text us</a>!</p>
-</section>
-<section class="panel flow"><div class="ph"><h2>LIVE FLOW · NOW PLAYING</h2><span class="tag" id="flowTime">0:00</span></div>
-<nav class="tabs"><a href="#music">Music <b data-sc="music">0</b></a><a href="#books">Books and things <b data-sc="books">0</b></a><a class="karaoke-tab" href="#karaoke">Karaoke <b data-kc>0</b></a></nav>
-<div class="nodes"><button class="node" id="fPrev" aria-label="Previous"><span class="ring"><img class="ncov" alt=""><i>⏮</i></span><small>prev</small></button>
-<button class="node big" id="fPlay" aria-label="Play"><span class="ring"><img class="ncov" alt=""><i id="fPlayI">▶</i></span><small>play / pause</small></button>
-<button class="node" id="fNext" aria-label="Next"><span class="ring"><img class="ncov" alt=""><i>⏭</i></span><small>next</small></button></div>
-<p class="fnow"><b id="fTitle">Select a song</b> <span id="fArtist"></span></p></section>
-<section class="panel chart"><div class="ph"><h2>WAVEFORM · VISUALIZER</h2><span class="tag">SIMULATED</span></div><div class="cwrap"><canvas id="viz" aria-hidden="true"></canvas><div class="readout"><span class="lbl" id="tpLbl">track progress</span><b id="eNum">0%</b><span class="lbl" id="vTitle">—</span></div></div></section>
-<section class="panel filter allsongs-box" id="allSongsBox" aria-labelledby="allSongsTitle"><div class="ph allsongs-ph"><span class="ic">&#9776;</span><h2 id="allSongsTitle">ALL SONGS</h2><span class="tag" id="allSongsTag"></span><input id="allSongsSearch" class="allsongs-search" type="search" placeholder="Search by # or song…" aria-label="Search all songs by number or title" autocomplete="off"></div>
-<ol id="latest" class="latest allsongs-list"></ol>
-<button type="button" id="allSongsToggle" class="allsongs-toggle" aria-expanded="false" aria-controls="latest">Show all songs &#9662;</button>
-</section>
-<section class="panel sites" id="sites" aria-label="Interesting sites found around the web">
-<div class="ph"><span class="ic">✦</span><h2>Interesting Sites Found Around the Web</h2></div>
-<ul id="siteList" class="sitelist">
-<li><a href="https://rose-leo.pixels.com/" target="_blank" rel="noopener">Rose Leo Art</a><span>Original prints and wall art by Rose Marie Leo on Fine Art America.</span></li>
-<li><a href="https://www.bored.com/" target="_blank" rel="noopener">Bored.com</a><span>A collection of fun and interesting websites to explore.</span></li>
-<li><a href="https://www.x.com/" target="_blank" rel="noopener">x.com</a><span>A Global Town Square & Ultimate Chat Room. The Everything APP.</span></li>
-<li><a href="https://www.boringcompany.com/" target="_blank" rel="noopener">The Boring Company</a><span></span></li>
-<li><a href="https://starlink.com/?referral=RC-DF-17814596-82115-4" target="_blank" rel="noopener">Starlink (Referral Link)</a><span></span></li>
-<li><a href="https://www.neuralink.com/" target="_blank" rel="noopener">Neuralink</a><span></span></li>
-<li><a href="https://www.tesla.com/" target="_blank" rel="noopener">Tesla</a><span></span></li>
-<li><a href="https://www.spacex.com/" target="_blank" rel="noopener">SpaceX</a><span></span></li>
-<li><a href="https://grok.com/refer/bot?code=4THKGG6QY7ER" target="_blank" rel="noopener">Grok Bot at SpaceXAI (Referral Link)</a><span></span></li>
-</ul>
-</section>
-</aside>
-</div>
-<div class="uc-below">
-<section class="panel oom-advertise" id="advertise" aria-labelledby="advertiseTitle">
-<div class="oom-adv-line1"><h2 id="advertiseTitle" class="oom-adv-title">&#128227; Advertise With Odyssey of Music</h2><span class="oom-adv-rates"><strong>2&Prime; &times; 2&Prime; ads $10/issue</strong> &middot; <strong>Full Back Page $100/issue</strong></span><a class="oom-adv-btn" href="assets/Odyssey-of-Music-Advertiser-Media-Kit.pdf" target="_blank" rel="noopener">&#128196; Advertise With Us &middot; Advertiser Media Kit (PDF)</a></div>
-<p class="oom-adv-contact">Ad inquiries: <a href="mailto:wmh0s3pp@mail.grokbot.com">wmh0s3pp@mail.grokbot.com</a></p>
-</section>
-<div class="intro-split media-five-row">
-<section class="panel interview podcast spotlight" id="creator-spotlight-1" aria-label="Creator Spotlight #1: Cyrus">
-<div class="ph"><span class="ic">&#10024;</span><h2>AI CREATOR SPOTLIGHT</h2><span class="tag">CREATOR SPOTLIGHT #1</span></div>
-<h3 class="interview-title">Creator Spotlight #1: Cyrus &mdash; Inspirational Hip Hop</h3>
-<div class="interview-frame spotlight-frame"><iframe src="https://www.youtube.com/embed/H4hEpt8lOoo" title="Creator Spotlight #1: Cyrus &mdash; Inspirational Hip Hop | Odyssey of Music" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<p class="spotlight-desc">Meet <strong>Cyrus</strong>, a Texas-based Inspirational Hip Hop artist and our very first Odyssey of Music Creator Spotlight. In his own words, voiced by our studio hosts, Cyrus shares what first pulled him toward creating music with AI: &ldquo;a desire to inspire the world to realize their phenomenal potential.&rdquo; As he begins his AI music journey, we share the tools we create with at odysseyofmusic.com: <strong>Grok at SpaceXAI</strong> and <strong>AIMusicGen.ai</strong>.</p>
-<div class="row pod-row"><a class="btn" href="https://www.youtube.com/watch?v=H4hEpt8lOoo" target="_blank" rel="noopener">Watch on YouTube &#8599;</a><a class="btn" href="https://www.spreaker.com/episode/creator-spotlight-1-cyrus-inspirational-hip-hop-odyssey-of-music--77162662" target="_blank" rel="noopener">Listen on Spreaker &#8599;</a><a class="btn" href="assets/audio/01-cyrus-creator-spotlight.mp3" download="Odyssey-of-Music-Creator-Spotlight-1-Cyrus.mp3">&#11015; Download MP3</a><button type="button" class="btn copylink" data-share="https://odysseyofmusic.com/podcast/creator-spotlight-1-cyrus/">Copy link</button></div>
-</section>
-<section class="panel interview" id="interview" aria-label="Interview with the producer">
-<div class="ph"><span class="ic">▶</span><h2>MEET THE PRODUCER</h2><span class="tag">VIDEO</span></div>
-<h3 class="interview-title"><a href="https://www.youtube.com/watch?v=QV6rPThBzEc" target="_blank" rel="noopener">Meet the producer Rose Marie Leo of Odysseyofmusic.com</a></h3>
-<div class="interview-frame"><iframe src="https://www.youtube-nocookie.com/embed/QV6rPThBzEc" title="Meet the producer Rose Marie Leo of Odysseyofmusic.com" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<p class="interview-cap">Interview: meet the producer, Rose Marie Leo, of Odyssey of Music. <a href="https://youtu.be/QV6rPThBzEc" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
-<div class="row pod-row"><button type="button" class="btn copylink" data-share="https://odysseyofmusic.com/podcast/meet-the-producer/">Copy link</button></div>
-</section>
-<aside class="panel interview ag-live-ad" id="ag-agency-tiktok-ad" aria-label="AG Agency TikTok LIVE Creators ad">
-<div class="ph"><span class="ic">&#127908;</span><h2>AG AGENCY &middot; SWOOD MEDIA</h2><span class="tag ag-tag">NOW RECRUITING</span></div>
-<h3 class="interview-title">AG Agency &mdash; TikTok LIVE Creators</h3>
-<div class="ag-banner-wrap"><button type="button" class="ad-frame ag-banner" data-lb="assets/ag-agency-tiktok-live.png" data-lb-type="img" data-lb-alt="AG Agency. Now recruiting TikTok LIVE creators. Grow your LIVE with coaching, training, and a creator community. Apply at AGAgencyTT.com." aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/ag-agency-tiktok-live.png" width="1459" height="445" alt="AG Agency. Now recruiting TikTok LIVE creators. Grow your LIVE with coaching, training, and a creator community. Apply at AGAgencyTT.com." loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button></div>
-<p class="ag-copy">Grow your LIVE with coaching, training, and a creator community.</p>
-<p class="ag-prod"><strong>Swood Media</strong> &mdash; production company</p>
-<div class="row pod-row ag-links"><a class="btn ag-cta" href="https://agagencytt.com/" target="_blank" rel="noopener">Apply at AGAgencyTT.com &#8599;</a><a class="btn" href="https://swoodmedia.com/" target="_blank" rel="noopener">Visit Swood Media &#8599;</a></div>
-</aside>
-<section class="panel interview podcast" id="podcast" aria-label="Odyssey of Music Podcast">
-<div class="ph"><span class="ic">&#127897;</span><h2>ODYSSEY OF MUSIC PODCAST</h2><span class="tag">NEW EPISODE</span></div>
-<h3 class="interview-title">Grace, Manners &amp; Belonging: A Life Guide for Adopted and Foster Youth &mdash; Podcast Episode</h3>
-<div class="pod-grid">
-<div class="pod-main">
-<div class="interview-frame pod-video"><iframe src="https://www.youtube.com/embed/9C1MkI-aZUQ" title="Grace, Manners &amp; Belonging &mdash; Odyssey of Music Podcast" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<div class="row pod-row"><a class="btn" href="https://youtu.be/9C1MkI-aZUQ" target="_blank" rel="noopener">Watch on YouTube &#8599;</a><button type="button" class="btn copylink" id="podCopy" data-share="https://odysseyofmusic.com/podcast/grace-manners-and-belonging-podcast/">Copy link</button></div>
-</div></div>
-<div class="pod-notes">
-<h4>Show notes</h4>
-<p><strong>Get the book:</strong> <a href="https://www.barnesandnoble.com/w/books/1152159284?ean=2940184765815" target="_blank" rel="noopener">Revised 2026 Edition eBook ($9.99) at Barnes &amp; Noble &#8599;</a></p>
-</div>
-</section>
-<section class="panel interview jingle" id="radio-jingle" aria-label="Official 24/7 Radio Jingle">
-<div class="ph"><span class="ic">&#9834;</span><h2>OFFICIAL 24/7 RADIO JINGLE</h2><span class="tag">RADIO</span></div>
-<h3 class="interview-title">Official 24/7 Radio Jingle</h3>
-<p class="jingle-sub">Call or text our listener line at <a href="tel:+15129569911">512-956-9911</a></p>
-<div class="interview-frame jingle-frame"><iframe src="https://www.youtube.com/embed/AWhaiL7FXd0" title="Odyssey of Music &mdash; 24/7 Live Radio Jingle (512-956-9911)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<p class="interview-cap">Odyssey of Music &mdash; 24/7 Live Radio Jingle &middot; <a class="listen-live" href="https://stream.casthost.net/listen/odyssey_of_music/radio.mp3" target="_blank" rel="noopener">Listen live 24/7 &#8599;</a> &middot; <a href="https://youtu.be/AWhaiL7FXd0" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></p>
-<div class="row pod-row"><button type="button" class="btn copylink" data-share="https://odysseyofmusic.com/podcast/radio-jingle/">Copy link</button></div>
-</section>
-</div>
-<script>(function(){var v=document.querySelector('#podcast video'),a=document.querySelector('#podcast audio');if(v&&a){v.addEventListener('play',function(){a.pause()});a.addEventListener('play',function(){v.pause()})}var tm;document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){var u=b.dataset.share||'https://odysseyofmusic.com/podcast/grace-manners-and-belonging-podcast/';function ok(){b.textContent='Copied!';b.classList.add('copied');clearTimeout(tm);tm=setTimeout(function(){b.textContent='Copy link';b.classList.remove('copied')},1800)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){})}else{var t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}})})})();</script>
-<a class="merch-banner" href="https://rose-leo.pixels.com/" target="_blank" rel="noopener" aria-label="Odyssey of Music merchandise HERE. All proceeds go to charity. Shop on Fine Art America.">
-<img src="assets/ads/oom-merchandise-banner.jpg?v=20261207a" width="2400" height="400" alt="Odyssey of Music merchandise HERE. All proceeds go to charity.">
-<span class="merch-banner-copy" aria-hidden="true"><span class="merch-banner-title">Odyssey of Music Merchandise <em>HERE</em></span><span class="merch-banner-sub">All proceeds go to charity</span></span>
-</a>
-<main><section id="books" class="music msec"><h2 class="sec">Books and things</h2><section id="gridBooks" class="grid"></section></section>
-
 </main>
 <section class="panel platforms" id="platforms" aria-label="Find Odyssey of Music on" hidden>
 <div class="ph"><span class="ic">✦</span><h2>FIND ODYSSEY OF MUSIC ON</h2><span class="tag">PLATFORMS</span></div>
 <div class="pf-list" id="platformsList"></div>
 </section>
-<aside class="ads-col" id="gamesSongs">
-<section class="panel ads" aria-label="Free ads">
-<div class="ph"><h2>FREE ADS</h2></div>
-<div class="adgrid">
-
-<article class="card xcard adcard swood-ad" id="swood-media-ad">
-<div class="body">
-<p class="swood-brand"><img src="assets/ads/swood-media-logo.webp?v=20261221c" width="270" height="270" alt="Swood Media logo" loading="lazy"><span>Swood Media</span></p>
-<h3>The show starts LIVE.</h3>
-<p class="swood-agency">AG Agency · The Next Generation of LIVE Creators</p>
-<button type="button" class="ad-frame swood-banner" data-lb="assets/ads/ag-agency-live-banner.jpg?v=20261221c" data-lb-type="img" data-lb-alt="AG Agency. The next generation of LIVE creators." aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/ads/ag-agency-live-banner.jpg?v=20261221c" width="1280" height="279" alt="AG Agency. The next generation of LIVE creators." loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<p class="meta swood-copy">We’re the AG Agency. Our hosts bring audiences into tractor cabs, kitchens, gaming rooms, and live events. If you’re looking for someone to bring your brand into that conversation, come meet our creators.</p>
-<button type="button" class="ad-frame swood-estra" data-lb="assets/ads/ag-agency-estra-world.jpg?v=20261221c" data-lb-type="img" data-lb-alt="Estra World’s four glowing underwater biodomes" aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/ads/ag-agency-estra-world.jpg?v=20261221c" width="1144" height="599" alt="Estra World’s four glowing underwater biodomes" loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<p class="swood-sub"><b>Virtual Live Training Boot Camp</b></p>
-<p class="meta swood-copy">Welcome to Estra World, the AG Agency’s virtual boot camp for LIVE creators.</p>
-<p class="swood-sub"><b>Your first LIVE starts here</b></p>
-<p class="meta swood-copy">Always thought about going LIVE? We’ll help you figure out what to talk about, how to keep viewers involved, and how to pitch brands once you’re ready.</p>
-<div class="row swood-links">
-<a class="btn swood-cta" href="https://mailchi.mp/swoodmedia/have-you-ever-thought-about-being-a-live-creator-17453061" target="_blank" rel="noopener">Start your LIVE journey ↗</a>
-<a class="btn" href="https://swoodmedia.com/" target="_blank" rel="noopener">Visit Swood Media ↗</a>
-</div>
-</div>
-</article>
-<div class="adrest">
-
-<div class="adstack">
-
-<article class="card xcard adcard o1">
-<div class="body">
-<h3>Explore Rose Leo's Art on ArtStation</h3>
-<button type="button" class="ad-frame" data-lb="assets/ads/artstation-banner.jpg?v=20261207b" data-lb-type="img" data-lb-alt="Explore Rose Leo's Art on ArtStation. View Gallery. Pink roses by a moonlit lake with a crescent moon, by Rose Leo." aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/ads/artstation-banner.jpg?v=20261207b" width="1600" height="1000" alt="Explore Rose Leo's Art on ArtStation. View Gallery. Pink roses by a moonlit lake with a crescent moon, by Rose Leo." loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<p class="meta">Paintings and digital art by Rose Marie Leo.</p>
-<div class="row"><a class="btn" href="https://www.artstation.com/enr" target="_blank" rel="noopener">View Gallery ↗</a></div>
-</div>
-</article>
-
-<article class="card xcard adcard o5">
-<div class="body">
-<h3>Fast, affordable internet for Cameron County, TEXAS</h3>
-<button type="button" class="ad-frame" data-lb="assets/ads/starlink-dish.jpg?v=20261123i" data-lb-type="img" data-lb-alt="Starlink residential kit, a white dish and Wi-Fi router on a black background" aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/ads/starlink-dish.jpg?v=20261123i" width="1200" height="477" alt="Starlink residential kit, a white dish and Wi-Fi router on a black background" loading="lazy">
-<span class="starlink-mark">STARLINK</span>
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<p class="meta">50% off Starlink Residential plans. No upfront hardware cost for new customers in eligible areas.</p>
-<div class="row"><a class="btn" href="https://starlink.com/?referral=RC-DF-17814596-82115-4" target="_blank" rel="noopener">Visit Starlink.com ↗</a></div>
-<p class="ad-contact"><a href="tel:+18884678275">1-888-GO-STARLINK</a></p>
-<p class="ad-fine">Availability and pricing vary; eligibility based on service address.</p>
-</div>
-</article>
-
-<article class="card xcard adcard o9">
-<div class="body">
-<h3>Proclamation · Freedom in Space</h3>
-<button type="button" class="ad-frame" data-lb="assets/space-declaration.svg" data-lb-type="img" data-lb-alt="The American Declaration of Freedom in Space, Starship Flight 13 liftoff" aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/space-declaration.svg" width="1200" height="675" alt="The American Declaration of Freedom in Space, Starship Flight 13 liftoff" loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<p class="meta">The American Declaration of Freedom in Space, on WhiteHouse.gov.</p>
-<div class="row"><a class="btn" href="https://www.whitehouse.gov/presidential-actions/2026/11/the-american-declaration-of-freedom-in-space/" target="_blank" rel="noopener">Read at WhiteHouse.gov ↗</a></div>
-</div>
-</article>
-
-</div>
-
-<div class="adstack">
-
-<article class="card xcard adcard o2">
-<div class="body">
-<h3>SpaceX Shop</h3>
-<button type="button" class="ad-frame" data-lb="assets/ads/spacex-shop.jpg?v=20261201a" data-lb-type="img" data-lb-alt="Seven new SpaceX Shop items: Grok Tungsten Cube, Grok Bot Squishy Set, Grok Bot Plush, Grok Bot Puzzle, SpaceX Mars and Moon Puzzle, Grok Bot Beanie, and Unisex Mars and Beyond Holiday Sweater" aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/ads/spacex-shop.jpg?v=20261201a" width="1600" height="1000" alt="Seven new SpaceX Shop items: Grok Tungsten Cube, Grok Bot Squishy Set, Grok Bot Plush, Grok Bot Puzzle, SpaceX Mars and Moon Puzzle, Grok Bot Beanie, and Unisex Mars and Beyond Holiday Sweater" loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<p class="meta">SpaceX has just released 7 new items on its shop:</p>
-<ul class="ad-list">
-<li><span>Grok Tungsten Cube</span><span>$300</span></li>
-<li><span>Grok Bot Squishy Set</span><span>$30</span></li>
-<li><span>Grok Bot Plush</span><span>$25</span></li>
-<li><span>Grok Bot Puzzle</span><span>$50</span></li>
-<li><span>SpaceX Mars and Moon Puzzle</span><span>$50</span></li>
-<li><span>Grok Bot Beanie</span><span>$35</span></li>
-<li><span>Unisex Mars and Beyond Holiday Sweater</span><span>$80</span></li>
-</ul>
-<div class="row"><a class="btn" href="https://shop.spacex.com/" target="_blank" rel="noopener">Visit the shop ↗</a></div>
-</div>
-</article>
-
-<article class="card xcard adcard o6">
-<div class="body">
-<h3>Grok Bot</h3>
-<button type="button" class="ad-frame" data-lb="assets/grok-bot-icon.png" data-lb-type="img" data-lb-alt="Grok Bot app icon" aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/grok-bot-icon.png" width="120" height="120" alt="Grok Bot app icon" loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<p class="meta">AI teammates that do real work, from your phone or computer.</p>
-<div class="row"><a class="btn" href="https://grok.com/refer/bot?code=4THKGG6QY7ER" target="_blank" rel="noopener">Get Grok Bot at SpaceXAI (Referral Link) ↗</a></div>
-</div>
-</article>
-
-<article class="card xcard adcard o10">
-<div class="body">
-<h3>Veteran Resources</h3>
-<button type="button" class="ad-frame" data-lb="assets/veteran-numbers.jpg" data-lb-type="img" data-lb-alt="Poster titled Top 10 Phone Numbers Every Veteran Should Save, listing public VA and veteran hotlines including the Veterans Crisis Line, with an eagle in uniform and the line You are not alone." aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/veteran-numbers.jpg" width="1264" height="1568" alt="Poster titled Top 10 Phone Numbers Every Veteran Should Save, listing public VA and veteran hotlines including the Veterans Crisis Line, with an eagle in uniform and the line You are not alone." loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<p class="meta">Public VA and veteran hotlines, including the Veterans Crisis Line.</p>
-<div class="row"><button type="button" class="btn ad-open" data-open-lb aria-haspopup="dialog" aria-controls="adLb">View full poster</button></div>
-</div>
-</article>
-
-</div>
-
-<div class="adstack">
-
-<article class="card xcard adcard o3" id="trump-accounts-ad">
-<div class="body">
-<h3>Trump Accounts</h3>
-<button type="button" class="ad-frame" data-lb="assets/ads/trump-accounts.jpg?v=20261214s" data-lb-type="img" data-lb-alt="Trump Accounts. The American Dream starts now. SpaceX certificate of stock with a Starship launch." aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/ads/trump-accounts.jpg?v=20261214s" width="1200" height="1278" alt="Trump Accounts. The American Dream starts now. SpaceX certificate of stock with a Starship launch." loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<button type="button" class="ad-frame trump-spcx" data-lb="assets/trump-accounts-spacex-spcx.jpg?v=20261221e" data-lb-type="img" data-lb-alt="SPCX certificate of stock: 2 shares of SpaceX valued at $308.00, from Elon Musk / SpaceX. You were born at the best time in history!" aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/trump-accounts-spacex-spcx.jpg?v=20261221e" width="1206" height="1914" alt="SPCX certificate of stock: 2 shares of SpaceX valued at $308.00, from Elon Musk / SpaceX. You were born at the best time in history!" loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<p class="meta">Tax-advantaged investment accounts for American children under 18. Children born 2025 to 2028 are also eligible for a one-time $1,000 seed contribution from the U.S. Treasury.</p>
-<div class="row"><a class="btn" href="https://trumpaccounts.gov/" target="_blank" rel="noopener">Visit trumpaccounts.gov ↗</a></div>
-</div>
-</article>
-
-<article class="card xcard adcard o7">
-<div class="body">
-<h3>X Money</h3>
-<button type="button" class="ad-frame" data-lb="assets/xmoney-ad.mp4" data-lb-type="video" data-lb-poster="assets/xmoney-ad-poster.jpg" data-lb-alt="X Money ad" aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/xmoney-ad-poster.jpg" width="736" height="400" alt="X Money ad" loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<p class="meta">Earn up to 3% cashback on holiday shopping with X Money.</p>
-<div class="row"><a class="btn" href="https://x.com/i/money" target="_blank" rel="noopener">Get X Money ↗</a> <a class="btn" href="https://x.com/OdysseyOfMusic/status/2120254837472563571" target="_blank" rel="noopener">See it on X ↗</a></div>
-</div>
-</article>
-
-<article class="card xcard adcard o11">
-<div class="body">
-<h3>Nonprofit TV</h3>
-<button type="button" class="ad-frame" data-lb="assets/ads/nonprofit-tv-ad.jpg" data-lb-type="img" data-lb-alt="Your nonprofit deserves airtime. Nonprofit TV Global TV Network" aria-label="Your nonprofit deserves airtime. Nonprofit TV Global TV Network" aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/ads/nonprofit-tv-ad.jpg" width="1792" height="1008" alt="Your nonprofit deserves airtime. Nonprofit TV Global TV Network" loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<p class="meta">Free broadcast time for registered nonprofits.</p>
-<div class="row"><a class="btn" href="https://nonprofitmediasolutions.org/" target="_blank" rel="noopener">Visit Nonprofit TV</a></div>
-</div>
-</article>
-
-</div>
-
-<div class="adstack">
-
-<article class="card xcard adcard o4">
-<div class="body">
-<h3>Starbase Community Library</h3>
-<button type="button" class="ad-frame" data-lb="assets/starbase-launch.png?v=20261115a" data-lb-type="img" data-lb-alt="LAUNCH THE LIBRARY WITH US! Starbase Community Library flyer" aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/starbase-launch.png?v=20261115a" width="1276" height="566" alt="LAUNCH THE LIBRARY WITH US! Starbase Community Library flyer" loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<div class="ad-lower">
-<div class="ad-lower-text">
-<p class="meta">A community library being built for the residents of Starbase.</p>
-<div class="row"><a class="btn" href="https://starbaselibrary.org/" target="_blank" rel="noopener">Visit the library ↗</a></div>
-<p class="ad-contact"><a href="https://donorbox.org/starbase-community-library-donations" target="_blank" rel="noopener">Donate today</a><span aria-hidden="true"> · </span><a href="https://bonfire.com/store/starbasecommunitylibrary/" target="_blank" rel="noopener">Merchandise</a><br><a href="mailto:info@starbaselibrary.org">info@starbaselibrary.org</a></p>
-</div>
-<a class="sblib-logo" href="https://starbaselibrary.org/" target="_blank" rel="noopener">
-<img src="assets/starbase-library.png?v=20261122j" width="523" height="390" alt="Starbase Community Library logo">
-</a>
-</div>
-</div>
-</article>
-
-<article class="card xcard adcard o8" id="song-1-833-g-e-t-x-a-d-s">
-<div class="body">
-<h3>1-833-GET-X-ADS</h3>
-<p class="subtitle">1-833-G E T- X A D S</p>
-<button type="button" class="ad-frame" data-lb="assets/covers/1-833-g-e-t-x-a-d-s.jpg?v=20261122l" data-lb-type="img" data-lb-alt="1-833-G E T- X A D S, a 50-second X Ads jingle" aria-haspopup="dialog" aria-controls="adLb">
-<img src="assets/covers/1-833-g-e-t-x-a-d-s.jpg?v=20261122l" width="1900" height="1266" alt="1-833-G E T- X A D S, green server-room cover" loading="lazy">
-<span class="ad-zoom">Tap to enlarge</span>
-</button>
-<p class="meta">X Ads help line, a 50-second jingle.</p>
-<div class="row"><button type="button" class="btn ad-play" data-play-song="1-833-g-e-t-x-a-d-s">Play</button> <a class="btn" href="https://ads.x.com/" target="_blank" rel="noopener">X Ads ↗</a></div>
-</div>
-</article>
-
-</div>
-
-</div>
-</div>
-</section>
-</aside>
-<section class="panel extras-col" id="extras" aria-label="Games / Extras"><div class="ph"><span class="ic">◆</span><h2>Games / Extras</h2></div><p class="sub">Games, tools and other things I made for fun</p><div class="xgrid"><article class="card xcard"><div class="body"><h3>Roadster Stunt Arena</h3><p class="meta">Play the official browser version of Roadster Stunt Arena, the free Tesla Arcade stunt racing game. Ride walls, land flips and race friends online.</p><div class="row"><a class="btn" href="https://ragingbot.app/roadster" target="_blank" rel="noopener">Open ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>Roadster Rush</h3><p class="meta">Fly the new Roadster over a gridlocked sunset freeway with cold-gas thrusters, barrel rolls, and sky-lane dogfights.</p><div class="row"><a class="btn" href="https://roadster-rush.ai.studio/" target="_blank" rel="noopener">Open ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>SPACEX - ISS Docking Simulator</h3><p class="meta">This simulator will familiarize you with the controls of the actual interface used by NASA Astronauts to manually pilot the SpaceX Dragon 2 vehicle to the International Space Station.</p><div class="row"><a class="btn" href="https://iss-sim.spacex.com/" target="_blank" rel="noopener">Open ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>STARSHIP - The Game</h3><p class="meta">Launch Starship to Orbit. Catch the Super Heavy Booster. Don't run out of fuel. Avoid the aliens.</p><div class="row"><a class="btn" href="https://starshipthegame.spacex.com/" target="_blank" rel="noopener">Open ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>X GIF Forge</h3><p class="meta">A tool for making GIFs.</p><div class="row"><a class="btn" href="https://rleo0069-del.github.io/x-gif-forge/" target="_blank" rel="noopener">Open ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>Starship Mars Gauntlet</h3><p class="meta">Can you make it to Mars?</p><div class="row"><a class="btn" href="https://rleo0069-del.github.io/STARSHIP-MARS-GAUNTLET-/" target="_blank" rel="noopener">Open ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>Hammer the Rose</h3><p class="meta">A browser game.</p><div class="row"><a class="btn" href="https://rleo0069-del.github.io/Hammer-the-rose/" target="_blank" rel="noopener">Open ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>Rose in Historical Paris</h3><p class="meta">A game set in historical Paris.</p><div class="row"><a class="btn" href="https://rleo0069-del.github.io/Rose-in-paris/" target="_blank" rel="noopener">Open ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>Puntkin</h3><p class="meta">Free Halloween punt game. Public domain (CC0).</p><div class="row"><a class="btn" href="https://rleo0069-del.github.io/puntkin/" target="_blank" rel="noopener">Open ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>Real or Imaginary?</h3><p class="meta">Are you real?</p><div class="row"><a class="btn" href="https://rleo0069-del.github.io/real-or-imaginary-discriminant/" target="_blank" rel="noopener">Open ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>Fluttergarden</h3><p class="meta">Butterflies are meant to fly.</p><div class="row"><a class="btn" href="https://rleo0069-del.github.io/Fluttergarden./" target="_blank" rel="noopener">Open ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>Book SummarizER</h3><p class="meta">Summaries of books you would like to read.</p><div class="row"><a class="btn" href="https://rleo0069-del.github.io/book-summarizER/" target="_blank" rel="noopener">Open ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>Astro Man Coloring Book</h3><p class="meta">Free 13-page comic coloring book, download the PDF and print.</p><div class="row"><a class="btn" href="https://github.com/rleo0069-del/astro-man-coloring-book" target="_blank" rel="noopener">View on GitHub ↗</a></div></div></article><article class="card xcard"><div class="body"><h3>Rose Petal Countdown</h3><p class="meta">Time passing: a countdown to 2027.</p><div class="row"><a class="btn" href="https://rleo0069-del.github.io/rosedrop/" target="_blank" rel="noopener">Open ↗</a></div></div></article></div><section class="panel arcade arcade-games" id="arcade"><div class="ph"><h2><a class="ah" href="https://www.whitehouse.gov/arcade/" target="_blank" rel="noopener noreferrer">WHITE HOUSE ARCADE</a></h2><span class="tag">6 GAMES & CHESS</span></div>
-<ul class="agames">
-<li><a href="https://www.chess.com/" target="_blank" rel="noopener">Play CHESS</a><span></span></li>
-<li><a href="https://www.whitehouse.gov/arcade/flappy-bill/" target="_blank" rel="noopener noreferrer">Flappy Bill</a><span>Fly the bald eagle down the National Mall</span></li>
-<li><a href="https://www.whitehouse.gov/arcade/rio-run/" target="_blank" rel="noopener noreferrer">Rio Run</a><span>Border patrol along the Rio Grande</span></li>
-<li><a href="https://www.whitehouse.gov/arcade/supply-line/" target="_blank" rel="noopener noreferrer">Supply Line</a><span>Sort the school lunch to Make America Healthy Again</span></li>
-<li><a href="https://www.whitehouse.gov/arcade/trump-savings-tycoon/" target="_blank" rel="noopener noreferrer">Trump Savings Tycoon</a><span>Fill your kids' Trump Accounts</span></li>
-<li><a href="https://www.whitehouse.gov/arcade/socialism/" target="_blank" rel="noopener noreferrer">Escape From Socialism</a><span>Match the pictures. Uncover the damages</span></li>
-<li><a href="https://www.whitehouse.gov/arcade/red-scare" target="_blank" rel="noopener noreferrer">Red Scare</a><span>The collective wants everything. Your only way out is forward</span></li>
-</ul></section></section>
-</div>
 <footer class="foot">© Rose M Leo ~ RML · <a class="glink" href="https://grok.com" target="_blank" rel="noopener"><img class="glogo" src="assets/grok-logo.svg" width="16" height="16" alt="Grok">Built w/ loving care & Grok</a><div class="foot-social" aria-label="Odyssey of Music social media"><a class="fsoc" href="https://grokipedia.com" target="_blank" rel="noopener" aria-label="Grokipedia" title="Grokipedia"><img src="assets/grokipedia-g.png" width="128" height="128" alt=""></a><a class="fsoc" href="https://x.com/OdysseyOfMusic" target="_blank" rel="noopener" aria-label="Odyssey of Music on X" title="Odyssey of Music on X"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="fsoc" href="https://www.facebook.com/OdysseyofMusic/" target="_blank" rel="noopener" aria-label="Odyssey of Music on Facebook" title="Odyssey of Music on Facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg></a><a class="fsoc" href="https://truthsocial.com/@odysseyofmusic" target="_blank" rel="noopener noreferrer" aria-label="Truth Social" title="Truth Social"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.5 3.5h19v5h-6.9v12h-5.2v-12H2.5z"/></svg></a><a class="fsoc" href="https://www.youtube.com/@OdysseyOfMusicHQ" target="_blank" rel="noopener" aria-label="Odyssey of Music on YouTube" title="Odyssey of Music on YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a><a class="fsoc" href="https://www.tumblr.com/elonsqueenofmars" target="_blank" rel="noopener" aria-label="Rose Leo on Tumblr" title="Rose Leo on Tumblr"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.563 24c-5.093 0-7.031-3.756-7.031-6.411V9.747H5.116V6.648c3.63-1.313 4.512-4.596 4.71-6.469C9.84.051 9.941 0 9.999 0h3.517v6.114h4.801v3.633h-4.82v7.47c.016 1.001.375 2.371 2.207 2.371h.09c.631-.02 1.486-.205 1.936-.419l1.156 3.425c-.436.636-2.4 1.374-4.156 1.404h-.178z"/></svg></a><a class="fsoc" href="https://www.quora.com/profile/Rose-Leo-18" target="_blank" rel="noopener" aria-label="Rose Leo on Quora" title="Rose Leo on Quora"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.07 17.996c-.566-1.164-1.397-2.54-3.29-2.54-.247 0-.493.027-.718.082l-.617-1.315c.755-.507 1.92-.863 3.207-.863 2.156 0 3.36.986 4.21 2.21.494-.96.74-2.183.74-3.66 0-4.455-1.754-6.713-4.878-6.713-3.07 0-4.797 2.258-4.797 6.713 0 4.428 1.727 6.686 4.797 6.686.5 0 .96-.055 1.346-.164zm3.098.986c.905 1.26 1.905 2.32 2.974 2.974l-2.293 2.044c-1.644-.96-3.014-2.512-4.155-4.319-.247.027-.494.027-.74.027-4.787 0-7.946-3.343-7.946-7.798 0-4.482 3.159-7.91 7.946-7.91 4.814 0 7.973 3.428 7.973 7.91 0 2.868-1.287 5.315-3.32 6.658z"/></svg></a><a class="fsoc" href="https://www.reddit.com/user/organicstars/" target="_blank" rel="noopener" aria-label="Odyssey of Music on Reddit" title="Odyssey of Music on Reddit"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.25a9.75 9.75 0 1 0 0 19.5 9.75 9.75 0 0 0 0-19.5zm5.6 10.86c.03.2.04.4.04.61 0 3.05-3.55 5.52-7.93 5.52s-7.93-2.47-7.93-5.52c0-.2.02-.41.05-.61a1.52 1.52 0 1 1 1.93-2.25 7.6 7.6 0 0 1 4.13-1.31l.78-3.68a.34.34 0 0 1 .4-.26l2.6.55a1.1 1.1 0 1 1-.14.66l-2.32-.49-.7 3.27a7.57 7.57 0 0 1 4.08 1.31 1.52 1.52 0 1 1 1.93 2.2h.08zM8.6 13.1a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm6.8 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm-6.04 3.43a.34.34 0 0 0-.02.48 3.8 3.8 0 0 0 5.32 0 .34.34 0 1 0-.46-.5 3.13 3.13 0 0 1-4.4 0 .34.34 0 0 0-.44.02z"/></svg></a></div><p class="foot-links"><a class="flink" href="assets/Odyssey-of-Music-Advertiser-Media-Kit.pdf" target="_blank" rel="noopener">Advertise With Us (Media Kit PDF)</a> &middot; <a class="flink" href="/sitemap.xml">Sitemap</a> &middot; <a class="flink" href="/website-usage.html">Website Usage</a> &middot; <a class="flink" href="about.html">About</a> &middot; <a class="flink" href="terms.html">Terms</a> &middot; <a class="flink" href="privacy.html">Privacy</a> &middot; <a class="flink" href="store-policies.html">Store Policies</a> &middot; <a class="flink" href="fcss.html">FCSS</a></p></footer>
 </div>
 <div id="player" class="player" aria-label="Audio player"><div class="pgrip" title="Drag to move the player">⠿ DRAG TO MOVE · PULL THE CORNER AND RESIZE</div><button id="pClose" class="pclose" aria-label="Close player" title="Close player">✕</button>
@@ -514,71 +151,8 @@
 <button type="button" class="adlb-x" id="adLbClose" aria-label="Close">×</button>
 <div class="adlb-stage" id="adLbStage"></div>
 </div>
-<script src="app.js?v=20261226c"></script>
+<script src="app.js?v=20261227m1"></script>
 <script src="enhancements.js?v=20261129a"></script><script src="platforms.js?v=20261223a"></script><script src="counter.js"></script><script src="karaoke.js?v=20261223t"></script>
-<!-- ===== Tesla CaraokeMic free ad — Karaoke section (card #3) =====
-     Drop-in: paste this whole block just before </body> in index.html (after <script src="karaoke.js?v=20261223t..."></script>).
-     Assets to add to the repo: assets/ads/caraokemic-web.mp4 and assets/ads/caraokemic-poster-720.jpg
-     Why a script: karaoke.js?v=20261223t rebuilds #karaokeList.innerHTML from data/karaoke.js?v=20261223ton after its fetch,
-     so a static <article> inside #karaokeList would be wiped. This appends the card after render and
-     re-appends it if the list is ever re-rendered. The Karaoke tab count [data-kc] stays = track count. -->
-<style>
-.kgrid{align-items:start} /* keep song cards their natural height beside the taller ad card */
-/* Tesla CaraokeMic ad card — reuses .kcard / .khead / .ktitle / .kmeta / .kactions / .kbtn styling */
-.kcard.ktesla{border-color:rgba(212,175,55,.45)}
-.kcard.ktesla .kbadge{flex:0 0 auto;height:30px;padding:0 11px;border-radius:999px;display:grid;place-items:center;font:700 .7rem ui-monospace,monospace;letter-spacing:.08em;color:#000;background:linear-gradient(135deg,var(--gold,#d4af37),#f472b6)}
-.kcard.ktesla .kdur{font-size:.72rem;letter-spacing:.04em}
-.ktesla-video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;border:1px solid rgba(212,175,55,.3);display:block;object-fit:cover}
-.ktesla-copy{margin:0;font-size:.84rem;line-height:1.45;color:#dcdcdc}
-.ktesla-inc{margin:0;font-size:.78rem;line-height:1.45;color:var(--mu,#bdbdbd)}
-.ktesla-inc b{color:#f0a6c8;font-weight:600}
-.kcard.ktesla .kbtn.kdl{white-space:nowrap}
-/* Horizontal layout on wide screens: fills the space beside the two song cards */
-.ktesla-media,.ktesla-info{min-width:0;display:flex;flex-direction:column;gap:10px}
-@media(min-width:900px){
-.kcard.ktesla{grid-column:span 2;display:grid;grid-template-columns:minmax(220px,0.95fr) 1fr;gap:14px;align-items:start;align-self:stretch;padding:12px 14px}
-.ktesla-info{gap:5px}
-.ktesla-info .ktesla-copy{font-size:.77rem;line-height:1.34}
-.ktesla-info .ktesla-inc{font-size:.73rem;line-height:1.34}
-.ktesla-media{justify-content:flex-start;align-items:center;gap:8px}
-.ktesla-media .kactions{margin-top:0;justify-content:center}
-}
-</style>
-<template id="teslaCaraokeTpl">
-<article class="kcard ktesla" data-kid="tesla-caraokemic" aria-label="Tesla CaraokeMic — featured free ad">
-<div class="ktesla-media">
-<video class="ktesla-video" controls playsinline preload="metadata" poster="assets/ads/caraokemic-poster-720.jpg" aria-label="Tesla CaraokeMic official product video">
-<source src="assets/ads/caraokemic-web.mp4" type="video/mp4">
-</video>
-<div class="kactions"><a class="kbtn kdl" href="https://shop.tesla.com/product/caraokemic?sku=1997689-00-A" target="_blank" rel="noopener noreferrer">Shop Karaoke at Tesla &#8599;</a></div>
-</div>
-<div class="ktesla-info">
-<div class="khead"><span class="kbadge" aria-hidden="true">TESLA</span><div><h3 class="ktitle">CaraokeMic</h3><p class="ksub">Official Tesla accessory</p></div><span class="kdur">$215</span></div>
-<p class="kmeta">Featured · Free ad · Tesla Shop</p>
-<p class="ktesla-copy">Grab the mic, queue up your favorite songs and take your karaoke game to the next level. The CaraokeMic works with your favorite media apps on both the front and rear touchscreens. Features anti-howling technology so all your notes come through crisp and clear. Comes with two wireless microphones that automatically pair with your vehicle and have over 10 hours of continuous singing time per charge.</p>
-<p class="ktesla-inc"><b>Includes:</b> 2x microphones · 1x receiver · 1x data cable · 1x charging cable · 1x storage bag</p>
-</div>
-</article>
-</template>
-<script>
-(function () {
-  var list = document.getElementById('karaokeList');
-  var tpl = document.getElementById('teslaCaraokeTpl');
-  if (!list || !tpl) return;
-  function add() {
-    if (list.querySelector('.kcard.ktesla')) return;
-    if (!list.querySelector('.kcard')) return; // wait for karaoke.js?v=20261223t to render the tracks
-    list.appendChild(tpl.content.cloneNode(true));
-    var v = list.querySelector('.kcard.ktesla video');
-    if (v) v.addEventListener('play', function () {
-      document.querySelectorAll('#karaokeList audio, #audio').forEach(function (a) { if (!a.paused) a.pause(); });
-    });
-  }
-  new MutationObserver(add).observe(list, { childList: true });
-  add();
-})();
-</script>
-<!-- ===== end Tesla CaraokeMic free ad ===== -->
 <script src="tiphat.js?v=20261223a"></script>
 <!-- Featured song: waiting for you placement script -->
 <script>
@@ -668,6 +242,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
-<script src="winamp-popout.js?v=20261226w4"></script><script src="albums.js?v=20261227a"></script>
+<script src="menu.js?v=20261227m1"></script>
+<script src="winamp-popout.js?v=20261227m1"></script><script src="albums.js?v=20261227b"></script>
 </body></html>
-

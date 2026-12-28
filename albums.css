@@ -66,3 +66,16 @@
   .oa-songs{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
 }
 @media (prefers-reduced-motion:reduce){.oa-card{transition:none}}
+
+/* Dec 27 2026: previous/next arrows sit on the left and right sides of the album cover, large and easy to see on a phone. */
+.oa-stagewrap{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;max-width:540px;margin:0 auto}
+.oa-stagewrap .oa-stage{flex:1 1 auto;min-width:0;margin:0;max-width:420px}
+.oa-arrow.oa-arrow-left,.oa-arrow.oa-arrow-right{flex:0 0 auto;position:relative;z-index:60;width:52px;height:68px;border-radius:16px;
+  border:2px solid #ff7eb6;background:linear-gradient(160deg,rgba(255,46,147,.92),rgba(120,24,110,.92));color:#fff;
+  font-size:2.6rem;font-weight:700;line-height:1;padding:0 0 6px;box-shadow:0 0 16px rgba(255,79,216,.55),0 6px 16px rgba(0,0,0,.5)}
+.oa-arrow.oa-arrow-left:hover,.oa-arrow.oa-arrow-right:hover,.oa-arrow.oa-arrow-left:focus-visible,.oa-arrow.oa-arrow-right:focus-visible{background:linear-gradient(160deg,#ff4fd8,#a3269a);outline:3px solid #fff;outline-offset:2px}
+.oa-nav{margin-top:8px}
+@media (max-width:420px){
+  .oa-stagewrap{gap:4px}
+  .oa-arrow.oa-arrow-left,.oa-arrow.oa-arrow-right{width:46px;height:64px;font-size:2.4rem;border-radius:14px}
+}

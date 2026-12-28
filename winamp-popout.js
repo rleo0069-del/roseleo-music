@@ -523,7 +523,7 @@
     btn.textContent = "Song Player";
     var controls = document.querySelector("#music .controls");
     if (controls) controls.appendChild(btn);
-    else document.body.appendChild(btn);
+    else if (!document.body.classList.contains("oom-home")) document.body.appendChild(btn);
     btn.addEventListener("click", openPop);
   }
 

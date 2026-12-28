@@ -1,0 +1,57 @@
+/* Left music-note menu button + scrolling sidebar list (Dec 27 2026) */
+.oom-menu-dock{position:fixed;left:8px;top:10px;z-index:180;display:flex;align-items:flex-start;gap:6px;pointer-events:none}
+.oom-menu-dock>*{pointer-events:auto}
+.oom-menu-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:52px;min-height:52px;padding:4px 2px 3px;border-radius:14px;
+  border:2px solid #ff7eb6;background:linear-gradient(160deg,rgba(48,16,64,.94),rgba(12,8,30,.94));color:#ffd6f1;cursor:pointer;
+  box-shadow:0 0 16px rgba(255,46,147,.45),0 4px 14px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}
+.oom-menu-note{font-size:1.55rem;line-height:1;color:#ffd6f1;text-shadow:0 0 8px rgba(255,79,216,.8)}
+.oom-menu-word{font:700 .62rem/1.1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff1a8}
+.oom-menu-btn:hover,.oom-menu-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.oom-menu-btn[aria-expanded="true"]{border-color:#FFD400}
+.oom-balloon{position:relative;margin-top:8px;max-width:150px;padding:7px 10px;border-radius:12px;background:#fff7fb;color:#2a1030;
+  font:600 .78rem/1.25 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.45);border:1px solid #ff7eb6}
+.oom-balloon:before{content:"";position:absolute;left:-7px;top:12px;border-width:6px 7px 6px 0;border-style:solid;border-color:transparent #fff7fb transparent transparent}
+.oom-balloon[hidden]{display:none}
+.oom-menu-backdrop{position:fixed;inset:0;z-index:185;background:rgba(4,2,12,.55)}
+.oom-menu-backdrop[hidden]{display:none}
+.oom-side{position:fixed;top:0;left:0;bottom:0;z-index:190;width:min(84vw,320px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:12px 12px 28px;background:linear-gradient(180deg,rgba(22,10,40,.98),rgba(8,6,22,.98));border-right:2px solid rgba(255,126,182,.65);
+  box-shadow:8px 0 28px rgba(0,0,0,.55);color:#f3e9ff}
+.oom-side[hidden]{display:none}
+.oom-side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 8px;border-bottom:1px solid rgba(255,126,182,.35)}
+.oom-side-brand{color:#ffd6f1;text-decoration:none;font:700 1.25rem/1.1 'Cormorant Garamond',Georgia,serif}
+.oom-side-close{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,126,182,.7);background:rgba(20,10,36,.8);color:#ffd6f1;font-size:1.6rem;line-height:1;cursor:pointer}
+.oom-side-label{margin:10px 4px 6px;font:600 .72rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7dd3fc}
+.oom-menu-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.oom-menu-link{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;text-decoration:none;color:#f8f1ff;
+  font:600 .95rem/1.25 Inter,system-ui,sans-serif;border:1px solid rgba(201,166,255,.28);background:rgba(255,255,255,.04)}
+.oom-menu-link:hover,.oom-menu-link:focus-visible{background:rgba(255,46,147,.22);border-color:#ff7eb6;outline:none}
+.oom-menu-link[aria-current="page"]{border-color:#FFD400;color:#FFD400}
+body.oom-menu-open{overflow:hidden}
+
+/* Clean homepage */
+body.oom-home{padding-top:0}
+.oom-clean{max-width:760px!important;padding-top:72px!important}
+.oom-clean-main{display:flex;flex-direction:column;gap:14px}
+.oom-clean .music-top{margin-top:0!important}
+.oom-clean #music>h2.sec{text-align:center}
+.oom-clean .album-intro{text-align:center}
+.oom-clean-widgets{display:grid;grid-template-columns:1fr;gap:12px}
+.oom-clean-widgets .panel{margin:0}
+.oom-clean #top-tip-hat{max-width:420px;margin:0 auto;width:100%}
+@media (min-width:700px){
+  .oom-clean-widgets{grid-template-columns:1fr 1fr;align-items:stretch}
+}
+
+/* Moved-section pages */
+.oom-subpage{padding-top:72px!important}
+.oom-sub-back{margin:0 0 10px}
+.oom-sub-back a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,126,182,.6);color:#ffd6f1;text-decoration:none;font-weight:600}
+.oom-page-title{margin:0 0 12px;text-align:center;font:700 clamp(1.8rem,5vw,2.4rem)/1.1 'Cormorant Garamond',Georgia,serif;color:#ff7eb6;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.oom-sub .uc-main,.oom-studio{display:flex;flex-direction:column;gap:12px}
+.oom-sub .date-allmusic{margin:12px 0}
+
+/* Keep the music-note menu under the restored top bar, on the left. */
+body.oom-home .oom-menu-dock{top:60px}
+body.oom-home .oom-clean{padding-top:78px!important}
+body.oom-home .uc-hero{margin-top:0}
