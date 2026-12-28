@@ -52,8 +52,8 @@
  },
  {
   "id": "space-theme-album-1",
-  "title": "Space Theme Album 1",
-  "cover": "assets/albums/space-theme-album-1.jpg",
+  "title": "Ad Astra",
+  "cover": "assets/albums/space-theme-album-1.jpg?v=20261228r",
   "songs": [
    {
     "title": "Accelerating Further",
@@ -99,8 +99,8 @@
  },
  {
   "id": "space-theme-album-2",
-  "title": "Space Theme Album 2",
-  "cover": "assets/albums/space-theme-album-2.jpg",
+  "title": "K3",
+  "cover": "assets/albums/space-theme-album-2.jpg?v=20261228r",
   "songs": [
    {
     "title": "Fuzzy Dark Matter",
@@ -146,8 +146,8 @@
  },
  {
   "id": "space-theme-album-3",
-  "title": "Space Theme Album 3",
-  "cover": "assets/albums/space-theme-album-3.jpg",
+  "title": "Stars Aligned",
+  "cover": "assets/albums/space-theme-album-3.jpg?v=20261228r",
   "songs": [
    {
     "title": "No Escaping That",
@@ -197,8 +197,8 @@
  },
  {
   "id": "tech-anthems-album-1",
-  "title": "Tech Anthems Album 1",
-  "cover": "assets/albums/tech-anthems-album-1.jpg",
+  "title": "Crystal Sun",
+  "cover": "assets/albums/tech-anthems-album-1.jpg?v=20261228r",
   "songs": [
    {
     "title": "Boring",
@@ -248,8 +248,8 @@
  },
  {
   "id": "tech-anthems-album-2",
-  "title": "Tech Anthems Album 2",
-  "cover": "assets/albums/tech-anthems-album-2.jpg",
+  "title": "My Grok",
+  "cover": "assets/albums/tech-anthems-album-2.jpg?v=20261228r",
   "songs": [
    {
     "title": "Hack the Simulation",
@@ -299,8 +299,8 @@
  },
  {
   "id": "more",
-  "title": "More",
-  "cover": "assets/albums/more.jpg",
+  "title": "The Rose",
+  "cover": "assets/albums/more.jpg?v=20261228r",
   "songs": [
    {
     "title": "Bubbling Under",
@@ -397,8 +397,8 @@
  },
  {
   "id": "smaller-groups",
-  "title": "Smaller Groups",
-  "cover": "assets/albums/smaller-groups.jpg",
+  "title": "CODA",
+  "cover": "assets/albums/smaller-groups.jpg?v=20261228r",
   "songs": [
    {
     "title": "Choir of the Muses",
