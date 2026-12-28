@@ -53,7 +53,7 @@ def dedupe(lst):
         if k not in best or (exists(s.get('audio')) and not exists(best[k].get('audio'))): best[k] = s
     return sorted(best.values(), key=lambda s: s['title'].lower())
 
-def head(title, desc, path, img='/assets/og-music.jpg', typ='website'):
+def head(title, desc, path, img='/assets/og-card-2026.jpg', typ='website'):
     url = f'{SITE}{path}'; t = e(title); d = e(desc); i = SITE + img
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

@@ -96,7 +96,7 @@ def cover_url(s):
     c = s.get('cover')
     if c: return absu(c)
     y = yt_id(s.get('youtube'))
-    return f'https://i.ytimg.com/vi/{y}/hqdefault.jpg' if y else SITE + '/assets/og-music.jpg'
+    return f'https://i.ytimg.com/vi/{y}/hqdefault.jpg' if y else SITE + '/assets/og-card-2026.jpg'
 
 def label(s):
     sec = section(s)
