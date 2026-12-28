@@ -79,3 +79,18 @@
   .oa-stagewrap{gap:4px}
   .oa-arrow.oa-arrow-left,.oa-arrow.oa-arrow-right{width:46px;height:64px;font-size:2.4rem;border-radius:14px}
 }
+
+/* Dec 28 2026: Share button beside each song in an opened album. Separate from Play. */
+.oa-song{display:flex;align-items:stretch;gap:8px}
+.oa-song .oa-songbtn{flex:1 1 auto;width:auto;min-width:0}
+.oa-share{flex:0 0 auto;align-self:stretch;min-width:4.6rem;min-height:48px;padding:8px 12px;border-radius:12px;
+  border:2px solid #ff7eb6;background:linear-gradient(160deg,rgba(255,46,147,.92),rgba(120,24,110,.92));color:#fff;
+  font:inherit;font-size:1.05rem;font-weight:700;line-height:1.15;cursor:pointer;
+  box-shadow:0 0 12px rgba(255,79,216,.4);-webkit-tap-highlight-color:transparent}
+.oa-share:hover,.oa-share:focus-visible{background:linear-gradient(160deg,#ff4fd8,#a3269a);outline:3px solid #fff;outline-offset:2px}
+.oa-share.oa-copied{background:linear-gradient(160deg,#7a3cff,#c2185b)}
+body.oom-home .oa-share{font-size:1.15rem;min-width:5.2rem}
+@media (max-width:420px){
+  .oa-share{min-width:4.3rem;padding:8px 10px;font-size:1rem}
+  body.oom-home .oa-share{font-size:1.08rem}
+}

@@ -162,7 +162,9 @@
           '<span class="oa-stitle">' + esc(x.title) + (ok ? '' : ' <small>(not available)</small>') + '</span>' +
           (meta ? '<span class="oa-dur">' + esc(meta) + '</span>' : '') +
           '<span class="oa-splay" aria-hidden="true">&#9654;</span>' +
-        '</button></li>';
+        '</button>' +
+        '<button type="button" class="oa-share" data-share="' + esc(x.id) + '" aria-label="Share ' + esc(x.title) + '">Share</button>' +
+        '</li>';
     }).join('');
     openView.innerHTML =
       '<div class="oa-obar">' +
@@ -250,7 +252,65 @@
     });
   }
 
+
+  var SHARE_BASE = 'https://odysseyofmusic.com/song/';
+  function slugify(t) {
+    return String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'song';
+  }
+  function ensureSlugs(list) {
+    var used = {}, i, s, sl, base, n;
+    for (i = 0; i < list.length; i++) {
+      s = list[i];
+      sl = (s.slug && String(s.slug).trim()) || slugify(s.title);
+      base = sl; n = 2;
+      while (used[sl]) sl = base + '-' + (n++);
+      used[sl] = true;
+      s.slug = sl;
+    }
+  }
+  function songShareUrl(song) {
+    return SHARE_BASE + encodeURIComponent(song.slug || song.id) + '/';
+  }
+  function flashCopied(btn) {
+    btn.textContent = 'Copied!';
+    btn.classList.add('oa-copied');
+    clearTimeout(btn._oaCopyTimer);
+    btn._oaCopyTimer = setTimeout(function () {
+      btn.textContent = 'Share';
+      btn.classList.remove('oa-copied');
+    }, 1500);
+  }
+  function copyShareUrl(url, btn) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { flashCopied(btn); }).catch(function () { prompt('Copy this link', url); });
+    } else {
+      prompt('Copy this link', url);
+    }
+  }
+  function shareSong(id, btn) {
+    var i = songById(id);
+    var song = i >= 0 ? songs[i] : null;
+    if (!song) return;
+    var url = songShareUrl(song);
+    var title = (song.title || 'Song') + ' — Odyssey of Music';
+    if (navigator.share) {
+      navigator.share({ title: title, url: url }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyShareUrl(url, btn);
+      });
+      return;
+    }
+    copyShareUrl(url, btn);
+  }
+
   function onOpenClick(e) {
+    var shareBtn = e.target.closest('[data-share]');
+    if (shareBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      shareSong(shareBtn.getAttribute('data-share'), shareBtn);
+      return;
+    }
     if (e.target.closest('#oaClose, [data-close]')) { closeAlbum(); return; }
     if (e.target.closest('#oaPlayAll')) {
       var a = albums[openIdx];
@@ -274,6 +334,7 @@
     ]).then(function (res) {
       albums = res[0] || [];
       songs = res[1] || [];
+      ensureSlugs(songs);
       if (!albums.length) { root.hidden = true; return; }
       build();
     }).catch(function (e) { root.hidden = true; console.error(e); });
