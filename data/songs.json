@@ -2346,5 +2346,25 @@
       "romantic",
       "period-romance"
     ]
+  },
+  {
+    "id": "the-speed-of-light",
+    "title": "The Speed of Light",
+    "slug": "the-speed-of-light",
+    "artist": "Rose Marie Leo",
+    "tags": [],
+    "genre": "Space theme",
+    "rank": "",
+    "date": "2026-12-29",
+    "duration": "5:40",
+    "cover": "assets/covers/the-speed-of-light.jpg",
+    "audio": "assets/audio/the-speed-of-light.mp3",
+    "youtube": "",
+    "source": "",
+    "about": "Two minds, one planet, and the light between them.",
+    "lyrics": "Super intelligence on opposite sides of Earth\nwill do exaflops of compute in the time it takes\nfor light to travel back and forth.\nEven locally there will be many.\nLight only travels about\n300 km per millisecond\nin air or vacuum, or\njust over 200 km in fiber.\nSuper intelligence\nseparated by thousands of km will not be able to remain\nfully synchronized. Small differences will matter.\n\nDid you know,\nthe speed of light is what will prevent a single mind from existing.\nSo light, it takes a millisecond to travel 300 kilometers in a vacuum,\nand you can only get a little over 200 km in a millisecond in glass.\nIn fiber, right?\nYeah.\nSo even on Earth,\nthere will be multiple AIs because of the speed of light.\nMultiples... Multiples...\nThere are clusters of compute that you could try to synchronize,\nbut they weren't synchronized completely.\nSo therefore, you will have many minds because of the speed of light.\n\nThe speed of light, of the speed of light.\n\nCan you hear me?\nCan you see me?\nCAN YOU FEEL ME?",
+    "categories": [
+      "space"
+    ]
   }
 ]

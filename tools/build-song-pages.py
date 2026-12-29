@@ -104,7 +104,7 @@ def label(s):
     return SECTION_LABEL[sec]
 
 def description(s):
-    if s.get('slug') == 'my-chess-queen':
+    if s.get('slug') in ('my-chess-queen', 'the-speed-of-light'):
         return s['about'].splitlines()[0]
     bits = [s.get('artist') or 'Rose Marie Leo', label(s)]
     if s.get('duration'): bits.append(s['duration'])

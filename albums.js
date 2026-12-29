@@ -330,7 +330,7 @@
   function start() {
     Promise.all([
       fetch('data/albums.json?v=20261228nr').then(function (r) { return r.json(); }),
-      (window.songs && window.songs.length ? Promise.resolve(window.songs) : fetch('data/songs.json?v=20261228mcq').then(function (r) { return r.json(); }))
+      (window.songs && window.songs.length ? Promise.resolve(window.songs) : fetch('data/songs.json?v=20261229sol').then(function (r) { return r.json(); }))
     ]).then(function (res) {
       albums = res[0] || [];
       songs = res[1] || [];
@@ -345,16 +345,16 @@
       function attempt(tries) {
         if (!window.songs || !window.songs.length) {
           if (tries < 20) setTimeout(function () { attempt(tries + 1); }, 150);
-          else window.location.href = '/song/my-chess-queen/';
+          else window.location.href = '/song/the-speed-of-light/';
           return;
         }
-        var i = window.songs.findIndex(function (s) { return s.id === 'my-chess-queen'; });
+        var i = window.songs.findIndex(function (s) { return s.id === 'the-speed-of-light'; });
         if (i < 0 || typeof window.load !== 'function') {
-          window.location.href = '/song/my-chess-queen/';
+          window.location.href = '/song/the-speed-of-light/';
           return;
         }
-        if (typeof window.setPlaylist === 'function') window.setPlaylist(['my-chess-queen']);
-        startedId = 'my-chess-queen';
+        if (typeof window.setPlaylist === 'function') window.setPlaylist(['the-speed-of-light']);
+        startedId = 'the-speed-of-light';
         window.load(i, true);
       }
       attempt(0);
