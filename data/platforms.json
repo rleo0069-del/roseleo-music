@@ -191,6 +191,14 @@
       "note": "Verified Dec 28: page title \"OdysseyofMusic.com Radio Live | Listen Online Free | Radioguide.fm\" loads (HTTP 200)"
     },
     {
+      "name": "SoundCloud",
+      "category": "Music",
+      "url": "https://soundcloud.com/rose_m_leo",
+      "status": "live",
+      "date_verified": "2026-12-29",
+      "note": "Rose's Artist Pro profile rose_m_leo, 75+ Odyssey of Music songs"
+    },
+    {
       "name": "Spotify",
       "category": "Podcast",
       "url": "https://open.spotify.com/show/5md5Aa9BH9yxAGzP9MgUIH",
