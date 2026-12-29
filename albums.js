@@ -329,8 +329,8 @@
 
   function start() {
     Promise.all([
-      fetch('data/albums.json?v=20261228r').then(function (r) { return r.json(); }),
-      (window.songs && window.songs.length ? Promise.resolve(window.songs) : fetch('data/songs.json?v=20261214d').then(function (r) { return r.json(); }))
+      fetch('data/albums.json?v=20261228mcq').then(function (r) { return r.json(); }),
+      (window.songs && window.songs.length ? Promise.resolve(window.songs) : fetch('data/songs.json?v=20261228mcq').then(function (r) { return r.json(); }))
     ]).then(function (res) {
       albums = res[0] || [];
       songs = res[1] || [];

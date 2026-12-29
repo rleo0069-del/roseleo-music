@@ -104,6 +104,8 @@ def label(s):
     return SECTION_LABEL[sec]
 
 def description(s):
+    if s.get('slug') == 'my-chess-queen':
+        return s['about'].splitlines()[0]
     bits = [s.get('artist') or 'Rose Marie Leo', label(s)]
     if s.get('duration'): bits.append(s['duration'])
     tail = 'Read on Odyssey of Music' if mode(s) == 'link' else ('Watch on Odyssey of Music' if mode(s) == 'video' else 'Listen on Odyssey of Music')

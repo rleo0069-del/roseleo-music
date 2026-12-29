@@ -2325,5 +2325,26 @@
     "categories": [
       "holiday-music"
     ]
+  },
+  {
+    "id": "my-chess-queen",
+    "title": "My Chess Queen",
+    "slug": "my-chess-queen",
+    "artist": "Rose Marie Leo",
+    "tags": [],
+    "genre": "Romantic",
+    "rank": "",
+    "date": "2026-12-28",
+    "duration": "6:50",
+    "cover": "assets/covers/my-chess-queen.png",
+    "audio": "assets/audio/my-chess-queen.mp3",
+    "youtube": "",
+    "source": "",
+    "about": "This is my ode to Dolly Parton, missed and never forgotten.\n\nAdapted from John Cleveland’s public-domain poem “Mark Antony” (Poems, 1659).",
+    "lyrics": "[Verse 1]\nWhen as the nightingale chanted her vespers,\nAnd the wild forester couched on the ground,\nVenus invited me in the evening whispers\nUnto a fragrant field with roses crowned,\nWhere she before had sent\nMy wishes' complement,\nUnto my heart's content,\nPlayed with me on the green.\n[Chorus]\nNever alone, always with me\nDallied more wantonly\nWith the fair Chess Queen.\n[Verse 2]\nFirst on her cherry cheeks I mine eyes feasted,\nThence fear of surfeiting made me retire;\nNext on her warmer lips, which when I tasted,\nMy duller spirits made active as fire.\nThen we began to dart\nEach at another's heart\nArrows that knew no smart,\nSweet lips and smiles between.\n[Chorus]\nNever alone, always with you\nDallied more wantonly\nWith the fair Chess Queen.\n[Verse 3]\nWanting a glass to plait her amber tresses,\nWhich like a bracelet rich decked mine arm,\nGaudier than Juno wears when as she graces\nJove with embraces more stately than warm,\nThen did she peep in mine\nEyes' humour crystalline;\nI in her eyes was seen,\nAs if we one had been.\n[Chorus]\nNever alone, always together\nDallied more wantonly\nWith the fair Chess Queen.\n[Verse 4]\nMystical grammar of amorous glances,\nFeeling of pulses, the physic of love,\nRhetorical courtings, and musical dances,\nNumbering of kisses arithmetic prove.\nEyes like astronomy,\nStraight-limbed geometry,\nIn her heart's ingeny\nOur wits are sharp and keen.\n[Chorus]\nNever alone, always together\nDallied more wantonly\nWith the fair Chess Queen.\n[Outro]\nCan you hear me?\nCan you see me?\nCan you feel me?",
+    "categories": [
+      "romantic",
+      "period-romance"
+    ]
   }
 ]
