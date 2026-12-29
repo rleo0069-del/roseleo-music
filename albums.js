@@ -329,7 +329,7 @@
 
   function start() {
     Promise.all([
-      fetch('data/albums.json?v=20261228mcq').then(function (r) { return r.json(); }),
+      fetch('data/albums.json?v=20261228nr').then(function (r) { return r.json(); }),
       (window.songs && window.songs.length ? Promise.resolve(window.songs) : fetch('data/songs.json?v=20261228mcq').then(function (r) { return r.json(); }))
     ]).then(function (res) {
       albums = res[0] || [];
@@ -339,5 +339,27 @@
       build();
     }).catch(function (e) { root.hidden = true; console.error(e); });
   }
+  var newReleasePlay = document.getElementById('oomNewReleasePlay');
+  if (newReleasePlay) {
+    newReleasePlay.addEventListener('click', function () {
+      function attempt(tries) {
+        if (!window.songs || !window.songs.length) {
+          if (tries < 20) setTimeout(function () { attempt(tries + 1); }, 150);
+          else window.location.href = '/song/my-chess-queen/';
+          return;
+        }
+        var i = window.songs.findIndex(function (s) { return s.id === 'my-chess-queen'; });
+        if (i < 0 || typeof window.load !== 'function') {
+          window.location.href = '/song/my-chess-queen/';
+          return;
+        }
+        if (typeof window.setPlaylist === 'function') window.setPlaylist(['my-chess-queen']);
+        startedId = 'my-chess-queen';
+        window.load(i, true);
+      }
+      attempt(0);
+    });
+  }
+
   start();
 })();
